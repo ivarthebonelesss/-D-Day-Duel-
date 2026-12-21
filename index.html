@@ -2604,6 +2604,63 @@
     .factionLbl{ display:none; }
   }
   body.faction-de #startOverlay .commanderCard{ border-color:rgba(200,200,190,.6); }
+
+  /* ================= Gevecht passend op de iPhone =================
+     Alles binnen het scherm: de HUD staat netjes onder de
+     telefoonbalk met de namen erbij, het veld begint onder de HUD
+     (hoofdkwartier volledig zichtbaar), en de kaartenhand loopt
+     door tot de echte onderrand van het scherm — geen zwarte
+     strook onderin. 100lvh is de volle schermhoogte, ook als
+     Safari's balken de zichtbare hoogte (100dvh) kleiner maken. */
+  body.battle{
+    --safe-t:calc(max(env(safe-area-inset-top,0px),var(--top-padding,0px)) + 6px);
+    --safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  body.battle, body.battle #app, body.battle #gameCol{
+    height:100dvh; height:100lvh; height:var(--battle-h,100lvh);
+  }
+  body.battle #hand{ padding-top:13px; }
+  body.battle #nextCard canvas{ width:44px; height:58px; border-radius:5px; }
+  body.battle #nextCard .nc{ font-size:10.5px; line-height:1.15; text-align:center; }
+  body.battle #hint{
+    bottom:calc(var(--tray-h) + 6px); max-width:calc(100% - 16px);
+    font-size:12px; line-height:1.25; padding:5px 12px;
+  }
+  @media (orientation:portrait) and (max-width:700px){
+    /* HUD in twee nette rijen: namen + klok boven, weer en knoppen
+       eronder. Zo past alles op een smalle iPhone zonder dat de
+       namen worden weggedrukt of onder de telefoonbalk vallen. */
+    body.battle #hud{
+      flex-wrap:wrap; row-gap:6px; column-gap:5px; align-items:center;
+    }
+    body.battle #hud .spacer{ display:none; }
+    body.battle .sideTag{ padding:3px 6px; gap:3px; min-width:0; flex:0 1 auto; }
+    body.battle .sideTag .who{
+      display:block; font-size:9.5px; letter-spacing:0;
+      max-width:84px; overflow:hidden; text-overflow:ellipsis;
+    }
+    body.battle .sideTag .ivarAvatar{ width:19px; height:19px; }
+    body.battle #hud .flagIcon{ width:14px; height:10px; flex:0 0 auto; }
+    body.battle .crowns{ gap:1px; }
+    body.battle .crowns svg{ width:9px; height:9px; }
+    body.battle #timerBox{ margin:0 auto; flex:0 0 auto; }
+    body.battle #timer{ font-size:18px; padding:2px 9px 3px; }
+    body.battle #phase{ display:none; }
+    body.battle #leaveBtn{ margin-left:auto; }
+    body.battle .iconBtn{ width:33px; height:33px; min-height:33px; flex:0 0 auto; }
+    /* weerbalk op dezelfde rij als de knoppen, links */
+    body.battle #weatherBar{
+      top:calc(var(--safe-t) + 47px);
+      max-width:calc(100% - 164px); font-size:10px;
+      padding:4px 9px 4px 6px; min-height:35px;
+    }
+    body.battle #bossBar{ top:calc(var(--safe-t) + 88px); }
+    body.battle.boss-on #weatherBar{ top:calc(var(--safe-t) + 124px); }
+    body.battle #pauseTag{ top:calc(var(--safe-t) + 92px); }
+    body.battle.boss-on #pauseTag{ top:calc(var(--safe-t) + 164px); }
+    body.battle #tutorialBox{ top:calc(var(--safe-t) + 92px); }
+    body.battle .card .nm{ font-size:min(10px,2.3vw); letter-spacing:-.03em; }
+  }
 </style>
 </head>
 <body>
@@ -3048,7 +3105,7 @@ var ctx = cv.getContext('2d',{ alpha:false });
 var stage = document.getElementById('stage');
 
 /* Beeldkwaliteit: start scherp, schakelt vanzelf terug als een telefoon het zwaar heeft */
-var QUALITY = { tier:0, particleCap:650, fxScale:1, dprCap:2 };
+var QUALITY = { tier:0, particleCap:650, fxScale:1, dprCap:2.5 };
 if(window.matchMedia && window.matchMedia('(pointer:coarse)').matches) QUALITY.particleCap = 460;
 function buzz(pat){ try{ if(navigator.vibrate) navigator.vibrate(pat); }catch(e){} }
 
@@ -6859,7 +6916,7 @@ var mistSprite       = makeSprite([[0,'rgba(205,212,200,0.55)'],[0.6,'rgba(200,2
 var terrainCanvas = null;
 var surroundCanvas = null;
 function buildTerrain(){
-  var S=2;
+  var S=2.5;
   terrainCanvas=document.createElement('canvas');
   terrainCanvas.width=W*S; terrainCanvas.height=H*S;
   var c=terrainCanvas.getContext('2d');
@@ -8720,8 +8777,14 @@ function drawTower(t,now){
     var pw=king?76:62, ph=pw*towerPhoto.height/towerPhoto.width;
     ctx.save();
     ctx.shadowColor='rgba(10,14,8,0.55)'; ctx.shadowBlur=7; ctx.shadowOffsetY=4;
-    var timg=t.flash>0?spriteVariant(towerKey,'flash',towerPhoto):towerPhoto;
-    ctx.drawImage(timg,-pw/2,-ph/2,pw,ph);
+    ctx.drawImage(towerPhoto,-pw/2,-ph/2,pw,ph);
+    if(t.flash>0){
+      /* treffer-flits als doorzichtige gloed over de foto heen,
+         nooit als wit vlak dat de hele stelling bedekt */
+      ctx.globalAlpha=0.85;
+      ctx.drawImage(spriteVariant(towerKey,'flash',towerPhoto),-pw/2,-ph/2,pw,ph);
+      ctx.globalAlpha=1;
+    }
     ctx.restore();
     if(dmgFrac>0.45){
       ctx.fillStyle='rgba(24,20,16,'+Math.min(0.45,(dmgFrac-0.45)*0.8)+')';
@@ -9722,7 +9785,7 @@ function spriteVariant(type,kind,imgOverride){
   c.globalCompositeOperation='source-atop';
   if(kind==='enemy'){ c.fillStyle='rgba(92,94,88,0.34)'; c.fillRect(0,0,cv.width,cv.height); }
   else if(kind==='burnt'){ c.fillStyle='rgba(18,16,13,0.42)'; c.fillRect(0,0,cv.width,cv.height); }
-  else if(kind==='flash'){ c.fillStyle='#f6f0da'; c.fillRect(0,0,cv.width,cv.height); }
+  else if(kind==='flash'){ c.fillStyle='rgba(246,240,218,0.5)'; c.fillRect(0,0,cv.width,cv.height); }
   else if(kind==='shadow'){ c.fillStyle='#0c1008'; c.fillRect(0,0,cv.width,cv.height); }
   else if(skin){
     if(skin.tint){ c.fillStyle=skin.tint; c.fillRect(0,0,cv.width,cv.height); }
@@ -9917,20 +9980,45 @@ function paintVehicleCardArt(c,w,h,type,lvl,tier,skinId,choices){
        zwaar:0.44,tankjager:0.44,mortier:0.54,houwitser:0.50,
        infanterie:0.36,bazooka:0.40,mitrailleur:0.56,vlammenwerper:0.44,
        commando:0.34,parachutisten:0.32,luchtaanval:0.42,raketvuur:0.44}[type]||0.46;
-  /* het voertuig komt per level iets dichterbij */
-  var zoom=1+(lvl-1)*0.013;
-  var scale=Math.max(w/img.width,h/img.height)*zoom;
-  var sw=w/scale, sh=h/scale;
-  var sx=clamp(img.width/2-sw/2,0,img.width-sw);
-  var sy=clamp(img.height*focal-sh/2,0,img.height-sh);
   var skin=(skinId && skinId!=='standaard' && VEHICLE_SPRITES[type]) ? skinDef(skinId) : null;
-  c.save();
-  try{
-    c.filter='saturate('+(1+tier*0.08)+') contrast('+(1+tier*0.035)+
+  var imgFilter='saturate('+(1+tier*0.08)+') contrast('+(1+tier*0.035)+
              ') brightness('+(1+tier*0.02)+')'+(skin?' '+skin.filter:'');
-  }catch(e){}
-  c.drawImage(img,sx,sy,sw,sh,0,0,w,h);
-  c.restore();
+  /* Past de foto qua verhouding niet in het vak (vierkante foto in
+     een staand kaartvak), dan komt hij er volledig in te staan op
+     een zachte, donkere versie van zichzelf als achtergrond.
+     Zo wordt er nooit een belangrijk deel van het voertuig of
+     vliegtuig afgesneden en rekt het beeld ook niet uit. */
+  var destAspect=w/h, srcAspect=img.width/img.height;
+  if(destAspect<srcAspect*0.8 || destAspect>srcAspect*1.25){
+    var bgScale=Math.max(w/img.width,h/img.height)*1.15;
+    var bgW=img.width*bgScale, bgH=img.height*bgScale;
+    c.save();
+    try{ c.filter='blur(16px) brightness(0.72) saturate(1.12)'; }catch(e){}
+    c.drawImage(img,(w-bgW)/2,(h-bgH)/2,bgW,bgH);
+    c.restore();
+    c.fillStyle='rgba(18,22,14,0.34)'; c.fillRect(0,0,w,h);
+    var fitScale=Math.min(w/img.width,h/img.height);
+    var fw=img.width*fitScale, fh=img.height*fitScale;
+    var fx2=(w-fw)/2, fy2=(h-fh)/2;
+    c.save();
+    c.shadowColor='rgba(8,10,6,0.55)'; c.shadowBlur=10; c.shadowOffsetY=3;
+    try{ c.filter=imgFilter; }catch(e){}
+    c.drawImage(img,fx2,fy2,fw,fh);
+    c.restore();
+    c.strokeStyle='rgba(255,243,208,0.20)'; c.lineWidth=1;
+    c.strokeRect(fx2+0.5,fy2+0.5,fw-1,fh-1);
+  } else {
+    /* het voertuig komt per level iets dichterbij */
+    var zoom=1+(lvl-1)*0.013;
+    var scale=Math.max(w/img.width,h/img.height)*zoom;
+    var sw=w/scale, sh=h/scale;
+    var sx=clamp(img.width/2-sw/2,0,img.width-sw);
+    var sy=clamp(img.height*focal-sh/2,0,img.height-sh);
+    c.save();
+    try{ c.filter=imgFilter; }catch(e){}
+    c.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+    c.restore();
+  }
   if(skin && skin.tint){ c.fillStyle=skin.tint; c.globalAlpha=0.55; c.fillRect(0,0,w,h); c.globalAlpha=1; }
   /* warmere, gouden lichtval naarmate het level stijgt */
   c.fillStyle='rgba(216,178,110,'+(0.05+tier*0.035)+')'; c.fillRect(0,0,w,h);
@@ -10253,6 +10341,18 @@ function renderCrowns(){
   document.getElementById('allyCrowns').innerHTML=a;
 }
 var cardEls = [];
+/* kaart-canvas exact op de maat van zijn vak (x2,5 voor scherpte
+   op een iPhone-scherm), zodat de foto niet uitrekt of afsnijdt */
+function fitCardArtCanvas(canvas){
+  if(!canvas) return;
+  var r=canvas.getBoundingClientRect();
+  if(r.width<12 || r.height<12) return;
+  var nw=Math.round(clamp(r.width*2.5,90,440));
+  var nh=Math.round(clamp(r.height*2.5,90,440));
+  if(Math.abs(canvas.width-nw)>4 || Math.abs(canvas.height-nh)>4){
+    canvas.width=nw; canvas.height=nh;
+  }
+}
 function renderHand(){
   var wrap=document.getElementById('cards');
   wrap.innerHTML='';
@@ -10266,7 +10366,7 @@ function renderHand(){
     b.setAttribute('aria-label',c.name+' level '+PROFILE.levels[type]+', '+levelLookText(type,PROFILE.levels[type])+(evoNames?', evolutie: '+evoNames:'')+', kost '+c.cost+' brandstof. '+c.role);
     b.setAttribute('aria-pressed',idx===selected?'true':'false');
     b.innerHTML='<span class="cost">'+c.cost+'</span><span class="lvl'+(evoNames?' evo':'')+'">Lv '+PROFILE.levels[type]+(PROFILE.levels[type]>=10?' ★★':PROFILE.levels[type]>=5?' ★':'')+'</span>'+
-      '<span class="art"><canvas width="220" height="96" aria-hidden="true"></canvas>'+
+      '<span class="art"><canvas width="220" height="286" aria-hidden="true"></canvas>'+
       (evoList.length?'<span class="evoTag">★ '+evoList[evoList.length-1].name+'</span>':'')+'</span>'+
       '<span class="nm">'+(c.short||c.name)+'</span><span class="role">'+c.role+'</span>';
     b.addEventListener('click',function(){
@@ -10276,12 +10376,14 @@ function renderHand(){
     b.addEventListener('pointerdown',function(ev){ startDrag(ev,'card',idx); });
     cardEls.push(b);
     wrap.appendChild(b);
+    fitCardArtCanvas(b.querySelector('canvas'));
     drawCardArt(b.querySelector('canvas'),type,PROFILE.levels[type]);
   });
   var nx=G.queue[0];
   var next=document.getElementById('nextCard');
   next.className='artTier'+artTier(PROFILE.levels[nx]);
-  next.innerHTML='<canvas width="160" height="110" aria-hidden="true"></canvas><span class="nc">kost '+CARDS[nx].cost+' · Lv '+PROFILE.levels[nx]+(PROFILE.levels[nx]>=10?' ★★':PROFILE.levels[nx]>=5?' ★':'')+'</span>';
+  next.innerHTML='<canvas width="150" height="198" aria-hidden="true"></canvas><span class="nc">kost '+CARDS[nx].cost+' · Lv '+PROFILE.levels[nx]+(PROFILE.levels[nx]>=10?' ★★':PROFILE.levels[nx]>=5?' ★':'')+'</span>';
+  fitCardArtCanvas(next.querySelector('canvas'));
   drawCardArt(next.querySelector('canvas'),nx,PROFILE.levels[nx]);
 }
 function selectCard(idx){
@@ -12400,7 +12502,18 @@ function computeView(cw,ch){
     VIEW.trayW=0;
     document.documentElement.style.setProperty('--tray-h',Math.round(VIEW.trayH)+'px');
     document.body.style.setProperty('--tray-h',Math.round(VIEW.trayH)+'px');
-    VIEW.oy=46;
+    /* het veld begint pas onder de HUD (en weer-/baasbalk), zodat
+       het vijandelijke hoofdkwartier nooit half onder de
+       telefoonbalk of de knoppen verdwijnt */
+    var topClear=46;
+    ['hud','weatherBar','bossBar'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el && !el.hidden){
+        var btm=el.getBoundingClientRect().bottom;
+        if(btm>topClear) topClear=btm+4;
+      }
+    });
+    VIEW.oy=Math.min(topClear,Math.max(46,ch*0.26));
     VIEW.sy=Math.max(0.3,(ch-VIEW.trayH-VIEW.oy)/H);
     setFieldWidth(cw/VIEW.sy);
     VIEW.sx=Math.min(cw/W,VIEW.sy*1.45);
@@ -12450,6 +12563,13 @@ function resize(){
   if(cw!==lastStageW || ch!==lastStageH){
     lastStageW=cw; lastStageH=ch;
     stage.style.width=cw+'px'; stage.style.height=ch+'px';
+    if(document.body.classList.contains('battle') &&
+       typeof G!=='undefined' && G && G.hand && G.hand.length){
+      if(window.__handFitTimer) clearTimeout(window.__handFitTimer);
+      window.__handFitTimer=setTimeout(function(){
+        if(document.body.classList.contains('battle')) renderHand();
+      },140);
+    }
   }
   computeView(cw,ch);
   var dpr=Math.min(QUALITY.dprCap,window.devicePixelRatio||1);
@@ -12485,6 +12605,23 @@ function syncAppHeight(){
   var vv=window.visualViewport;
   var h=vv ? vv.height : window.innerHeight;
   if(h>0) document.documentElement.style.setProperty('--app-height',Math.round(h)+'px');
+  /* gevecht: de volle schermhoogte, zodat er onder de kaartenhand
+     geen zwarte strook overblijft als Safari's balken de zichtbare
+     hoogte kleiner maken dan het scherm. Als beginscherm-app telt
+     de echte schermhoogte mee. */
+  var bh=Math.max(h||0,window.innerHeight||0);
+  var standalone=window.navigator.standalone ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  var scr=0;
+  if(standalone && window.screen){
+    scr=(window.innerWidth<=window.innerHeight)
+      ? Math.max(window.screen.width,window.screen.height)
+      : Math.min(window.screen.width,window.screen.height);
+  }
+  /* alleen als beginscherm-app de schermhoogte vastzetten; in de
+     browser doet 100lvh in de CSS het werk */
+  if(scr>bh) document.documentElement.style.setProperty('--battle-h',Math.round(scr)+'px');
+  else document.documentElement.style.removeProperty('--battle-h');
 }
 if(window.visualViewport){
   window.visualViewport.addEventListener('resize',function(){ syncAppHeight(); resize(); });
