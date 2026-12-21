@@ -2661,6 +2661,156 @@
     body.battle #tutorialBox{ top:calc(var(--safe-t) + 92px); }
     body.battle .card .nm{ font-size:min(10px,2.3vw); letter-spacing:-.03em; }
   }
+
+  /* ================= Gevecht gecentreerd, symmetrisch, ultra-realistisch =================
+     Eén vast raster voor het hele gevecht (staand én groot liggend):
+     rij 1 namen links/rechts met de klok exact in het midden,
+     rij 2 knoppen in de hoeken met de weer-/dagmissiebalk gecentreerd
+     ertussen (nooit overlap), daarna eventueel de eindbaasbalk, het
+     slagveld precies in het midden, en onderaan brandstof,
+     generaalsbalk en de kaartenhand tegen de echte onderrand.
+     De hoogte is altijd de zichtbare hoogte (--app-height uit
+     visualViewport): nooit 100lvh of de schermhoogte, zodat de hand
+     met kaartnamen nooit onder het scherm valt en er geen zwarte
+     strook overblijft. */
+  body.battle{
+    --safe-t:calc(max(env(safe-area-inset-top,0px),var(--top-padding,0px)) + 4px);
+    --safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    --hand-h:clamp(106px,calc(var(--app-height,100dvh)*.155),136px);
+    --general-h:clamp(66px,calc(var(--app-height,100dvh)*.092),80px);
+    --fuel-h:clamp(31px,calc(var(--app-height,100dvh)*.042),37px);
+    --tray-h:calc(var(--hand-h) + var(--general-h) + var(--fuel-h) + var(--safe-b));
+    height:var(--app-height,100dvh);
+  }
+  body.battle #app{ height:var(--app-height,100dvh); padding:0; }
+  body.battle #gameCol{ height:var(--app-height,100dvh); }
+  /* filmische kleurcorrectie over het hele slagveld: warm zonlicht,
+     dieper groen en meer contrast, zoals een echte luchtfoto */
+  body.battle #cv{ filter:saturate(1.14) contrast(1.07) brightness(1.02); }
+  body.battle #film{
+    background:
+      radial-gradient(90% 60% at 18% 0%, rgba(255,214,150,.13), transparent 55%),
+      linear-gradient(180deg, rgba(190,205,180,.05), transparent 20%, transparent 82%, rgba(10,12,6,.16)),
+      radial-gradient(118% 92% at 50% 46%, transparent 60%, rgba(8,10,5,.40) 100%);
+  }
+  @media (orientation:portrait), (min-height:560px){
+    body.battle #gameCol{
+      position:fixed; inset:0; width:100%; display:grid;
+      grid-template-columns:minmax(0,1fr);
+      grid-template-rows:38px 36px auto minmax(0,1fr) var(--fuel-h) var(--general-h) calc(var(--hand-h) + var(--safe-b));
+      padding-top:var(--safe-t);
+      background:linear-gradient(180deg,#15180f,#101208 16%,#0e100b);
+    }
+    /* HUD: twee rijen, klok en weerbalk exact op de middenlijn */
+    body.battle #hud{
+      grid-row:1/3; grid-column:1; position:relative; top:auto; left:auto;
+      transform:none; width:min(860px,100%); height:74px; margin:0 auto;
+      padding:0 8px; display:grid; align-items:center; column-gap:5px;
+      grid-template-columns:36px 36px minmax(0,1fr) auto minmax(0,1fr) 36px 36px;
+      grid-template-rows:38px 36px;
+      grid-template-areas:"enemy enemy enemy timer ally ally ally"
+                          "leave fs . . . sound pause";
+      pointer-events:none;
+    }
+    body.battle #hud .spacer{ display:none; }
+    body.battle #enemyTag{ grid-area:enemy; justify-self:start; }
+    body.battle #allyTag{ grid-area:ally; justify-self:end; }
+    body.battle #timerBox{ grid-area:timer; justify-self:center; }
+    body.battle #leaveBtn{ grid-area:leave; margin:0; }
+    body.battle #fsBtn{ grid-area:fs; }
+    body.battle #soundBtn{ grid-area:sound; }
+    body.battle #pauseBtn{ grid-area:pause; }
+    body.battle #hud .iconBtn{ width:36px; height:36px; min-height:36px; justify-self:center; }
+    body.battle .sideTag{ max-width:100%; padding:3px 5px; gap:2px; }
+    body.battle .sideTag .who{
+      display:block; font-size:9.5px; letter-spacing:-.02em;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    body.battle .sideTag .ivarAvatar{ width:18px; height:18px; flex:0 0 auto; }
+    body.battle #hud .flagIcon{ width:13px; height:9px; flex:0 0 auto; }
+    body.battle .crowns{ gap:1px; flex:0 0 auto; }
+    body.battle .crowns svg{ width:8.5px; height:8.5px; }
+    body.battle #timer{ font-size:19px; padding:2px 11px 3px; }
+    body.battle #phase{ display:none; }
+    /* weer-/dagmissiebalk: gecentreerd op rij 2, tussen de knoppen */
+    body.battle #weatherBar{
+      grid-row:2; grid-column:1; position:relative; top:auto; left:auto;
+      justify-self:center; align-self:center; margin:0;
+      width:fit-content; max-width:calc(100% - 176px); min-height:30px;
+      padding:4px 11px 4px 8px; font-size:10.5px; gap:5px;
+      justify-content:center; text-align:center;
+    }
+    body.battle #weatherBar .wdaily{ margin-left:0; }
+    /* eindbaasbalk: eigen rij, gecentreerd, duwt het veld omlaag */
+    body.battle #bossBar{
+      grid-row:3; grid-column:1; position:relative; top:auto; left:auto;
+      transform:none; justify-self:center; margin:3px 0 5px;
+      width:min(560px,calc(100% - 16px));
+    }
+    /* slagveld: precies het middenvak, van rand tot rand */
+    body.battle #arenaWrap{
+      grid-row:4; grid-column:1; position:relative; inset:auto;
+      display:block; min-height:0; min-width:0; overflow:hidden;
+    }
+    body.battle #stage{ width:100%; height:100%; border-radius:0; box-shadow:none; }
+    body.battle #hint{
+      bottom:8px; left:50%; transform:translateX(-50%);
+      max-width:calc(100% - 16px); font-size:12px; padding:5px 12px;
+    }
+    body.battle #pauseTag{ top:8px; }
+    body.battle.boss-on #pauseTag{ top:8px; }
+    body.battle #banner{ top:50%; }
+    body.battle #tutorialBox{ top:calc(var(--safe-t) + 118px); }
+    body.battle #tutorialBox.bottom{ top:auto; bottom:calc(var(--tray-h) + 10px); }
+    /* bediening onderaan: één paneel, inhoud symmetrisch verdeeld */
+    body.battle #fuelRow, body.battle #generalRow, body.battle #hand{
+      position:relative; left:auto; right:auto; bottom:auto; width:100%;
+      margin:0; border-radius:0;
+      padding-left:max(10px,env(safe-area-inset-left,0px),calc((100% - 860px)/2));
+      padding-right:max(10px,env(safe-area-inset-right,0px),calc((100% - 860px)/2));
+    }
+    body.battle #fuelRow{
+      grid-row:5; grid-column:1; height:var(--fuel-h);
+      padding-top:6px; padding-bottom:2px; gap:10px; align-items:center;
+    }
+    body.battle #generalRow{
+      grid-row:6; grid-column:1; height:var(--general-h);
+      padding-top:2px; padding-bottom:4px;
+      display:flex; flex-direction:column; justify-content:center;
+    }
+    body.battle #generalMeter{ gap:9px; }
+    body.battle #generalBtns{ margin-top:9px; gap:7px; }
+    body.battle .genBtn, body.battle .danoBtn{ min-height:40px; flex:1 1 0; }
+    body.battle #hand{
+      grid-row:7; grid-column:1; height:calc(var(--hand-h) + var(--safe-b));
+      padding-top:12px; padding-bottom:calc(6px + var(--safe-b));
+      gap:7px; align-items:stretch;
+    }
+    body.battle #cards{ gap:7px !important; min-width:0; }
+    body.battle #nextBox{ flex:0 0 52px; }
+    body.battle #nextCard{ width:52px; }
+    body.battle .card{ height:100%; min-height:0; padding:6px 3px 5px; }
+    body.battle .card .art{ flex:1 1 auto; min-height:0; height:auto; }
+    body.battle .card .nm{
+      flex:0 0 auto; font-size:min(10px,2.5vw); letter-spacing:-.02em;
+      line-height:1.12; white-space:nowrap; overflow:visible; padding-top:3px;
+    }
+    body.battle .card.longName .nm{ font-size:min(8.4px,2.1vw); letter-spacing:-.04em; }
+    body.battle .card .cost{ top:-10px; left:-4px; width:30px; height:30px; font-size:15px; }
+    body.battle .card .lvl{ top:-10px; right:-4px; font-size:10px; padding:2px 7px; }
+  }
+  body:not(.battle) #hud, body:not(.battle) #fuelRow,
+  body:not(.battle) #generalRow, body:not(.battle) #hand{ display:none !important; }
+  @media (orientation:portrait) and (max-width:560px){
+    /* MR Vibe staat al in de generaalsbalk; in de HUD blijft zo
+       genoeg ruimte over voor beide namen naast de klok */
+    body.battle #allyVibeAvatar{ display:none; }
+    body.battle #allyFlag{ display:none; }
+    body.battle #generalLabel{ font-size:11.5px; letter-spacing:.02em; }
+    body.battle #fuelLabel{ font-size:13.5px; }
+    body.battle #fuelNum{ font-size:15px; min-width:40px; }
+    body.battle #generalNum{ font-size:13.5px; min-width:48px; }
+  }
 </style>
 </head>
 <body>
@@ -3105,7 +3255,7 @@ var ctx = cv.getContext('2d',{ alpha:false });
 var stage = document.getElementById('stage');
 
 /* Beeldkwaliteit: start scherp, schakelt vanzelf terug als een telefoon het zwaar heeft */
-var QUALITY = { tier:0, particleCap:650, fxScale:1, dprCap:2.5 };
+var QUALITY = { tier:0, particleCap:650, fxScale:1, dprCap:3 };
 if(window.matchMedia && window.matchMedia('(pointer:coarse)').matches) QUALITY.particleCap = 460;
 function buzz(pat){ try{ if(navigator.vibrate) navigator.vibrate(pat); }catch(e){} }
 
@@ -5766,8 +5916,21 @@ function explosionFx(x,y,scale){
     addP({type:'spark',x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-30,
       maxLife:rand(0.2,0.5),size:rand(1,2),grow:0,grav:260});
   }
+  // gloeiende brokken die nasmeulen in de rook
+  for(i=0;i<Math.round(9*scale);i++){
+    a=rand(0,6.28); sp=rand(20,95*scale);
+    addP({type:'ember',x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rand(40,110)*scale,
+      maxLife:rand(0.5,1.15),size:rand(1.1,2.4)*scale,grow:0,grav:300});
+  }
+  // stofring die over de grond naar buiten rolt
+  for(i=0;i<Math.round(12*scale);i++){
+    a=(i/Math.max(1,Math.round(12*scale)))*6.283+rand(-0.16,0.16);
+    addP({type:'dust',x:x+Math.cos(a)*10*scale,y:y+Math.sin(a)*7*scale,
+      vx:Math.cos(a)*rand(46,78)*scale,vy:Math.sin(a)*rand(30,52)*scale,
+      maxLife:rand(0.55,1.0),size:rand(6,11)*scale,grow:15*scale,grav:-3});
+  }
   // rookkolom
-  for(i=0;i<Math.round(10*scale);i++){
+  for(i=0;i<Math.round(13*scale);i++){
     addP({type:'smoke',x:x+rand(-13,13)*scale,y:y+rand(-8,8)*scale,
       vx:rand(-11,11)+7,vy:rand(-46,-24)*scale,
       maxLife:rand(1.1,2.2),size:rand(8,15)*scale,grow:13*scale,grav:-16,dark:Math.random()<0.6});
@@ -6904,19 +7067,62 @@ function makeSprite(stops){
   c.fillStyle=g; c.fillRect(0,0,128,128);
   return s;
 }
-var smokeDarkSprite  = makeSprite([[0,'rgba(52,50,46,0.85)'],[0.55,'rgba(62,60,55,0.45)'],[1,'rgba(62,60,55,0)']]);
-var smokeLightSprite = makeSprite([[0,'rgba(196,194,184,0.8)'],[0.55,'rgba(190,188,178,0.4)'],[1,'rgba(190,188,178,0)']]);
-var smokeRedSprite   = makeSprite([[0,'rgba(205,70,50,0.85)'],[0.55,'rgba(190,60,45,0.45)'],[1,'rgba(190,60,45,0)']]);
-var dustSprite       = makeSprite([[0,'rgba(166,146,108,0.75)'],[0.55,'rgba(158,138,102,0.38)'],[1,'rgba(158,138,102,0)']]);
-var fireSprite       = makeSprite([[0,'rgba(255,244,190,1)'],[0.3,'rgba(255,190,80,0.95)'],[0.62,'rgba(238,110,35,0.75)'],[1,'rgba(180,50,20,0)']]);
+/* wolk-sprite: tientallen zachte bollen over elkaar, met licht van
+   linksboven en een donkerdere onderkant — rook, stof en vuur zien
+   er zo uit als op een echte foto in plaats van een gladde cirkel */
+function makePuffSprite(palette, seed, blobs, flat){
+  var s=document.createElement('canvas'); s.width=s.height=256;
+  var c=s.getContext('2d');
+  function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  for(var i=0;i<blobs;i++){
+    var a=rnd()*6.283, d=Math.pow(rnd(),0.62)*74;
+    var x=128+Math.cos(a)*d, y=128+Math.sin(a)*d*(flat||0.86);
+    var r=17+rnd()*42*(1-d/150);
+    var col=palette[Math.floor(rnd()*palette.length)];
+    var g=c.createRadialGradient(x-r*0.32,y-r*0.36,r*0.08,x,y,r);
+    g.addColorStop(0,col[0]); g.addColorStop(0.62,col[1]); g.addColorStop(1,col[2]);
+    c.fillStyle=g;
+    c.beginPath(); c.ellipse(x,y,r,r*(0.78+rnd()*0.3),rnd()*3.14,0,6.29); c.fill();
+  }
+  /* zachte rand: alles buiten de wolk vervaagt naar transparant */
+  c.globalCompositeOperation='destination-in';
+  var m=c.createRadialGradient(128,128,34,128,128,126);
+  m.addColorStop(0,'rgba(0,0,0,1)'); m.addColorStop(0.72,'rgba(0,0,0,0.92)');
+  m.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=m; c.fillRect(0,0,256,256);
+  c.globalCompositeOperation='source-over';
+  return s;
+}
+var smokeDarkSprite  = makePuffSprite([
+  ['rgba(96,92,86,0.50)','rgba(58,56,52,0.34)','rgba(44,42,40,0)'],
+  ['rgba(74,72,68,0.46)','rgba(46,44,42,0.32)','rgba(36,34,32,0)'],
+  ['rgba(120,114,104,0.38)','rgba(70,66,60,0.26)','rgba(50,47,43,0)']], 19440606, 64);
+var smokeLightSprite = makePuffSprite([
+  ['rgba(228,226,216,0.46)','rgba(196,194,184,0.30)','rgba(180,178,168,0)'],
+  ['rgba(208,206,196,0.44)','rgba(176,174,164,0.28)','rgba(160,158,148,0)'],
+  ['rgba(240,238,230,0.36)','rgba(205,203,193,0.24)','rgba(188,186,176,0)']], 19440607, 60);
+var smokeRedSprite   = makePuffSprite([
+  ['rgba(232,96,66,0.50)','rgba(198,64,44,0.34)','rgba(170,50,36,0)'],
+  ['rgba(214,76,52,0.46)','rgba(182,56,40,0.30)','rgba(155,44,32,0)']], 19440608, 56);
+var dustSprite       = makePuffSprite([
+  ['rgba(196,172,128,0.42)','rgba(166,146,108,0.28)','rgba(146,126,92,0)'],
+  ['rgba(178,156,114,0.40)','rgba(150,130,96,0.26)','rgba(130,110,80,0)'],
+  ['rgba(214,192,150,0.34)','rgba(182,160,120,0.22)','rgba(158,138,102,0)']], 19440609, 58);
+var fireSprite       = makePuffSprite([
+  ['rgba(255,248,205,0.85)','rgba(255,205,95,0.55)','rgba(255,160,50,0)'],
+  ['rgba(255,220,130,0.80)','rgba(248,150,45,0.52)','rgba(230,95,25,0)'],
+  ['rgba(255,190,90,0.72)','rgba(238,110,35,0.48)','rgba(195,60,20,0)'],
+  ['rgba(255,240,180,0.66)','rgba(255,175,70,0.44)','rgba(240,120,35,0)']], 19440610, 52, 0.94);
 var glowSprite       = makeSprite([[0,'rgba(255,226,160,0.95)'],[0.4,'rgba(255,180,80,0.45)'],[1,'rgba(255,150,50,0)']]);
-var mistSprite       = makeSprite([[0,'rgba(205,212,200,0.55)'],[0.6,'rgba(200,208,196,0.25)'],[1,'rgba(200,208,196,0)']]);
+var mistSprite       = makePuffSprite([
+  ['rgba(216,224,212,0.30)','rgba(205,212,200,0.18)','rgba(195,202,190,0)'],
+  ['rgba(202,210,198,0.28)','rgba(192,200,188,0.16)','rgba(182,190,178,0)']], 19440611, 44, 0.62);
 
 /* ================= Terrein (vooraf gerenderd op 2× resolutie) ================= */
 var terrainCanvas = null;
 var surroundCanvas = null;
 function buildTerrain(){
-  var S=2.5;
+  var S=3; /* extra scherp op een iPhone-scherm (DPR 3) */
   terrainCanvas=document.createElement('canvas');
   terrainCanvas.width=W*S; terrainCanvas.height=H*S;
   var c=terrainCanvas.getContext('2d');
@@ -6952,7 +7158,7 @@ function buildTerrain(){
   if(typeof terrainImg!=='undefined' && terrainImg){
     c.save();
     try{ c.globalCompositeOperation='overlay'; }catch(e){}
-    c.globalAlpha=0.55;
+    c.globalAlpha=0.72;
     var tw=W/2, th=H/3, tx, ty;
     for(ty=0;ty<3;ty++) for(tx=0;tx<2;tx++){
       c.save();
@@ -6962,7 +7168,7 @@ function buildTerrain(){
       c.restore();
     }
     try{ c.globalCompositeOperation='source-over'; }catch(e){}
-    c.globalAlpha=0.14;
+    c.globalAlpha=0.24;
     c.drawImage(terrainImg,0,0,W,H);
     c.restore();
   }
@@ -6975,13 +7181,13 @@ function buildTerrain(){
     ell(c,x,y,R(8,34),R(5,18),R(0,3)); c.fill();
   }
   // korrel: duizenden grassprietjes en aardekluitjes
-  for(i=0;i<11000;i++){
+  for(i=0;i<17000;i++){
     x=R(0,W); y=R(0,H);
     if(y>RIVER_TOP-4&&y<RIVER_BOT+4) continue;
     c.fillStyle=rnd()<0.5?'rgba(30,40,20,0.25)':'rgba(150,160,105,0.20)';
     c.fillRect(x,y,R(0.8,2.2),R(0.8,2.6));
   }
-  for(i=0;i<900;i++){
+  for(i=0;i<1500;i++){
     x=R(0,W); y=R(0,H);
     if(y>RIVER_TOP-4&&y<RIVER_BOT+4) continue;
     c.strokeStyle='rgba(44,60,30,0.55)'; c.lineWidth=1;
@@ -7415,7 +7621,7 @@ function buildTerrain(){
   if(typeof terrainImg!=='undefined' && terrainImg){
     sc.save();
     try{ sc.globalCompositeOperation='overlay'; }catch(e){}
-    sc.globalAlpha=0.5;
+    sc.globalAlpha=0.66;
     var tw2=W/2, th2=H/3;
     for(var ty2=0;ty2<3;ty2++) for(var tx2=0;tx2<2;tx2++){
       sc.save();
@@ -8681,10 +8887,12 @@ function drawUnitBodyBase(c,u,now,burnt){
 function drawUnit(u,now){
   var spawnScale=u.spawnT>0?1-(u.spawnT/0.55)*0.5:1;
   // zachte slagschaduw (zon uit het noordwesten)
-  ctx.fillStyle='rgba(16,20,12,0.34)';
-  ell(ctx,u.x+u.radius*0.34,u.y+u.radius*0.42,u.radius*1.06,u.radius*0.78,0); ctx.fill();
-  ctx.fillStyle='rgba(16,20,12,0.2)';
-  ell(ctx,u.x+u.radius*0.5,u.y+u.radius*0.6,u.radius*1.24,u.radius*0.9,0); ctx.fill();
+  ctx.fillStyle='rgba(14,18,10,0.30)';
+  ell(ctx,u.x+u.radius*0.52,u.y+u.radius*0.62,u.radius*1.28,u.radius*0.92,0); ctx.fill();
+  ctx.fillStyle='rgba(14,18,10,0.38)';
+  ell(ctx,u.x+u.radius*0.3,u.y+u.radius*0.38,u.radius*1.04,u.radius*0.76,0); ctx.fill();
+  ctx.fillStyle='rgba(12,15,9,0.34)';
+  ell(ctx,u.x+u.radius*0.1,u.y+u.radius*0.2,u.radius*0.82,u.radius*0.58,0); ctx.fill();
   // teamring, subtiel; bij een geëvolueerde kaart kleurt de ring
   // mee met het gekozen pad (rood=schade, blauw=pantser, goud=speciaal)
   var evoMech=(u.evoMechs && u.evoMechs.length) ? u.evoMechs[u.evoMechs.length-1] : null;
@@ -8693,7 +8901,7 @@ function drawUnit(u,now){
         ? 'rgba(245,140,80,0.95)'
         : evoMech==='armor'||evoMech==='regen' ? 'rgba(140,195,250,0.95)'
         : 'rgba(238,194,106,0.95)')
-    : u.side==='ally'?'rgba(120,175,245,0.55)':'rgba(245,130,110,0.55)';
+    : u.side==='ally'?'rgba(120,175,245,0.42)':'rgba(245,130,110,0.42)';
   ctx.lineWidth=u.evoTier>0?2.4:1.8;
   ctx.beginPath(); ctx.ellipse(u.x,u.y+2.6,u.radius+3.4,(u.radius+3.4)*0.74,0,0,6.29); ctx.stroke();
   ctx.save(); ctx.translate(u.x,u.y); ctx.scale(spawnScale,spawnScale); ctx.rotate(u.angle);
@@ -9206,7 +9414,7 @@ function drawParticles(){
     var f=clamp(p.life/p.maxLife,0,1);
     var size=p.size+(1-f)*(p.grow||0)*1.6;
     var spr=p.type==='dust'?dustSprite:(p.red?smokeRedSprite:(p.dark?smokeDarkSprite:smokeLightSprite));
-    ctx.globalAlpha=(p.type==='dust'?0.5:0.62)*Math.sin(Math.min(1,f*1.6)*Math.PI*0.5);
+    ctx.globalAlpha=(p.type==='dust'?0.62:0.78)*Math.sin(Math.min(1,f*1.6)*Math.PI*0.5);
     ctx.drawImage(spr,p.x-size,p.y-size,size*2,size*2);
   });
   ctx.globalAlpha=1;
@@ -9265,6 +9473,12 @@ function drawParticles(){
       ctx.fillStyle='rgba(255,170,70,0.8)';
       ell(ctx,0,0,fs*0.42,fs*0.3,0); ctx.fill();
       ctx.restore();
+    } else if(p.type==='ember'){
+      ctx.globalAlpha=Math.min(1,f*1.6)*(0.65+0.35*Math.sin(p.life*34+p.x));
+      ctx.fillStyle=f>0.55?'rgba(255,214,130,0.98)':'rgba(255,130,55,0.95)';
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,6.29); ctx.fill();
+      ctx.globalAlpha*=0.4;
+      ctx.drawImage(glowSprite,p.x-p.size*4,p.y-p.size*4,p.size*8,p.size*8);
     } else if(p.type==='spark'){
       ctx.globalAlpha=f;
       ctx.strokeStyle='rgba(255,205,110,0.95)';
@@ -10360,7 +10574,7 @@ function renderHand(){
   G.hand.forEach(function(type,idx){
     var c=cardInfo(type);
     var b=document.createElement('button');
-    b.className='card artTier'+artTier(PROFILE.levels[type])+(idx===selected?' selected':'')+(G.fuel<c.cost?' cant':'');
+    b.className='card artTier'+artTier(PROFILE.levels[type])+(idx===selected?' selected':'')+(G.fuel<c.cost?' cant':'')+(((c.short||c.name).length>11)?' longName':'');
     var evoList=activeEvolutions(type,PROFILE.levels[type]);
     var evoNames=evoList.map(function(e){ return e.name; }).join(', ');
     b.setAttribute('aria-label',c.name+' level '+PROFILE.levels[type]+', '+levelLookText(type,PROFILE.levels[type])+(evoNames?', evolutie: '+evoNames:'')+', kost '+c.cost+' brandstof. '+c.role);
@@ -12480,7 +12694,7 @@ function computeView(cw,ch){
     setFieldWidth(360);
     VIEW.sx=cw/W; VIEW.sy=ch/H; VIEW.ox=0; VIEW.oy=0;
     VIEW.trayH=0; VIEW.trayW=0;
-  } else if(cw>ch*1.18 && cw>=700 && ch<560){
+  } else if(window.matchMedia && window.matchMedia('(orientation:landscape) and (min-width:700px) and (max-height:559px)').matches){
     /* liggende telefoon: bediening rechts, en het speelveld zelf
        wordt breder zodat het de rest van het scherm echt vult */
     var fuelEl=document.getElementById('fuelRow');
@@ -12493,31 +12707,17 @@ function computeView(cw,ch){
     VIEW.ox=(availW-W*VIEW.sx)/2;
     VIEW.trayH=0;
   } else {
-    /* staand (en groot liggend): veld van rand tot rand, hand
-       groot onderaan; de veldbreedte past zich aan het scherm aan */
-    var fh=document.getElementById('fuelRow').getBoundingClientRect().height;
-    var gh=document.getElementById('generalRow').getBoundingClientRect().height;
-    var hh=document.getElementById('hand').getBoundingClientRect().height;
-    VIEW.trayH=fh+gh+hh;
+    /* staand (en groot liggend): het canvas is precies het middenvak
+       tussen HUD en kaartenhand. Het slagveld vult dat vak van rand
+       tot rand en staat exact in het midden: hoofdkwartieren volledig
+       in beeld, niets onder knoppen of balken verstopt. */
+    VIEW.trayH=0;
     VIEW.trayW=0;
-    document.documentElement.style.setProperty('--tray-h',Math.round(VIEW.trayH)+'px');
-    document.body.style.setProperty('--tray-h',Math.round(VIEW.trayH)+'px');
-    /* het veld begint pas onder de HUD (en weer-/baasbalk), zodat
-       het vijandelijke hoofdkwartier nooit half onder de
-       telefoonbalk of de knoppen verdwijnt */
-    var topClear=46;
-    ['hud','weatherBar','bossBar'].forEach(function(id){
-      var el=document.getElementById(id);
-      if(el && !el.hidden){
-        var btm=el.getBoundingClientRect().bottom;
-        if(btm>topClear) topClear=btm+4;
-      }
-    });
-    VIEW.oy=Math.min(topClear,Math.max(46,ch*0.26));
-    VIEW.sy=Math.max(0.3,(ch-VIEW.trayH-VIEW.oy)/H);
+    VIEW.sy=Math.max(0.3,ch/H);
     setFieldWidth(cw/VIEW.sy);
-    VIEW.sx=Math.min(cw/W,VIEW.sy*1.45);
+    VIEW.sx=Math.min(cw/W,VIEW.sy*1.3);
     VIEW.ox=(cw-W*VIEW.sx)/2;
+    VIEW.oy=(ch-H*VIEW.sy)/2;
   }
   VIEW.x0=-VIEW.ox/VIEW.sx; VIEW.x1=(cw-VIEW.ox)/VIEW.sx;
   VIEW.y0=-VIEW.oy/VIEW.sy; VIEW.y1=(ch-VIEW.oy)/VIEW.sy;
@@ -12592,6 +12792,7 @@ function applyCanvasSize(){
   if(!pendingCanvasW) return;
   lastCanvasW=pendingCanvasW; lastCanvasH=pendingCanvasH;
   cv.width=pendingCanvasW; cv.height=pendingCanvasH;
+  ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high';
   applyViewTransform();
 }
 window.addEventListener('resize',function(){ syncAppHeight(); resize(); });
@@ -12604,24 +12805,10 @@ window.addEventListener('orientationchange',function(){
 function syncAppHeight(){
   var vv=window.visualViewport;
   var h=vv ? vv.height : window.innerHeight;
+  /* altijd de echt zichtbare hoogte: zo blijft de kaartenhand met
+     namen altijd volledig in beeld, in Safari én als beginscherm-app,
+     zonder zwarte strook onderin */
   if(h>0) document.documentElement.style.setProperty('--app-height',Math.round(h)+'px');
-  /* gevecht: de volle schermhoogte, zodat er onder de kaartenhand
-     geen zwarte strook overblijft als Safari's balken de zichtbare
-     hoogte kleiner maken dan het scherm. Als beginscherm-app telt
-     de echte schermhoogte mee. */
-  var bh=Math.max(h||0,window.innerHeight||0);
-  var standalone=window.navigator.standalone ||
-    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-  var scr=0;
-  if(standalone && window.screen){
-    scr=(window.innerWidth<=window.innerHeight)
-      ? Math.max(window.screen.width,window.screen.height)
-      : Math.min(window.screen.width,window.screen.height);
-  }
-  /* alleen als beginscherm-app de schermhoogte vastzetten; in de
-     browser doet 100lvh in de CSS het werk */
-  if(scr>bh) document.documentElement.style.setProperty('--battle-h',Math.round(scr)+'px');
-  else document.documentElement.style.removeProperty('--battle-h');
 }
 if(window.visualViewport){
   window.visualViewport.addEventListener('resize',function(){ syncAppHeight(); resize(); });
