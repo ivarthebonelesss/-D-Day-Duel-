@@ -2811,6 +2811,89 @@
     body.battle #fuelNum{ font-size:15px; min-width:40px; }
     body.battle #generalNum{ font-size:13.5px; min-width:48px; }
   }
+  /* ================= Eindscherm passend op de iPhone =================
+     Portret, titel, score, beloningen en knoppen staan altijd
+     volledig en gecentreerd in beeld: geen scrollen, geen
+     plakkende knoppenbalk over de beloning heen en geen zwarte
+     strook onderin (de achtergrond vult het hele scherm, de
+     inhoud schaalt mee met de schermhoogte). */
+  #endOverlay{
+    position:fixed; inset:0; height:auto; min-height:100dvh;
+    overflow:hidden; touch-action:manipulation;
+    justify-content:center; gap:clamp(5px,1dvh,9px);
+    padding:calc(max(env(safe-area-inset-top,0px),var(--top-padding,0px)) + 8px)
+            max(14px,env(safe-area-inset-right,0px))
+            calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px)
+            max(14px,env(safe-area-inset-left,0px));
+    background:linear-gradient(180deg,rgba(12,14,9,.95),rgba(12,14,9,.89) 45%,rgba(12,14,9,.97));
+  }
+  #endOverlay .endLeft,#endOverlay .endRight{
+    width:min(430px,100%); gap:clamp(4px,.9dvh,8px); flex:0 1 auto; min-height:0;
+  }
+  #endOverlay .kicker{ font-size:10.5px; letter-spacing:.22em; max-width:calc(100% - 104px); }
+  .endPortrait{ gap:3px; }
+  .endPortrait .ivarAvatar{
+    width:clamp(52px,8.5dvh,72px); height:clamp(64px,10.4dvh,88px); border-radius:12px;
+  }
+  .endPortrait .epName{ font-size:clamp(15px,2.4dvh,19px); line-height:1.1; }
+  #endOverlay .allyLine{ font-size:12px; gap:6px; }
+  #endOverlay .allyLine img{ width:24px; height:24px; }
+  #endOverlay h1{ font-size:clamp(30px,min(10.5vw,5.6dvh),46px); line-height:1; }
+  #endScore{
+    font-size:clamp(17px,min(5.6vw,3dvh),24px); line-height:1.15;
+    max-width:100%; text-wrap:balance;
+  }
+  #endOverlay p{
+    font-size:clamp(12.5px,1.9dvh,14.5px); line-height:1.35; max-width:min(360px,100%);
+  }
+  #endQuote{ font-size:clamp(12px,1.8dvh,13.5px); color:#d8d2ba; }
+  .rewardBox{ width:min(380px,100%); min-width:0; padding:8px 14px; gap:2px; }
+  .rewardBox .rstars{ font-size:20px; letter-spacing:4px; }
+  .rewardBox .rline{ font-size:clamp(13.5px,2.1dvh,16px); line-height:1.3; }
+  .rewardBox .erikaLine{ color:var(--brass2); font-style:italic; }
+  .rewardBox .roadClaimBtn{
+    min-height:40px; margin-top:4px; padding:6px 10px; font-size:13.5px;
+  }
+  .endBtns{
+    position:static; width:min(430px,100%); display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px;
+    padding:0; margin:0; background:none;
+  }
+  .endBtns .menuBtn{
+    min-height:48px; height:auto; padding:7px 10px; font-size:15px; line-height:1.12;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  #endMenuBtn{ grid-column:1/-1; min-height:50px; font-size:17px; }
+  #nextMissionBtn{ grid-column:1/-1; font-size:14.5px; }
+  .endBtns .menuBtn.secondary{ min-height:46px; font-size:13.5px; }
+  #shareResultBtn{ grid-column:1/-1; }
+  /* geluidsknop op het eindscherm zelf (o.a. om Erika uit te zetten) */
+  #endSoundBtn{
+    position:absolute; z-index:4;
+    top:calc(max(env(safe-area-inset-top,0px),var(--top-padding,0px)) + 8px); right:12px;
+    width:42px; height:42px; min-height:42px; border-radius:50%;
+    display:grid; place-items:center; padding:0; color:var(--brass2);
+    background:rgba(20,22,16,.88); border:1.5px solid rgba(238,194,106,.55);
+    box-shadow:0 6px 16px rgba(0,0,0,.5);
+  }
+  #endSoundBtn svg{ width:21px; height:21px; }
+  @media (max-height:920px){ #endFact{ display:none; } }
+  @media (orientation:portrait) and (max-height:720px){
+    #endQuote{ display:none; }
+    .endPortrait .ivarAvatar{ width:48px; height:58px; }
+    #endOverlay h1{ font-size:30px; }
+    .endBtns .menuBtn{ min-height:44px; }
+    #endMenuBtn{ min-height:46px; }
+  }
+  @media (orientation:landscape) and (max-height:560px){
+    #endOverlay .kicker,#endQuote,#endText,#endOverlay .allyLine{ display:none; }
+    .endPortrait .ivarAvatar{ width:48px; height:58px; }
+    #endOverlay h1{ font-size:30px; }
+    #endScore{ font-size:18px; }
+    .endBtns .menuBtn{ min-height:42px; font-size:13.5px; }
+    #endMenuBtn{ min-height:44px; font-size:15px; }
+    .rewardBox .rline{ font-size:13px; }
+  }
 </style>
 </head>
 <body>
@@ -2970,6 +3053,7 @@
         </div>
 
         <div class="overlay" id="endOverlay" hidden>
+          <button type="button" id="endSoundBtn" aria-label="Geluid aan of uit"></button>
           <div class="endLeft">
           <div class="kicker" id="endKicker">Einde van de strijd</div>
           <div class="endPortrait">
@@ -5812,6 +5896,124 @@ function sndHorn(result){
   } else {
     playSfx('taps',0.78,{important:true});
   }
+}
+
+/* --- Erika: het Duitse marslied als marsband, ingebed in dit
+       bestand als noten (melodie in G-groot, met de drie
+       stampen xxx na elke regel). Speelt alleen als je als
+       Duitsers hebt gewonnen; de geluidsknop zet hem uit. --- */
+var erikaGain=null, erikaNodes=[], erikaTimer=null;
+var erikaPlaying=false, erikaWanted=false;
+/* [noot (MIDI, -1 = stamp), lengte in tellen]; 2/4-mars, 116 bpm */
+var ERIKA_A=[[59,1.5],[60,.5],[62,1],[62,1],[62,1],[67,1],[67,1],[71,1],
+  [71,1.5],[69,.5],[67,1],[-1,1],[-1,1],[-1,1],
+  [66,1],[67,1],[69,1],[-1,1],[-1,1],[-1,1],
+  [71,1.5],[69,.5],[67,1],[-1,1],[-1,1],[-1,1]];
+var ERIKA_B=[[62,1.5],[67,.5],[66,1],[66,1],[66,1],[66,1],[64,1],[66,1],
+  [67,1],[-1,1],[-1,1],[-1,1],
+  [66,1.5],[67,.5],[69,1],[69,1],[69,1],[69,1],
+  [74,1.5],[72,.5],[71,1],[-1,1],[-1,1],[-1,1]];
+/* bastoon per maat (G=43, C=48, D=50) */
+var ERIKA_ROOTS_A=[43,43,43,43,43,43,43,50,50,50,43,43,43];
+var ERIKA_ROOTS_B=[43,50,50,48,43,43,50,50,50,43,43,43];
+function erikaFreq(m){ return 440*Math.pow(2,(m-69)/12); }
+function erikaHarmony(m){
+  var scale=[57,59,60,62,64,66,67,69,71,72,74,76], i=scale.indexOf(m);
+  return i>=2 ? scale[i-2] : m-4;
+}
+function erikaTone(midi,t,dur,vol,type,lowpass){
+  var g=AC.createGain(), f=AC.createBiquadFilter();
+  f.type='lowpass';
+  f.frequency.setValueAtTime(lowpass||2600,t);
+  f.frequency.exponentialRampToValueAtTime(1400,t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.035);
+  g.gain.setValueAtTime(vol,Math.max(t+0.04,t+dur-0.07));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  f.connect(g); g.connect(erikaGain);
+  [0,6].forEach(function(detune){
+    var o=AC.createOscillator();
+    o.type=type||'sawtooth'; o.frequency.value=erikaFreq(midi); o.detune.value=detune;
+    o.connect(f); o.start(t); o.stop(t+dur+0.03);
+    erikaNodes.push(o);
+  });
+}
+function erikaDrum(t,kind){
+  try{
+    if(kind==='bass'||kind==='stomp'){
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine';
+      o.frequency.setValueAtTime(kind==='stomp'?120:105,t);
+      o.frequency.exponentialRampToValueAtTime(44,t+0.16);
+      g.gain.setValueAtTime(kind==='stomp'?0.34:0.2,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.22);
+      o.connect(g); g.connect(erikaGain); o.start(t); o.stop(t+0.25);
+      erikaNodes.push(o);
+    }
+    var src=AC.createBufferSource(); src.buffer=noiseBuffer(0.25);
+    var f=AC.createBiquadFilter(), ng=AC.createGain();
+    if(kind==='snare'||kind==='snareSoft'){
+      f.type='bandpass'; f.frequency.value=1900; f.Q.value=0.7;
+    } else { f.type='lowpass'; f.frequency.value=520; }
+    var vol=kind==='stomp'?0.22:kind==='snare'?0.11:kind==='snareSoft'?0.045:0.07;
+    ng.gain.setValueAtTime(vol,t);
+    ng.gain.exponentialRampToValueAtTime(0.0001,t+(kind==='stomp'?0.18:0.11));
+    src.connect(f); f.connect(ng); ng.connect(erikaGain);
+    src.start(t); src.stop(t+0.25);
+    erikaNodes.push(src);
+  }catch(e){}
+}
+function stopErika(){
+  erikaWanted=false; erikaPlaying=false;
+  if(erikaTimer){ clearTimeout(erikaTimer); erikaTimer=null; }
+  if(erikaGain && AC){
+    var g=erikaGain, nodes=erikaNodes;
+    try{
+      g.gain.cancelScheduledValues(AC.currentTime);
+      g.gain.setTargetAtTime(0.0001,AC.currentTime,0.06);
+    }catch(e){}
+    setTimeout(function(){
+      nodes.forEach(function(n){ try{ n.stop(); }catch(e){} });
+      try{ g.disconnect(); }catch(e){}
+    },350);
+  }
+  erikaGain=null; erikaNodes=[];
+}
+function playErika(){
+  erikaWanted=true;
+  if(!soundOn) return false;
+  ensureAudio();
+  if(!AC || !master) return false;
+  stopErika(); erikaWanted=true;
+  erikaGain=AC.createGain(); erikaGain.gain.value=0.75; erikaGain.connect(master);
+  erikaPlaying=true;
+  var beat=60/116, t0=AC.currentTime+0.08, pos=0;
+  /* couplet: A A B A (Auf der Heide ... Denn ihr Herz ... Auf der Heide) */
+  [[ERIKA_A,ERIKA_ROOTS_A],[ERIKA_A,ERIKA_ROOTS_A],
+   [ERIKA_B,ERIKA_ROOTS_B],[ERIKA_A,ERIKA_ROOTS_A]].forEach(function(sec){
+    var notes=sec[0], roots=sec[1], secStart=pos;
+    notes.forEach(function(n){
+      var t=t0+pos*beat, dur=n[1]*beat;
+      if(n[0]<0){ erikaDrum(t,'stomp'); }
+      else{
+        erikaTone(n[0],t,Math.max(0.12,dur*0.92),0.1,'sawtooth',2800);
+        erikaTone(erikaHarmony(n[0]),t,Math.max(0.12,dur*0.92),0.042,'sawtooth',2000);
+        erikaTone(n[0]-12,t,Math.max(0.12,dur*0.9),0.032,'triangle',1200);
+      }
+      pos+=n[1];
+    });
+    for(var bar=0;bar<roots.length;bar++){
+      var bt=t0+(secStart+bar*2)*beat;
+      erikaTone(roots[bar],bt,beat*0.92,0.105,'triangle',700);
+      erikaTone(roots[bar]+7,bt+beat,beat*0.92,0.08,'triangle',700);
+      erikaDrum(bt,'bass'); erikaDrum(bt+beat,'snare');
+      erikaDrum(bt+beat*0.5,'snareSoft'); erikaDrum(bt+beat*1.5,'snareSoft');
+    }
+  });
+  erikaTimer=setTimeout(function(){
+    erikaPlaying=false; erikaWanted=false; erikaGain=null; erikaNodes=[]; erikaTimer=null;
+  },(pos*beat+0.4)*1000);
+  return true;
 }
 
 /* --- tankmotoren en rupsbanden: zachte loop die meebeweegt met
@@ -10747,6 +10949,7 @@ function updateHUD(force){
 
 /* ================= Spelverloop ================= */
 function hideOverlays(){
+  if(typeof stopErika==='function') stopErika();
   ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox','moreSheet','leaveOverlay'].forEach(function(id){
     document.getElementById(id).hidden=true;
   });
@@ -11840,6 +12043,7 @@ function endGame(winner,how){
   var rhtml='';
   if(G.mode==='campaign' && winner==='ally') rhtml+=starHTML(stars,'rstars');
   rhtml+='<div class="rline">+<b>'+reward+' munten</b> verdiend</div>';
+  if(winner==='ally' && isDE()) rhtml+='<div class="rline erikaLine">\u266a Erika</div>';
   if(dailyRewardLine>0) rhtml+='<div class="rline">Dagmissie volbracht: <b>+'+dailyRewardLine+' munten</b> extra!</div>';
   if(chestEarned) rhtml+='<div class="rline">Schatkist verdiend: <b>'+CHESTS[chestEarned].name+'</b>!</div>';
   chestLines.forEach(function(nm){
@@ -11910,9 +12114,14 @@ function endGame(winner,how){
       :how==='hq'?'Het vijandelijke hoofdkwartier is veroverd. De overkant van de rivier is van jou, generaal!'
       :how==='overtime'?'In de verlenging sloeg je als eerste toe. Wat een ontknoping!'
       :'De tijd is om en jij hebt meer stellingen veroverd dan de vijand. Goed gevochten, '+genName().toLowerCase()+'!';
-    sndHorn(true);
-    setTimeout(function(){ speakLine(rankUp?'ivar_win_rank':'ivar_win',{priority:true}); },900);
-    germanShout('de_gen_lose',0.95,4200);
+    if(isDE()){
+      /* als Duitsers gewonnen: Erika als marsband, geen stem eroverheen */
+      setTimeout(function(){ if(G.state==='ended') playErika(); },650);
+    } else {
+      sndHorn(true);
+      setTimeout(function(){ speakLine(rankUp?'ivar_win_rank':'ivar_win',{priority:true}); },900);
+      germanShout('de_gen_lose',0.95,4200);
+    }
   } else if(winner==='enemy'){
     title.textContent='Verslagen…'; title.className='lose';
     if(quote) quote.textContent=isDE()?'\u201cNeu formieren und erneut angreifen. Wir geben nicht auf!\u201d — General Igorovich':'\u201cHergroeperen en opnieuw proberen. Wij geven niet op!\u201d — Generaal Dano';
@@ -12419,6 +12628,8 @@ function refreshIcons(){
   soundBtn.innerHTML=soundOn
     ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>'
     :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+  var endSoundBtnEl=document.getElementById('endSoundBtn');
+  if(endSoundBtnEl) endSoundBtnEl.innerHTML=soundBtn.innerHTML;
   var fsBtnEl=document.getElementById('fsBtn');
   if(fsBtnEl) fsBtnEl.innerHTML=isFullscreen()
     ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
@@ -12476,7 +12687,7 @@ document.getElementById('leaveYesBtn').addEventListener('click',function(){
 });
 document.addEventListener('visibilitychange',function(){
   if(document.hidden){
-    stopSpeaking();
+    stopSpeaking(); stopErika();
     saveProfile();
     if(G && G.state==='playing'){
       G.state='paused';
@@ -12499,12 +12710,18 @@ window.addEventListener('pagehide',function(){
     refreshIcons();
   }
 });
-soundBtn.addEventListener('click',function(){
+function toggleSound(){
   soundOn=!soundOn;
-  if(!soundOn) stopSpeaking();
+  if(!soundOn){ stopSpeaking(); stopErika(); }
   saveProfile(); ensureAudio(); refreshIcons(); refreshAmbient();
-  if(soundOn) beep(880,0.06,'square',0.03);
-});
+  if(soundOn){
+    /* stond Erika klaar op het eindscherm, start hem dan alsnog */
+    if(erikaWanted && !erikaPlaying && !document.getElementById('endOverlay').hidden) playErika();
+    else beep(880,0.06,'square',0.03);
+  }
+}
+soundBtn.addEventListener('click',toggleSound);
+document.getElementById('endSoundBtn').addEventListener('click',toggleSound);
 
 
 /* ================= Tutorial (training) =================
