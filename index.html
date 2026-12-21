@@ -1219,19 +1219,19 @@
   .menuBtns{
     flex:1 1 auto; min-height:0; width:min(560px,100%); max-height:580px; margin:0;
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-rows:repeat(6,minmax(0,1fr)); gap:clamp(5px,1dvh,9px);
+    grid-template-rows:repeat(7,minmax(0,1fr)); gap:clamp(5px,1dvh,9px);
   }
   /* wint van de oude flex-shrink:0 op overlay-kinderen: raster mag krimpen */
   #startOverlay > .menuBtns{ flex:1 1 auto; min-height:0; }
   #endOverlay > .endLeft,#endOverlay > .endRight{ flex-shrink:1; min-height:0; }
   .menuBtns .menuBtn{
-    min-height:0; min-width:0; height:100%; padding:4px 10px; line-height:1.08; overflow:hidden;
-    font-size:clamp(14px,2.3dvh,18px);
+    min-height:0; min-width:0; height:100%; padding:3px 10px; line-height:1.0; overflow:hidden;
+    font-size:clamp(12.5px,1.9dvh,16px);
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
   }
-  .menuBtns .menuBtn.wide{ grid-column:1/-1; font-size:clamp(17px,3.1dvh,23px); }
+  .menuBtns .menuBtn.wide{ grid-column:1/-1; font-size:clamp(16px,2.8dvh,22px); }
   .menuBtns .menuBtn small{
-    font-size:clamp(10.5px,1.7dvh,12.5px); white-space:nowrap;
+    font-size:clamp(9.5px,1.45dvh,11.5px); white-space:nowrap;
     overflow:hidden; text-overflow:ellipsis; max-width:100%;
   }
   .diffRow{ flex:0 0 auto; width:min(560px,100%); margin:0; flex-wrap:nowrap; }
@@ -1241,7 +1241,7 @@
   #startOverlay .factCard #factBtn{
     position:absolute; top:8px; right:10px; min-height:40px; padding:6px 13px;
   }
-  #startOverlay .factCard p{ padding-right:92px; }
+  #startOverlay .factCard p{ padding-right:118px; }
   .factCard p{
     font-size:clamp(12px,1.9dvh,14px); line-height:1.4;
     display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
@@ -1584,6 +1584,349 @@
   }
   html.standalone #fsMenuBtn{ display:none; }
   html.standalone #voiceBtn{ grid-column:1/-1; }
+
+  /* ================= Schatkisten, dagelijkse beloning & trofeeënpad =================
+     WO2-stijl: legergroen en goud, militaire kratten met stencils,
+     medailles als trofeeën en een veldkaart met stempels als pad. */
+  .menuBtns .menuBtn{ position:relative; }
+  .btnBadge{
+    position:absolute; top:5px; right:5px; min-width:23px; height:23px; padding:0 6px;
+    border-radius:999px; display:grid; place-items:center; z-index:2;
+    background:radial-gradient(circle at 35% 30%, #ffb08a, #c23b22 72%);
+    border:2px solid #ffe9a8; color:#fff; font-family:"Barlow",sans-serif;
+    font-size:12.5px; font-weight:800; letter-spacing:0; text-transform:none;
+    box-shadow:0 3px 8px rgba(0,0,0,.55); animation:badgePulse 1.1s ease-in-out infinite alternate;
+  }
+  .btnBadge[hidden]{ display:none; }
+  @keyframes badgePulse{ from{ transform:scale(1); } to{ transform:scale(1.14); } }
+  .menuBtn.rewardsBtn{
+    background:linear-gradient(180deg,#5d6b38,#3d4726 58%,#2b331c); color:#f4efdb;
+    border-color:#a9bd6d; box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 4px 0 #141a0c, 0 12px 22px rgba(0,0,0,.45);
+  }
+  .menuBtn.rewardsBtn small{ color:#d9e6ae; opacity:1; }
+  #rewardsOverlay .panelHead h2,#trophyOverlay .panelHead h2{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .menuBtn.trophyBtn{
+    background:linear-gradient(180deg,#6b5a26,#4a3d18 58%,#332a10); color:#fff3d0;
+    border-color:var(--brass2); box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 4px 0 #1c1506, 0 12px 22px rgba(0,0,0,.45);
+  }
+  .menuBtn.trophyBtn small{ color:#f4dfae; opacity:1; }
+  #trophyPill{ cursor:pointer; color:#ffe9a8; border-color:#8a5f14; font-family:inherit; }
+  #trophyPill .trophyIco{ width:15px; height:18px; flex:0 0 15px; display:block; }
+  @media (max-width:560px){ #trophyPill .trophyIco{ width:13px; height:16px; flex-basis:13px; } }
+
+  .rewardCard{
+    background:linear-gradient(180deg, rgba(52,60,36,.96), rgba(28,32,20,.96));
+    border:1.5px solid #7d8a52; border-radius:12px; padding:13px 14px; margin:0 0 12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 10px 24px rgba(0,0,0,.45);
+  }
+  .rewardCard h3{
+    margin:0 0 3px; font-family:"Stardos Stencil",serif; font-weight:700; font-size:20px;
+    letter-spacing:.04em; text-transform:uppercase; color:#f4efdb;
+  }
+  .rewardCard h3 .accent{ color:var(--brass2); }
+  .rewardCard p{ margin:2px 0 8px; color:var(--muted); font-size:13.5px; line-height:1.45; max-width:none; text-shadow:none; }
+  .rewardCard p b{ color:var(--brass2); }
+  .streakLine{
+    display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:6px 0 10px;
+    font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.05em; text-transform:uppercase; font-size:14px;
+  }
+  .streakFlame{
+    display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--brass) 72%);
+    border:2px solid #8a5f14; color:#5c3f08; font-size:17px; font-weight:800;
+    box-shadow:0 4px 10px rgba(0,0,0,.5);
+  }
+  .weekGrid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; margin:0 0 11px; }
+  .dayTile{
+    border:1.5px solid var(--line); border-radius:9px; padding:7px 2px 6px; text-align:center;
+    background:linear-gradient(180deg,#33382c,#20241b); color:var(--muted); position:relative; min-width:0;
+  }
+  .dayTile .dnum{ font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
+  .dayTile .dico{ height:34px; display:grid; place-items:center; margin:2px 0 1px; }
+  .dayTile .dico svg{ width:36px; height:30px; }
+  .dayTile .dlbl{ font-size:10px; font-weight:700; line-height:1.18; color:#e6e2cf; }
+  .dayTile.done{ border-color:#5d7a3a; background:linear-gradient(180deg,#3a4626,#262e18); }
+  .dayTile.done::after{
+    content:"✓"; position:absolute; top:-8px; right:-5px; width:20px; height:20px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #cde69a, #7ba23f 72%); border:2px solid #42561e;
+    color:#1c2408; font-size:12px; font-weight:800; display:grid; place-items:center;
+    box-shadow:0 3px 7px rgba(0,0,0,.5);
+  }
+  .dayTile.today{
+    border-color:var(--brass2); color:#fff3d0;
+    background:linear-gradient(180deg,#5a4a1e,#3a2f12);
+    box-shadow:0 0 0 1px rgba(238,194,106,.55), 0 0 16px rgba(217,164,65,.4);
+    animation:todayGlow 1s ease-in-out infinite alternate;
+  }
+  @keyframes todayGlow{ from{ filter:brightness(1); } to{ filter:brightness(1.22); } }
+  .claimBtn{
+    width:100%; min-height:54px; border-radius:10px; border:1px solid #8a5f14; padding:10px 16px;
+    background:linear-gradient(180deg,#f4cd76,#d9a441 55%,#b9822a); color:#2a1d05;
+    font-family:"Stardos Stencil",serif; font-weight:700; font-size:19px; letter-spacing:.05em; text-transform:uppercase;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 5px 0 #7a5210, 0 14px 26px rgba(0,0,0,.5);
+  }
+  .claimBtn:active{ transform:translateY(3px); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 2px 0 #7a5210; }
+  .claimBtn:disabled{ filter:grayscale(.7) brightness(.8); cursor:default; }
+  .claimBtn small{ display:block; font-family:"Barlow",sans-serif; font-size:12.5px; font-weight:700; letter-spacing:.02em; text-transform:none; }
+
+  .chestGrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:0 0 4px; }
+  .chestTile{
+    border:1.5px solid var(--line); border-radius:11px; padding:10px 7px 9px; text-align:center;
+    background:linear-gradient(180deg,#32382b,#1e2219 65%); position:relative;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.42);
+    display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0;
+  }
+  .chestTile.has{ border-color:var(--brass); }
+  .chestTile .chestSvg{ width:min(96px,100%); height:auto; display:block; }
+  .chestTile h4{ margin:3px 0 0; font-family:"Oswald",sans-serif; font-size:15px; letter-spacing:.04em; text-transform:uppercase; color:#f4efdb; }
+  .chestTile .cdesc{ font-size:11.5px; color:var(--muted); line-height:1.3; min-height:30px; }
+  .chestCount{
+    position:absolute; top:-9px; right:-6px; min-width:28px; height:28px; padding:0 7px; border-radius:999px;
+    display:grid; place-items:center; z-index:2;
+    background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--brass) 72%); border:2px solid #8a5f14;
+    color:#3a2a05; font-weight:800; font-size:14px; box-shadow:0 4px 9px rgba(0,0,0,.55);
+  }
+  .chestCount.zero{ background:radial-gradient(circle at 35% 30%, #8b8d80, #55584c 72%); border-color:#33362c; color:#e8e6da; }
+  .openChestBtn{
+    width:100%; min-height:46px; margin-top:5px; border-radius:8px; border:1px solid #8a5f14; padding:8px 6px;
+    background:linear-gradient(180deg,#f4cd76,#d9a441 55%,#b9822a); color:#2a1d05;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:14px; letter-spacing:.04em; text-transform:uppercase;
+    box-shadow:0 3px 0 #7a5210;
+  }
+  .openChestBtn:active{ transform:translateY(2px); box-shadow:0 1px 0 #7a5210; }
+  .openChestBtn:disabled{ filter:grayscale(.8) brightness(.72); cursor:default; }
+  .earnList{ margin:4px 0 2px; padding:0; list-style:none; display:grid; gap:6px; }
+  .earnList li{
+    display:flex; gap:9px; align-items:center; font-size:13.5px; color:#e6e2cf; line-height:1.35;
+    background:rgba(0,0,0,.32); border:1px solid var(--line); border-radius:8px; padding:7px 10px;
+  }
+  .earnList li svg{ width:34px; height:auto; flex:0 0 34px; }
+  .earnList li b{ color:var(--brass2); }
+  @media (max-width:460px){
+    .chestGrid{ gap:7px; }
+    .chestTile .cdesc{ font-size:10.5px; }
+    .dayTile .dlbl{ font-size:9.5px; }
+    .dayTile .dico svg{ width:30px; height:25px; }
+  }
+
+  /* ---------- Trofeeënpad als veldkaart ---------- */
+  .arenaHero{
+    position:relative; overflow:hidden; border:1.5px solid var(--brass); border-radius:13px;
+    padding:14px 15px 13px; margin:0 0 6px; text-align:left;
+    background:
+      repeating-linear-gradient(0deg, rgba(238,194,106,.05) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(238,194,106,.05) 0 1px, transparent 1px 34px),
+      linear-gradient(180deg, rgba(74,64,32,.96), rgba(36,32,18,.97));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), 0 12px 28px rgba(0,0,0,.5);
+  }
+  .arenaHero .aTop{ display:flex; align-items:center; gap:13px; }
+  .arenaHero .trophyIco{ width:60px; height:72px; flex:0 0 60px; filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)); }
+  .arenaHero .aKick{ font-size:10.5px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--brass2); }
+  .arenaHero .aName{
+    font-family:"Stardos Stencil",serif; font-weight:700; font-size:clamp(24px,6.4vw,34px); line-height:1.02;
+    text-transform:uppercase; color:#f7f1dc; text-shadow:0 3px 0 rgba(0,0,0,.5);
+  }
+  .arenaHero .aSub{ color:#e8dcb4; font-size:13.5px; margin-top:2px; }
+  .arenaHero .aTrophies{
+    margin-left:auto; text-align:center; flex:0 0 auto;
+    background:rgba(0,0,0,.42); border:1.5px solid var(--brass); border-radius:11px; padding:7px 13px 6px;
+  }
+  .arenaHero .aTrophies .n{ font-family:"Oswald",sans-serif; font-weight:700; font-size:27px; line-height:1; color:#ffe9a8; font-variant-numeric:tabular-nums; }
+  .arenaHero .aTrophies .l{ font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--brass2); margin-top:2px; }
+  .arenaTrack{
+    height:17px; border-radius:5px; position:relative; overflow:hidden; margin:12px 0 6px;
+    background:linear-gradient(180deg,#241f10,#171308); border:1px solid #6b5a30;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.75);
+  }
+  .arenaFill{
+    position:absolute; inset:0; width:100%; display:block; transform-origin:left center;
+    background:linear-gradient(180deg,#ffe9a8,#eec26a 45%,#c9973f);
+    box-shadow:0 0 12px rgba(238,194,106,.65); transition:transform .5s ease;
+  }
+  .arenaMeta{ display:flex; justify-content:space-between; gap:10px; font-size:12.5px; font-weight:700; color:#e8dcb4; }
+  .nextRewardLine{
+    margin-top:10px; display:flex; align-items:center; gap:10px;
+    background:rgba(0,0,0,.4); border:1px dashed rgba(238,194,106,.55); border-radius:9px; padding:8px 11px;
+    font-size:13.5px; color:#f0ead2; line-height:1.35;
+  }
+  .nextRewardLine svg{ width:38px; height:auto; flex:0 0 38px; }
+  .nextRewardLine b{ color:var(--brass2); }
+  .road{ position:relative; padding:14px 0 8px; }
+  .road::before{
+    content:""; position:absolute; top:0; bottom:0; left:50%; width:0;
+    border-left:4px dashed rgba(238,194,106,.42); transform:translateX(-2px);
+  }
+  .roadGate{
+    position:relative; z-index:2; margin:16px auto 14px; width:fit-content; max-width:94%;
+    text-align:center; padding:8px 20px 7px; border-radius:9px;
+    background:linear-gradient(180deg,#4a4226,#2e2812); border:2px solid var(--brass);
+    box-shadow:0 10px 22px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .roadGate .gKick{ font-size:9.5px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--brass2); }
+  .roadGate .gName{ font-family:"Stardos Stencil",serif; font-weight:700; font-size:21px; letter-spacing:.04em; text-transform:uppercase; color:#f7f1dc; line-height:1.05; }
+  .roadGate .gSub{ font-size:12px; color:#e8dcb4; font-weight:600; }
+  .roadGate.reached{ border-color:#a9bd6d; }
+  .roadGate.lockedGate{ filter:grayscale(.55) brightness(.82); }
+  .roadNode{ position:relative; z-index:1; display:flex; align-items:center; min-height:86px; margin:2px 0; }
+  .roadNode .roadDot{
+    position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;
+    width:56px; height:56px; border-radius:50%; display:grid; place-items:center; text-align:center;
+    background:radial-gradient(circle at 35% 30%, #4a5040, #262b20 72%);
+    border:3px solid var(--line); color:#e6e2cf;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:14px; line-height:1.05;
+    box-shadow:0 7px 16px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.14);
+    font-variant-numeric:tabular-nums;
+  }
+  .roadNode .roadDot small{ display:block; font-size:7.5px; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); }
+  .roadNode.claimed .roadDot{
+    background:radial-gradient(circle at 35% 30%, #cde69a, #7ba23f 72%); border-color:#42561e; color:#1c2408;
+  }
+  .roadNode.claimed .roadDot small{ color:#33431a; }
+  .roadNode.ready .roadDot{
+    background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--brass) 72%); border-color:#8a5f14; color:#3a2a05;
+    animation:badgePulse .9s ease-in-out infinite alternate;
+  }
+  .roadNode.ready .roadDot small{ color:#6b4d0d; }
+  .roadNode.nextNode .roadDot{ border-color:var(--brass2); color:#ffe9a8; box-shadow:0 7px 16px rgba(0,0,0,.55), 0 0 16px rgba(217,164,65,.45); }
+  .roadCard{
+    width:calc(50% - 42px); position:relative;
+    border:1.5px solid var(--line); border-radius:11px; padding:9px 11px;
+    background:linear-gradient(180deg,#32382b,#20241b 65%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px rgba(0,0,0,.42);
+  }
+  .roadNode.left .roadCard{ margin-right:auto; text-align:right; }
+  .roadNode.right .roadCard{ margin-left:auto; text-align:left; }
+  .roadNode.lockedNode .roadCard{ opacity:.62; filter:grayscale(.5); }
+  .roadNode.ready .roadCard{ border-color:var(--brass2); box-shadow:0 0 0 1px rgba(238,194,106,.5), 0 0 18px rgba(217,164,65,.35); }
+  .roadCard .rIco{ height:44px; display:flex; align-items:center; }
+  .roadNode.left .roadCard .rIco{ justify-content:flex-end; }
+  .roadCard .rIco svg{ width:56px; height:44px; }
+  .roadCard .rName{ font-family:"Oswald",sans-serif; font-weight:600; font-size:15.5px; letter-spacing:.03em; text-transform:uppercase; color:#f4efdb; line-height:1.12; }
+  .roadCard .rSub{ font-size:12px; color:var(--muted); margin-top:1px; line-height:1.3; }
+  .roadClaimBtn{
+    margin-top:7px; width:100%; min-height:44px; border-radius:8px; border:1px solid #8a5f14; padding:8px 8px;
+    background:linear-gradient(180deg,#f4cd76,#d9a441 55%,#b9822a); color:#2a1d05;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:14.5px; letter-spacing:.05em; text-transform:uppercase;
+    box-shadow:0 3px 0 #7a5210;
+  }
+  .roadClaimBtn:active{ transform:translateY(2px); box-shadow:0 1px 0 #7a5210; }
+  .stamp{
+    display:inline-block; margin-top:7px; padding:3px 10px; border:2.5px solid #9cc95e; border-radius:5px;
+    color:#b7dd84; font-family:"Stardos Stencil",serif; font-weight:700; font-size:13px;
+    letter-spacing:.14em; text-transform:uppercase; transform:rotate(-6deg); opacity:.92;
+  }
+  .roadMsg{
+    margin:0 0 10px; padding:10px 13px; border-radius:10px; text-align:center;
+    background:rgba(52,64,32,.92); border:1.5px solid #a9bd6d; color:#eaf3cf;
+    font-weight:700; font-size:14.5px; line-height:1.4;
+  }
+  .roadMsg[hidden]{ display:none; }
+  @media (max-width:460px){
+    .roadCard{ width:calc(50% - 36px); padding:8px 9px; }
+    .roadNode .roadDot{ width:50px; height:50px; font-size:12.5px; }
+    .arenaHero .trophyIco{ width:48px; height:58px; flex-basis:48px; }
+    .arenaHero .aTrophies{ padding:6px 10px 5px; }
+    .arenaHero .aTrophies .n{ font-size:23px; }
+  }
+
+  /* ---------- Modals: dagelijkse beloning & kist openen ---------- */
+  .modalOverlay{
+    position:fixed; inset:0; z-index:70; display:flex; align-items:center; justify-content:center;
+    padding:max(14px,env(safe-area-inset-top,0px)) 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+    background:rgba(8,10,6,.78);
+  }
+  .modalOverlay[hidden]{ display:none; }
+  #chestModal{ z-index:80; }
+  .modalCard{
+    width:min(480px,100%); max-height:100%; overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
+    text-align:center; padding:20px 18px 18px; border-radius:16px;
+    background:
+      repeating-linear-gradient(0deg, rgba(238,194,106,.045) 0 1px, transparent 1px 36px),
+      repeating-linear-gradient(90deg, rgba(238,194,106,.045) 0 1px, transparent 1px 36px),
+      linear-gradient(180deg,#2c3122,#1a1e13 70%);
+    border:2px solid var(--brass);
+    box-shadow:0 30px 70px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.14);
+    animation:modalPop .28s cubic-bezier(.2,1.4,.4,1);
+  }
+  @keyframes modalPop{ from{ transform:scale(.86) translateY(16px); opacity:0; } to{ transform:scale(1) translateY(0); opacity:1; } }
+  .modalCard .kicker{ letter-spacing:.26em; text-transform:uppercase; font-size:11px; color:var(--brass2); font-weight:800; }
+  .modalCard h2{
+    font-family:"Stardos Stencil",serif; font-weight:700; font-size:clamp(27px,7.4vw,38px); line-height:1.04;
+    margin:5px 0 4px; text-transform:uppercase; color:#f7f1dc; text-shadow:0 3px 0 rgba(0,0,0,.5);
+  }
+  .modalCard h2 .accent{ color:var(--brass2); }
+  .modalCard p{ color:#e6e2cf; font-size:14.5px; line-height:1.45; margin:4px auto 10px; max-width:380px; }
+  .modalCard p b{ color:var(--brass2); }
+  .modalBtns{ display:flex; flex-direction:column; gap:9px; margin-top:12px; }
+  .modalBtns .claimBtn{ min-height:56px; }
+  .modalBtns .menuBtn{ width:100%; }
+  .dailyBigReward{ display:grid; place-items:center; margin:6px 0 2px; }
+  .dailyBigReward svg{ width:150px; height:118px; filter:drop-shadow(0 14px 22px rgba(0,0,0,.6)); animation:chestWiggle 1.6s ease-in-out infinite; }
+  .dailyBigReward .bigCoins{
+    font-family:"Stardos Stencil",serif; font-weight:700; font-size:52px; color:#ffe9a8; line-height:1.1;
+    text-shadow:0 3px 0 rgba(0,0,0,.55), 0 0 26px rgba(217,164,65,.45);
+  }
+  .chestStage{ position:relative; display:grid; place-items:center; padding:8px 0 2px; min-height:190px; }
+  .chestStage .chestSvg{ width:min(250px,72vw); height:auto; filter:drop-shadow(0 20px 28px rgba(0,0,0,.65)); }
+  .chestStage:not(.opened) .chestSvg{ animation:chestWiggle 1.5s ease-in-out infinite; transform-origin:50% 88%; }
+  @keyframes chestWiggle{
+    0%,100%{ transform:rotate(0deg) translateY(0); }
+    8%{ transform:rotate(-2.4deg) translateY(-2px); }
+    16%{ transform:rotate(2.4deg); }
+    24%{ transform:rotate(-1.6deg); }
+    32%{ transform:rotate(0deg); }
+  }
+  .chestStage .chestLid{ transform-box:fill-box; transform-origin:50% 100%; transition:transform .55s cubic-bezier(.25,1.3,.4,1); }
+  .chestStage.opened .chestLid{ transform:translateY(-26%) rotate(-13deg); }
+  .chestStage .chestGlow{ opacity:0; transition:opacity .4s ease .12s; }
+  .chestStage.opened .chestGlow{ opacity:1; }
+  .chestRays{
+    position:absolute; left:50%; top:44%; width:330px; height:330px; margin:-165px 0 0 -165px;
+    border-radius:50%; pointer-events:none; opacity:0; transform:scale(.4) rotate(0deg);
+    background:repeating-conic-gradient(from 0deg, rgba(255,233,168,.34) 0deg 9deg, transparent 9deg 24deg);
+    -webkit-mask-image:radial-gradient(circle, #000 0%, transparent 68%);
+    mask-image:radial-gradient(circle, #000 0%, transparent 68%);
+    transition:opacity .45s ease, transform .8s ease;
+  }
+  .chestStage.opened .chestRays{ opacity:1; transform:scale(1) rotate(26deg); }
+  .coinBurst{ position:absolute; left:50%; top:46%; width:0; height:0; pointer-events:none; z-index:3; }
+  .coinBurst i{
+    position:absolute; left:-11px; top:-11px; width:22px; height:22px; border-radius:50%;
+    display:grid; place-items:center; font-style:normal; font-size:11px; font-weight:800; color:#5c3f08;
+    background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--brass) 72%); border:2px solid #8a5f14;
+    box-shadow:0 4px 9px rgba(0,0,0,.5); opacity:0;
+  }
+  .chestStage.opened .coinBurst i{ animation:coinFly .95s cubic-bezier(.2,.8,.3,1) forwards; }
+  @keyframes coinFly{
+    0%{ transform:translate(0,0) scale(.5); opacity:0; }
+    18%{ opacity:1; }
+    100%{ transform:translate(var(--tx),var(--ty)) scale(1) rotate(var(--rot)); opacity:0; }
+  }
+  .chestLoot{ display:grid; gap:8px; margin-top:8px; }
+  .lootItem{
+    display:flex; align-items:center; gap:12px; text-align:left;
+    background:rgba(0,0,0,.42); border:1.5px solid var(--brass); border-radius:11px; padding:9px 13px;
+    animation:lootPop .45s cubic-bezier(.2,1.5,.4,1) backwards;
+  }
+  .lootItem:nth-child(2){ animation-delay:.16s; }
+  .lootItem:nth-child(3){ animation-delay:.32s; }
+  @keyframes lootPop{ from{ transform:scale(.7) translateY(14px); opacity:0; } to{ transform:scale(1) translateY(0); opacity:1; } }
+  .lootItem .lIco{ flex:0 0 52px; display:grid; place-items:center; }
+  .lootItem .lIco svg{ width:auto; height:42px; max-width:56px; }
+  .lootItem .lIco canvas{ width:64px; height:40px; border-radius:6px; border:1px solid rgba(0,0,0,.55); display:block; }
+  .lootItem .lName{ font-family:"Oswald",sans-serif; font-weight:700; font-size:18px; letter-spacing:.03em; text-transform:uppercase; color:#fff3d0; line-height:1.12; }
+  .lootItem .lSub{ font-size:12.5px; color:var(--muted); line-height:1.3; }
+  .lootCoin{
+    width:40px; height:40px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--brass) 72%); border:2.5px solid #8a5f14;
+    color:#5c3f08; font-weight:800; font-size:18px; box-shadow:0 5px 12px rgba(0,0,0,.5);
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btnBadge,.dayTile.today,.roadNode.ready .roadDot,.chestStage:not(.opened) .chestSvg,
+    .dailyBigReward svg,.modalCard,.lootItem{ animation:none; }
+    .chestStage .chestLid,.chestRays,.arenaFill{ transition:none; }
+    .chestStage.opened .coinBurst i{ animation:none; opacity:0; }
+  }
 </style>
 </head>
 <body>
@@ -1604,7 +1947,7 @@
     <p>Onder <b>Historie</b> in het menu vind je de vlaggen van alle landen, de belangrijkste personages en historische feiten bij elke missie. Met de <b>fullscreen-knop</b> (of toets F) speel je schermvullend.</p>
     <p>Nieuw hier? De <b>tutorial</b> in het menu leert je in een minuut hoe je kaarten inzet, brandstof spaart en bunkers verovert.</p>
     <p>Nieuw: <b>vrienden uitdagen</b> — deel je <b>uitdaging-code</b> en je vriend speelt tegen jouw deck, levels, evoluties en generaal. Plak andersom zijn code en neem het tegen hem op, inclusief zijn generaalsvaardigheden.</p>
-    <p>Ook in het spel: <b>nacht- en weermissies</b> (regen en modder vertragen voertuigen, mist verkleint het bereik, zoeklichten verlichten de nacht), <b>kaart-evoluties</b> op level 5 en 10, <b>rangen en medailles</b> van soldaat tot generaal, een <b>dagelijkse missie</b> met extra munten en de <b>gesproken bevelen</b> van generaal Ivar.</p>
+    <p>Ook in het spel: <b>nacht- en weermissies</b> (regen en modder vertragen voertuigen, mist verkleint het bereik, zoeklichten verlichten de nacht), <b>kaart-evoluties</b> op level 5 en 10, <b>rangen en medailles</b> van soldaat tot generaal, een <b>dagelijkse missie</b> met extra munten, <b>dagelijkse beloningen</b> met een streak, <b>schatkisten</b> in brons, zilver en goud, een <b>trofeeënpad</b> van Normandië naar Berlijn en de <b>gesproken bevelen</b> van generaal Ivar.</p>
   </aside>
 
   <main id="gameCol">
@@ -1680,13 +2023,16 @@
           </button>
           </div>
           <div class="walletRow">
-            <span class="pill"><span class="coinDot">M</span><span class="coinAmt">200</span>&nbsp;munten</span>
+            <span class="pill" title="Munten"><span class="coinDot">M</span><span class="coinAmt">200</span></span>
             <span class="pill" id="progressPill">Campagne: missie 1/10</span>
+            <button type="button" class="pill" id="trophyPill" aria-label="Naar het trofeeënpad"><span id="trophyPillIco"></span><span id="trophyPillAmt">0</span></button>
             <span class="pill" id="savePill" role="status">Voortgang wordt automatisch opgeslagen</span>
           </div>
           <div class="menuBtns">
             <button class="menuBtn wide" id="campaignBtn">Campagne<small id="campaignSub">13 missies · 3 eindbazen</small></button>
             <button class="menuBtn daily wide" id="dailyBtn">Dagelijkse missie<small id="dailySub">Elke dag een nieuwe uitdaging</small></button>
+            <button class="menuBtn rewardsBtn" id="rewardsBtn">Beloningen<small id="rewardsSub">Dagelijkse beloning &amp; schatkisten</small><span class="btnBadge" id="rewardsBadge" hidden></span></button>
+            <button class="menuBtn trophyBtn" id="trophyBtn">Trofeeënpad<small id="trophySub">0 trofeeën · Normandië</small><span class="btnBadge" id="trophyBadge" hidden></span></button>
             <button class="menuBtn secondary" id="freeBtn">Vrij gevecht<small>Direct het veld in</small></button>
             <button class="menuBtn friend" id="friendBtn">Vrienden uitdagen<small id="friendSub">Deel je deck-code</small></button>
             <button class="menuBtn secondary" id="collectionBtn">Kaarten &amp; upgrades<small id="collectionSub">16 kaarten · deck &amp; upgrades</small></button>
@@ -1761,7 +2107,7 @@
           <div class="saveBox">
             <h3>Voortgang bewaren</h3>
             <p id="saveStatus" role="status">Voortgang wordt automatisch opgeslagen op dit apparaat.</p>
-            <p>Campagne, munten, upgrades en je deck blijven bewaard als je de app sluit en opnieuw opent. Speel je ook in een andere browser of app, dan heeft die een eigen voortgang — zet hem over met een <b>save-code</b>: kopieer de code hier en plak hem op de andere plek.</p>
+            <p>Campagne, munten, upgrades, je deck, schatkisten, je streak en je trofeeën blijven bewaard als je de app sluit en opnieuw opent. Speel je ook in een andere browser of app, dan heeft die een eigen voortgang — zet hem over met een <b>save-code</b>: kopieer de code hier en plak hem op de andere plek.</p>
             <textarea id="saveCode" aria-label="Save-code" placeholder="Je save-code verschijnt hier…" spellcheck="false"></textarea>
             <div class="saveBtns">
               <button type="button" id="copySaveBtn">Kopieer save-code</button>
@@ -1825,6 +2171,16 @@
             </div>
           </div>
           </div>
+        </div>
+
+        <div class="overlay panelOverlay" id="rewardsOverlay" hidden>
+          <div class="panelHead"><h2>Je <span class="accent">schatkisten</span></h2><button class="closeBtn" id="rewardsClose">Terug</button></div>
+          <div class="panelScroll"><div id="rewardsBody"></div></div>
+        </div>
+
+        <div class="overlay panelOverlay" id="trophyOverlay" hidden>
+          <div class="panelHead"><h2>Het <span class="accent">trofeeënpad</span></h2><button class="closeBtn" id="trophyClose">Terug</button></div>
+          <div class="panelScroll"><div id="trophyBody"></div></div>
         </div>
 
         <div class="overlay panelOverlay" id="careerOverlay" hidden>
@@ -1902,6 +2258,30 @@
     <p>Generaalsvaardigheden kies je onder het veld (of met <b>Q</b>, <b>W</b>, <b>E</b>) en leg je daarna met een tik op het veld neer. Rook maakt je troepen onzichtbaar voor vijandelijk vuur.</p>
   </aside>
 </div>
+<div class="modalOverlay" id="dailyModal" hidden role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle">
+  <div class="modalCard">
+    <div class="kicker">Dagelijkse beloning</div>
+    <h2 id="dailyModalTitle">Welkom terug, <span class="accent">generaal!</span></h2>
+    <div id="dailyModalBody"></div>
+    <div class="modalBtns">
+      <button type="button" class="claimBtn" id="dailyClaimBtn">Haal beloning op</button>
+      <button type="button" class="menuBtn secondary" id="dailyLaterBtn">Later ophalen</button>
+    </div>
+  </div>
+</div>
+<div class="modalOverlay" id="chestModal" hidden role="dialog" aria-modal="true" aria-labelledby="chestTitle">
+  <div class="modalCard">
+    <div class="kicker" id="chestKicker">Militaire krat</div>
+    <h2 id="chestTitle">Schatkist</h2>
+    <div class="chestStage" id="chestStage"></div>
+    <div class="chestLoot" id="chestLoot" aria-live="polite"></div>
+    <div class="modalBtns">
+      <button type="button" class="claimBtn" id="chestOpenBtn">Open de kist</button>
+      <button type="button" class="claimBtn" id="chestAgainBtn" hidden>Nog een kist openen</button>
+      <button type="button" class="menuBtn secondary" id="chestCloseBtn" hidden>Mooi, bedankt!</button>
+    </div>
+  </div>
+</div>
 <div id="tutorialBox" hidden role="dialog" aria-label="Tutorial">
   <div class="tutHead"><span id="tutStepLbl">Stap 1 van 7</span><span class="tutDots" id="tutDots" aria-hidden="true"></span></div>
   <div id="tutTitle"></div>
@@ -1962,13 +2342,17 @@ var CARD_ORDER = ['infanterie','jeep','bazooka','mitrailleur','pantser','mortier
 var MAX_LEVEL = 10;
 var PROFILE = { coins:200, levels:{}, unlocked:{}, deck:DECK.slice(),
   generalName:'Ivar', lastFriend:null, tutorialDone:false,
+  chests:{ brons:0, zilver:0, goud:0 },
+  dailyReward:{ last:'', streak:0, bestStreak:0, total:0 },
+  trophies:0, trophyPeak:0, trophyClaimed:{},
   campaign:{ unlocked:1, stars:{}, completed:{} },
   xp:0, medals:{}, daily:{ date:'', progress:0, done:false },
   stats:{ battles:0, wins:0, losses:0, draws:0, campaignWins:0, freeWins:0,
     tanksDestroyed:0, unitsDestroyed:0, towersDestroyed:0,
     bossesDefeated:0, bossTypes:{}, abilitiesUsed:0, cardsPlayed:0,
     coinsEarned:0, dailyDone:0, flawlessWins:0, overtimeWins:0,
-    friendBattles:0, friendWins:0, friendLosses:0, friendDraws:0 } };
+    friendBattles:0, friendWins:0, friendLosses:0, friendDraws:0,
+    chestsOpened:0, chestsEarned:0, dailyRewards:0 } };
 CARD_ORDER.forEach(function(t){ PROFILE.levels[t]=1; PROFILE.unlocked[t]=false; });
 ['infanterie','jeep','bazooka','mitrailleur','pantser','mortier','lichtetank','sherman','zwaar','luchtaanval']
   .forEach(function(t){ PROFILE.unlocked[t]=true; });
@@ -2211,7 +2595,17 @@ var MEDALS = [
   { id:'vriend_1', icon:'⚔', name:'Vriendenverslager', desc:'Win een vriendenuitdaging.', target:1,
     value:function(){ return PROFILE.stats.friendWins; } },
   { id:'vriend_5', icon:'♜', name:'Kampioen van de vriendengroep', desc:'Win 5 vriendenuitdagingen.', target:5,
-    value:function(){ return PROFILE.stats.friendWins; } }
+    value:function(){ return PROFILE.stats.friendWins; } },
+  { id:'kist_1', icon:'★', name:'Eerste schatkist', desc:'Open je eerste schatkist.', target:1,
+    value:function(){ return PROFILE.stats.chestsOpened; } },
+  { id:'kist_10', icon:'★★', name:'Krattenkraker', desc:'Open 10 schatkisten.', target:10,
+    value:function(){ return PROFILE.stats.chestsOpened; } },
+  { id:'streak_7', icon:'☀', name:'Week aan het front', desc:'Haal 7 dagen achter elkaar je dagelijkse beloning op.', target:7,
+    value:function(){ return PROFILE.dailyReward.bestStreak; } },
+  { id:'trofee_600', icon:'♛', name:'Market Garden bereikt', desc:'Verzamel 600 trofeeën op het trofeeënpad.', target:600,
+    value:function(){ return PROFILE.trophyPeak; } },
+  { id:'trofee_2200', icon:'♛♛', name:'Berlijn bereikt', desc:'Verzamel 2.200 trofeeën op het trofeeënpad.', target:2200,
+    value:function(){ return PROFILE.trophyPeak; } }
 ];
 function checkMedals(){
   var fresh=[];
@@ -2252,6 +2646,7 @@ function dailyFor(dateStr){
 }
 var pendingDailyReward = 0;
 var pendingMedals = [];
+var pendingChestNames = []; /* kisten die tijdens dit gevecht verdiend zijn */
 function ensureDaily(){
   var today=todayStr();
   if(PROFILE.daily.date!==today){
@@ -2266,12 +2661,14 @@ function dailyProgress(type,n){
   if(PROFILE.daily.progress>=d.target){
     PROFILE.daily.done=true;
     PROFILE.coins+=d.reward;
+    addChest('zilver',1);
+    pendingChestNames.push('zilveren kist');
     PROFILE.stats.dailyDone++;
     PROFILE.stats.coinsEarned+=d.reward;
     pendingDailyReward=d.reward;
     pendingMedals=pendingMedals.concat(checkMedals());
     saveProfile();
-    if(typeof showBanner==='function') showBanner('Dagmissie volbracht! +'+d.reward+' munten');
+    if(typeof showBanner==='function') showBanner('Dagmissie volbracht! +'+d.reward+' munten en een zilveren kist');
     speakOrder('Dagmissie volbracht! Goed gedaan, mannen.', true);
     if(typeof updateMenuInfo==='function') updateMenuInfo();
     if(typeof updateWeatherBar==='function') updateWeatherBar();
@@ -2279,6 +2676,643 @@ function dailyProgress(type,n){
     if(typeof updateWeatherBar==='function') updateWeatherBar();
   }
 }
+
+
+/* ================= Schatkisten, dagelijkse beloning & trofeeënpad =================
+   Alles in WO2-stijl: militaire kratten in brons, zilver en goud,
+   een dagelijkse beloning met streak en een trofeeënpad als
+   veldkaart van Normandië naar Berlijn. Alles wordt automatisch
+   opgeslagen in hetzelfde profiel, dus bestaande voortgang en
+   save-codes blijven gewoon werken. Geen echt geld nodig. */
+function fmtNum(n){
+  n=Math.floor(n)||0;
+  var neg=n<0; n=Math.abs(n);
+  var out=String(n);
+  while(/(\d+)(\d{3})/.test(out)) out=out.replace(/(\d+)(\d{3})/,'$1.$2');
+  return (neg?'-':'')+out;
+}
+var CHESTS = {
+  brons:{ name:'Bronzen kist', short:'brons', band:'#c98a4b', bandDark:'#7a4a22', light:'#e8b57e',
+          coins:[70,150], bonusChance:0.3, bonusCoins:50,
+          desc:'70–150 munten, soms een extraatje of nieuwe kaart.' },
+  zilver:{ name:'Zilveren kist', short:'zilver', band:'#ccd1d8', bandDark:'#79818c', light:'#f2f4f7',
+          coins:[180,340], bonusChance:0.55, bonusCoins:120,
+          desc:'180–340 munten, vaak een nieuwe kaart of extra buit.' },
+  goud:{ name:'Gouden kist', short:'goud', band:'#eec26a', bandDark:'#a87b24', light:'#ffe9a8',
+          coins:[420,750], bonusChance:1, bonusCoins:250,
+          desc:'420–750 munten, altijd een nieuwe kaart of grote extra buit én ervaring.' }
+};
+var CHEST_ORDER = ['brons','zilver','goud'];
+function chestSVG(tier){
+  var c=CHESTS[tier]||CHESTS.brons;
+  return '<svg class="chestSvg" viewBox="0 0 120 96" aria-hidden="true">'+
+    '<ellipse class="chestGlow" cx="60" cy="36" rx="40" ry="19" fill="#ffe9a8" fill-opacity=".5"/>'+
+    '<g class="chestLid">'+
+      '<path d="M14 40 L23 17 Q60 6 97 17 L106 40 Z" fill="#5d6b38" stroke="#232a14" stroke-width="2.5"/>'+
+      '<path d="M20 29 Q60 19 100 29" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>'+
+      '<path d="M35 13 L33 40 L42 40 L43 11 Z" fill="'+c.band+'" stroke="'+c.bandDark+'" stroke-width="1.6"/>'+
+      '<path d="M77 11 L78 40 L87 40 L85 13 Z" fill="'+c.band+'" stroke="'+c.bandDark+'" stroke-width="1.6"/>'+
+      '<path d="M60 14 l3.4 7 7.6 1 -5.5 5.3 1.4 7.5 -6.9-3.7 -6.9 3.7 1.4-7.5 -5.5-5.3 7.6-1 Z" fill="'+c.light+'" stroke="'+c.bandDark+'" stroke-width="1.2"/>'+
+    '</g>'+
+    '<rect x="14" y="40" width="92" height="45" rx="4" fill="#4c5a2e" stroke="#232a14" stroke-width="2.5"/>'+
+    '<path d="M14 55 H106 M14 70 H106" stroke="rgba(0,0,0,.38)" stroke-width="2"/>'+
+    '<rect x="33" y="40" width="9" height="45" fill="'+c.band+'" stroke="'+c.bandDark+'" stroke-width="1.6"/>'+
+    '<rect x="78" y="40" width="9" height="45" fill="'+c.band+'" stroke="'+c.bandDark+'" stroke-width="1.6"/>'+
+    '<circle cx="37.5" cy="47" r="1.8" fill="'+c.bandDark+'"/><circle cx="37.5" cy="78" r="1.8" fill="'+c.bandDark+'"/>'+
+    '<circle cx="82.5" cy="47" r="1.8" fill="'+c.bandDark+'"/><circle cx="82.5" cy="78" r="1.8" fill="'+c.bandDark+'"/>'+
+    '<text x="60" y="81" text-anchor="middle" font-family="Oswald,sans-serif" font-size="8.5" font-weight="700" letter-spacing="2.5" fill="rgba(244,239,219,.6)">VOORRAAD</text>'+
+    '<rect x="51" y="35" width="18" height="21" rx="3.5" fill="'+c.band+'" stroke="'+c.bandDark+'" stroke-width="2"/>'+
+    '<circle cx="60" cy="43" r="3.2" fill="#2a2110"/><rect x="58.6" y="44" width="2.8" height="6" rx="1.4" fill="#2a2110"/>'+
+  '</svg>';
+}
+function medalSVG(){
+  return '<svg class="trophyIco" viewBox="0 0 60 72" aria-hidden="true">'+
+    '<polygon points="16,2 29,2 25,32 12,32" fill="#5d6b38" stroke="#232a14" stroke-width="1.6"/>'+
+    '<polygon points="31,2 44,2 48,32 35,32" fill="#8a5f14" stroke="#4a3408" stroke-width="1.6"/>'+
+    '<polygon points="22,2 27,2 24,32 19,32" fill="#eec26a" opacity=".85"/>'+
+    '<polygon points="33,2 38,2 41,32 36,32" fill="#5d6b38" opacity=".9"/>'+
+    '<circle cx="30" cy="47" r="20" fill="#eec26a" stroke="#8a5f14" stroke-width="3"/>'+
+    '<circle cx="30" cy="47" r="14.5" fill="none" stroke="#b9822a" stroke-width="1.8"/>'+
+    '<path d="M30 36.5 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5-3.5 -6.5 3.5 1.3-7.2 -5.3-5.1 7.3-1 Z" fill="#fff3d0" stroke="#8a5f14" stroke-width="1.2"/>'+
+  '</svg>';
+}
+function cardIconSVG(){
+  return '<svg viewBox="0 0 60 48" aria-hidden="true">'+
+    '<rect x="14" y="5" width="32" height="40" rx="4" fill="#3d4726" stroke="#a9bd6d" stroke-width="2.2" transform="rotate(-7 30 25)"/>'+
+    '<rect x="16" y="4" width="32" height="40" rx="4" fill="#4c5a2e" stroke="#eec26a" stroke-width="2.2" transform="rotate(6 32 24)"/>'+
+    '<path d="M32 13 l3 6.2 6.8.9 -5 4.7 1.3 6.7 -6.1-3.3 -6.1 3.3 1.3-6.7 -5-4.7 6.8-.9 Z" fill="#ffe9a8" stroke="#8a5f14" stroke-width="1.1"/>'+
+  '</svg>';
+}
+function coinIconHTML(size){
+  return '<span class="coinDot" style="width:'+size+'px;height:'+size+'px;flex-basis:'+size+'px;font-size:'+Math.round(size*0.52)+'px;">M</span>';
+}
+function chestTotal(){
+  return (PROFILE.chests.brons||0)+(PROFILE.chests.zilver||0)+(PROFILE.chests.goud||0);
+}
+function addChest(tier,n){
+  if(!CHESTS[tier]) return;
+  PROFILE.chests[tier]=Math.min(999,(PROFILE.chests[tier]||0)+(n||1));
+  PROFILE.stats.chestsEarned+=(n||1);
+}
+function lockedCards(){
+  return CARD_ORDER.filter(function(t){ return !PROFILE.unlocked[t]; });
+}
+function unlockRandomCard(){
+  var locked=lockedCards();
+  if(!locked.length) return null;
+  var type=locked[Math.floor(Math.random()*locked.length)];
+  PROFILE.unlocked[type]=true;
+  return type;
+}
+
+/* ---------- Dagelijkse beloning met streak ---------- */
+var DAILY_REWARDS = [
+  { coins:100 }, { coins:150 }, { chest:'brons' }, { coins:220 },
+  { chest:'zilver' }, { coins:320 }, { chest:'goud', coins:250 }
+];
+function dateStrOffset(days){
+  var d=new Date();
+  d.setDate(d.getDate()+days);
+  function pad(n){ return (n<10?'0':'')+n; }
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+}
+function dailyRewardForStreak(streak){
+  var idx=(streak-1)%7, week=Math.floor((streak-1)/7)+1;
+  var base=DAILY_REWARDS[idx];
+  var reward={ day:idx+1, week:week, coins:0, chest:null };
+  if(base.coins) reward.coins=base.coins+(week-1)*50;
+  if(base.chest) reward.chest=base.chest;
+  return reward;
+}
+function dailyRewardState(){
+  var dr=PROFILE.dailyReward;
+  var claimedToday = dr.last===todayStr();
+  var pendingStreak = claimedToday ? Math.max(1,dr.streak)
+    : (dr.last===dateStrOffset(-1) ? dr.streak+1 : 1);
+  return {
+    claimedToday:claimedToday,
+    streak:claimedToday?dr.streak:pendingStreak,
+    pendingStreak:pendingStreak,
+    reward:dailyRewardForStreak(pendingStreak)
+  };
+}
+function rewardLabel(r){
+  var parts=[];
+  if(r.chest) parts.push(CHESTS[r.chest].name);
+  if(r.coins) parts.push(fmtNum(r.coins)+' munten');
+  if(r.card) parts.push('Nieuwe kaart');
+  return parts.join(' + ')||'Beloning';
+}
+function rewardIconHTML(r,big){
+  if(r.chest) return chestSVG(r.chest);
+  if(r.card) return cardIconSVG();
+  return coinIconHTML(big?46:34);
+}
+function claimDailyReward(){
+  var st=dailyRewardState();
+  if(st.claimedToday) return null;
+  var dr=PROFILE.dailyReward, r=st.reward;
+  dr.last=todayStr();
+  dr.streak=st.pendingStreak;
+  dr.bestStreak=Math.max(dr.bestStreak||0,dr.streak);
+  dr.total=(dr.total||0)+1;
+  PROFILE.stats.dailyRewards++;
+  if(r.coins){ PROFILE.coins+=r.coins; PROFILE.stats.coinsEarned+=r.coins; }
+  if(r.chest) addChest(r.chest,1);
+  var medals=checkMedals();
+  saveProfile();
+  if(typeof updateMenuInfo==='function') updateMenuInfo();
+  return { reward:r, streak:dr.streak, medals:medals };
+}
+
+/* ---------- Kist openen: buit bepalen en meteen toekennen ---------- */
+function rollChestLoot(tier){
+  var c=CHESTS[tier], loot=[];
+  var coins=Math.round(rand(c.coins[0],c.coins[1])/5)*5;
+  PROFILE.coins+=coins;
+  PROFILE.stats.coinsEarned+=coins;
+  loot.push({ icon:'coins', name:'+'+fmtNum(coins)+' munten', sub:'Voor upgrades van je kaarten.' });
+  if(Math.random()<c.bonusChance){
+    var locked=lockedCards();
+    if(locked.length && (tier==='goud' || Math.random()<0.65)){
+      var type=unlockRandomCard();
+      loot.push({ icon:'card', type:type, name:'Nieuwe kaart: '+CARDS[type].name+'!',
+                  sub:CARDS[type].role+' · zet hem in je deck onder Kaarten & upgrades.' });
+    } else {
+      PROFILE.coins+=c.bonusCoins;
+      PROFILE.stats.coinsEarned+=c.bonusCoins;
+      loot.push({ icon:'coins', name:'Extra buit: +'+fmtNum(c.bonusCoins)+' munten',
+                  sub:locked.length?'Bonus uit de voorraadkrat.':'Alle kaarten al verzameld — extra munten!' });
+    }
+  }
+  if(tier==='goud'){
+    PROFILE.xp+=60;
+    loot.push({ icon:'xp', name:'+60 ervaringspunten', sub:'Op weg naar de volgende rang, generaal.' });
+  } else if(tier==='zilver' && Math.random()<0.4){
+    PROFILE.xp+=40;
+    loot.push({ icon:'xp', name:'+40 ervaringspunten', sub:'Op weg naar de volgende rang, generaal.' });
+  }
+  PROFILE.stats.chestsOpened++;
+  var medals=checkMedals();
+  saveProfile();
+  if(typeof updateMenuInfo==='function') updateMenuInfo();
+  return { loot:loot, medals:medals };
+}
+
+/* ---------- Trofeeënpad: arena's en mijlpalen ---------- */
+var ARENAS = [
+  { t:0,    name:'Normandië',     sub:'Strandlanding · 6 juni 1944' },
+  { t:300,  name:'Bocage',        sub:'Heggenland · juli 1944' },
+  { t:600,  name:'Market Garden', sub:'Bruggen bij Arnhem · september 1944' },
+  { t:1000, name:'Ardennen',      sub:'Sneeuwoffensief · december 1944' },
+  { t:1500, name:'Rijnland',      sub:'Over de Rijn · maart 1945' },
+  { t:2200, name:'Berlijn',       sub:'De hoofdstad · april 1945' },
+  { t:3000, name:'Vrij Europa',   sub:'De oorlog is gewonnen · mei 1945' }
+];
+var MILESTONES = [
+  { t:100,  coins:150 },
+  { t:200,  chest:'brons' },
+  { t:300,  coins:200 },
+  { t:400,  chest:'zilver' },
+  { t:500,  card:true },
+  { t:600,  coins:250 },
+  { t:750,  chest:'zilver' },
+  { t:900,  coins:350 },
+  { t:1000, chest:'zilver' },
+  { t:1150, card:true },
+  { t:1300, coins:450 },
+  { t:1500, chest:'zilver', coins:200 },
+  { t:1700, chest:'goud' },
+  { t:1900, card:true },
+  { t:2100, coins:600 },
+  { t:2200, chest:'goud', coins:300 },
+  { t:2500, coins:800 },
+  { t:2750, chest:'goud' },
+  { t:3000, chest:'goud', coins:1000 }
+];
+function arenaFor(trophies){
+  var idx=0;
+  for(var i=0;i<ARENAS.length;i++) if(trophies>=ARENAS[i].t) idx=i;
+  return { idx:idx, cur:ARENAS[idx], next:ARENAS[idx+1]||null };
+}
+function milestoneClaimed(i){ return !!PROFILE.trophyClaimed[i]; }
+function milestoneReady(i){
+  return !milestoneClaimed(i) && PROFILE.trophies>=MILESTONES[i].t;
+}
+function claimableMilestoneCount(){
+  var n=0;
+  MILESTONES.forEach(function(m,i){ if(milestoneReady(i)) n++; });
+  return n;
+}
+function nextMilestone(){
+  for(var i=0;i<MILESTONES.length;i++)
+    if(!milestoneClaimed(i)) return { idx:i, m:MILESTONES[i] };
+  return null;
+}
+var lastTrophyMsg = '';
+function claimMilestone(i){
+  if(!milestoneReady(i)) return null;
+  var m=MILESTONES[i];
+  PROFILE.trophyClaimed[i]=true;
+  var parts=[], chestTier=null;
+  if(m.coins){
+    PROFILE.coins+=m.coins;
+    PROFILE.stats.coinsEarned+=m.coins;
+    parts.push('+'+fmtNum(m.coins)+' munten');
+  }
+  if(m.chest){ addChest(m.chest,1); chestTier=m.chest; parts.push(CHESTS[m.chest].name.toLowerCase()); }
+  if(m.card){
+    var type=unlockRandomCard();
+    if(type) parts.push('nieuwe kaart: '+CARDS[type].name);
+    else { PROFILE.coins+=350; PROFILE.stats.coinsEarned+=350; parts.push('+350 munten (alle kaarten al verzameld)'); }
+  }
+  var medals=checkMedals();
+  saveProfile();
+  if(typeof updateMenuInfo==='function') updateMenuInfo();
+  lastTrophyMsg='Mijlpaal van '+fmtNum(m.t)+' trofeeën opgehaald: '+parts.join(' en ')+'!';
+  if(medals.length) lastTrophyMsg+=' Medaille verdiend: '+medals.map(function(x){ return x.name; }).join(', ')+'.';
+  return { msg:lastTrophyMsg, chestTier:chestTier };
+}
+function applyTrophyDelta(winner,crownsAlly,isBoss){
+  var before=PROFILE.trophies, arenaBefore=arenaFor(before).idx;
+  var readyBefore=claimableMilestoneCount();
+  var delta;
+  if(winner==='ally') delta=24+crownsAlly*3+(isBoss?8:0);
+  else if(winner===null) delta=5;
+  else delta=-(10+Math.min(14,Math.floor(before/250)*2));
+  PROFILE.trophies=Math.max(0,before+delta);
+  PROFILE.trophyPeak=Math.max(PROFILE.trophyPeak||0,PROFILE.trophies);
+  return {
+    delta:PROFILE.trophies-before,
+    total:PROFILE.trophies,
+    arena:arenaFor(PROFILE.trophies),
+    arenaUp:arenaFor(PROFILE.trophies).idx>arenaBefore,
+    newMilestone:claimableMilestoneCount()>readyBefore
+  };
+}
+
+/* ---------- Menu-badges en ondertitels ---------- */
+function updateRewardBadges(){
+  var st=dailyRewardState();
+  var rb=document.getElementById('rewardsBadge');
+  var rCount=(st.claimedToday?0:1)+chestTotal();
+  if(rb){ rb.hidden=rCount<=0; rb.textContent=rCount>0?rCount:''; }
+  var rs=document.getElementById('rewardsSub');
+  if(rs){
+    rs.textContent=!st.claimedToday
+      ? 'Dag '+st.reward.day+' staat klaar!'
+      : chestTotal()>0
+        ? chestTotal()+(chestTotal()===1?' kist':' kisten')+' te openen'
+        : 'Streak: '+st.streak+(st.streak===1?' dag':' dagen');
+  }
+  var arena=arenaFor(PROFILE.trophies);
+  var ready=claimableMilestoneCount();
+  var tb=document.getElementById('trophyBadge');
+  if(tb){ tb.hidden=ready<=0; tb.textContent=ready>0?ready:''; }
+  var ts=document.getElementById('trophySub');
+  if(ts) ts.textContent=ready ? fmtNum(PROFILE.trophies)+' trofeeën · klaar!' : fmtNum(PROFILE.trophies)+' trofeeën · '+arena.cur.name;
+  var tp=document.getElementById('trophyPillAmt');
+  if(tp) tp.textContent=fmtNum(PROFILE.trophies);
+}
+
+/* ---------- Paneel: dagelijkse beloning + schatkisten ---------- */
+function tileLabel(r){
+  if(r.chest && r.coins) return CHESTS[r.chest].short+' +'+fmtNum(r.coins);
+  if(r.chest) return CHESTS[r.chest].short+' kist';
+  return fmtNum(r.coins)+' munten';
+}
+function weekTilesHTML(st){
+  var html='<div class="weekGrid">';
+  for(var i=1;i<=7;i++){
+    var r=dailyRewardForStreak((st.reward.week-1)*7+i);
+    var cls='dayTile';
+    if(i<st.reward.day || (st.claimedToday && i===st.reward.day)) cls+=' done';
+    else if(i===st.reward.day) cls+=' today';
+    html+='<div class="'+cls+'"><div class="dnum">Dag '+i+'</div>'+
+      '<div class="dico">'+rewardIconHTML(r,false)+'</div>'+
+      '<div class="dlbl">'+tileLabel(r)+'</div></div>';
+  }
+  return html+'</div>';
+}
+function renderRewards(){
+  var st=dailyRewardState();
+  var html='';
+  html+='<div class="rewardCard"><h3>Dagelijkse <span class="accent">beloning</span></h3>'+
+    '<div class="streakLine"><span class="streakFlame">★</span><span>'+
+    (st.claimedToday
+      ? 'Streak: '+st.streak+(st.streak===1?' dag':' dagen')+' · opgehaald ✓'
+      : 'Dag '+st.reward.day+' van je streak staat klaar!')+
+    '</span></div>'+
+    '<p>Open het spel elke dag en haal je beloning op. Hoe langer je <b>streak</b>, hoe groter de buit: op dag 3, 5 en 7 wacht een <b>schatkist</b>. Sla je een dag over, dan begint de streak opnieuw.</p>'+
+    weekTilesHTML(st)+
+    (st.claimedToday
+      ? '<button type="button" class="claimBtn" disabled>Vandaag opgehaald ✓<small>Morgen wacht dag '+(st.reward.day%7+1)+' — kom terug om je streak te houden!</small></button>'
+      : '<button type="button" class="claimBtn" id="panelDailyClaimBtn">Haal dag '+st.reward.day+' op<small>'+rewardLabel(st.reward)+' · streak wordt '+st.streak+(st.streak===1?' dag':' dagen')+'</small></button>')+
+    '</div>';
+  html+='<div class="rewardCard"><h3>Je <span class="accent">schatkisten</span></h3>'+
+    '<p>Militaire voorraadkratten vol munten — en soms een <b>nieuwe kaart</b>. Tik op Openen en kijk wat erin zit!</p>'+
+    '<div class="chestGrid">'+CHEST_ORDER.map(function(tier){
+      var c=CHESTS[tier], n=PROFILE.chests[tier]||0;
+      return '<div class="chestTile'+(n>0?' has':'')+'">'+
+        '<span class="chestCount'+(n>0?'':' zero')+'">'+n+'</span>'+chestSVG(tier)+
+        '<h4>'+c.name+'</h4><div class="cdesc">'+c.desc+'</div>'+
+        '<button type="button" class="openChestBtn" data-open-chest="'+tier+'" '+(n>0?'':'disabled')+'>'+
+        (n>0?'Openen':'Nog geen')+'</button></div>';
+    }).join('')+'</div>'+
+    '<p style="margin-top:9px;">Al geopend: <b>'+PROFILE.stats.chestsOpened+'</b> · verdiend: <b>'+PROFILE.stats.chestsEarned+'</b> · munten in kas: <b>'+fmtNum(PROFILE.coins)+'</b></p></div>';
+  html+='<div class="rewardCard"><h3>Zo verdien je <span class="accent">kisten</span></h3>'+
+    '<ul class="earnList">'+
+    '<li>'+chestSVG('zilver')+'<span>Win een <b>campagnemissie</b> voor het eerst: <b>zilveren kist</b> (eindbaas: <b>gouden kist</b>). Opnieuw winnen geeft soms een bronzen kist.</span></li>'+
+    '<li>'+chestSVG('zilver')+'<span>Volbreng de <b>dagelijkse missie</b>: <b>zilveren kist</b> plus munten.</span></li>'+
+    '<li>'+chestSVG('goud')+'<span>Haal je <b>dagelijkse beloning</b> op: kisten op dag 3, 5 en 7 van je streak.</span></li>'+
+    '<li>'+chestSVG('brons')+'<span>Win <b>vrije gevechten</b> en vriendenuitdagingen: kans op een <b>bronzen kist</b>.</span></li>'+
+    '<li>'+medalSVG()+'<span>Loop het <b>trofeeënpad</b> af: mijlpalen geven munten, kisten en nieuwe kaarten.</span></li>'+
+    '</ul><p>Alles wordt automatisch opgeslagen op dit apparaat. Er is geen echt geld nodig — alleen overwinningen, generaal!</p></div>';
+  document.getElementById('rewardsBody').innerHTML=html;
+  var claimBtn=document.getElementById('panelDailyClaimBtn');
+  if(claimBtn) claimBtn.addEventListener('click',function(){
+    ensureAudio();
+    var res=claimDailyReward();
+    if(!res) { renderRewards(); return; }
+    buzz([30,60,30]);
+    beep(784,0.12,'triangle',0.08);
+    setTimeout(function(){ beep(1046,0.16,'triangle',0.08); },130);
+    speakOrder('Dagelijkse beloning opgehaald. Goed gedaan, generaal!', true);
+    renderRewards();
+    if(res.reward.chest) showChestModal(res.reward.chest);
+  });
+  document.querySelectorAll('[data-open-chest]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ensureAudio();
+      showChestModal(b.getAttribute('data-open-chest'));
+    });
+  });
+}
+function openRewards(){
+  ensureAudio(); renderRewards(); hideOverlays();
+  document.getElementById('rewardsOverlay').hidden=false;
+  document.querySelector('#rewardsOverlay .panelScroll').scrollTop=0;
+}
+
+/* ---------- Paneel: trofeeënpad als veldkaart ---------- */
+function renderTrophy(){
+  var arena=arenaFor(PROFILE.trophies);
+  var ready=claimableMilestoneCount();
+  var nm=nextMilestone();
+  var frac=arena.next
+    ? clamp((PROFILE.trophies-arena.cur.t)/(arena.next.t-arena.cur.t),0,1) : 1;
+  var html='';
+  if(lastTrophyMsg) html+='<div class="roadMsg" role="status">'+escHtml(lastTrophyMsg)+'</div>';
+  html+='<div class="arenaHero"><div class="aTop">'+medalSVG()+
+    '<div><div class="aKick">Huidige arena</div><div class="aName">'+arena.cur.name+'</div>'+
+    '<div class="aSub">'+arena.cur.sub+'</div></div>'+
+    '<div class="aTrophies"><div class="n">'+fmtNum(PROFILE.trophies)+'</div><div class="l">Trofeeën</div></div></div>'+
+    '<div class="arenaTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.round(frac*100)+'" aria-label="Voortgang naar de volgende arena">'+
+    '<i class="arenaFill" style="transform:scaleX('+frac.toFixed(3)+')"></i></div>'+
+    '<div class="arenaMeta"><span>'+arena.cur.name+' · '+fmtNum(arena.cur.t)+'</span>'+
+    '<span>'+(arena.next?('Nog '+fmtNum(arena.next.t-PROFILE.trophies)+' tot '+arena.next.name):'Hoogste arena bereikt!')+'</span></div>';
+  if(ready>0 && nm){
+    html+='<div class="nextRewardLine">'+rewardIconHTML(nm.m,false)+
+      '<span><b>Beloning klaar!</b> Mijlpaal van '+fmtNum(nm.m.t)+' trofeeën: <b>'+rewardLabel(nm.m)+'</b> — haal hem hieronder op de veldkaart op.</span></div>';
+  } else if(nm){
+    html+='<div class="nextRewardLine">'+rewardIconHTML(nm.m,false)+
+      '<span>Volgende beloning bij <b>'+fmtNum(nm.m.t)+' trofeeën</b>: <b>'+rewardLabel(nm.m)+'</b> — nog '+fmtNum(nm.m.t-PROFILE.trophies)+' te gaan. Win gevechten om trofeeën te verdienen!</span></div>';
+  } else {
+    html+='<div class="nextRewardLine">'+medalSVG()+
+      '<span><b>Hele pad voltooid!</b> Alle mijlpalen opgehaald. Generaal Ivar, Europa is vrij!</span></div>';
+  }
+  html+='</div>';
+  html+='<p class="panelSub" style="margin-top:10px;">Win een gevecht en verdien <b>trofeeën</b> (meer kronen = meer trofeeën, eindbaas geeft bonus). Verlies je, dan lever je er een paar in. Langs de veldkaart staan <b>mijlpalen</b> met munten, schatkisten en nieuwe kaarten — en nieuwe <b>arena\'s</b> van Normandië naar Berlijn. Hoogste stand ooit: <b>'+fmtNum(PROFILE.trophyPeak)+' trofeeën</b>.</p>';
+  html+='<div class="road">';
+  ARENAS.forEach(function(a,ai){
+    if(ai===0){
+      html+='<div class="roadGate reached"><div class="gKick">Start van de veldtocht</div>'+
+        '<div class="gName">'+a.name+'</div><div class="gSub">'+a.sub+' · 0 trofeeën</div></div>';
+    }
+  });
+  MILESTONES.forEach(function(m,i){
+    var gate=null;
+    ARENAS.forEach(function(a){ if(a.t===m.t && a.t>0) gate=a; });
+    if(gate){
+      var reached=PROFILE.trophies>=gate.t;
+      html+='<div class="roadGate '+(reached?'reached':'lockedGate')+'">'+
+        '<div class="gKick">'+(reached?'Arena bereikt':'Nieuwe arena')+'</div>'+
+        '<div class="gName">'+gate.name+'</div>'+
+        '<div class="gSub">'+gate.sub+' · '+fmtNum(gate.t)+' trofeeën</div></div>';
+    }
+    var claimed=milestoneClaimed(i), isReady=milestoneReady(i);
+    var isNext=nm && nm.idx===i && !isReady;
+    var cls='roadNode '+(i%2===0?'left':'right')+
+      (claimed?' claimed':isReady?' ready':isNext?' nextNode lockedNode':' lockedNode');
+    html+='<div class="'+cls+'" data-road-node="'+i+'">'+
+      '<div class="roadDot"><span>'+fmtNum(m.t)+'<small>trofeeën</small></span></div>'+
+      '<div class="roadCard"><div class="rIco">'+rewardIconHTML(m,true)+'</div>'+
+      '<div class="rName">'+rewardLabel(m)+'</div>'+
+      '<div class="rSub">'+(claimed?'Mijlpaal gehaald, generaal!'
+        : isReady?'Je hebt genoeg trofeeën — ophalen maar!'
+        : 'Nog '+fmtNum(m.t-PROFILE.trophies)+' trofeeën te gaan.')+'</div>'+
+      (claimed?'<span class="stamp">Opgehaald ✓</span>'
+        : isReady?'<button type="button" class="roadClaimBtn" data-claim-milestone="'+i+'">Haal beloning op</button>'
+        : '')+
+      '</div></div>';
+  });
+  html+='<div class="roadGate '+(PROFILE.trophies>=3000?'reached':'lockedGate')+'">'+
+    '<div class="gKick">Einde van de veldkaart</div><div class="gName">Vrij Europa</div>'+
+    '<div class="gSub">Generaal Ivar heeft de oorlog gewonnen</div></div>';
+  html+='</div>';
+  document.getElementById('trophyBody').innerHTML=html;
+  document.querySelectorAll('[data-claim-milestone]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ensureAudio();
+      var res=claimMilestone(parseInt(b.getAttribute('data-claim-milestone'),10));
+      if(!res) { renderTrophy(); return; }
+      buzz([35,70,35,70,90]);
+      beep(784,0.13,'triangle',0.09);
+      setTimeout(function(){ beep(1046,0.18,'triangle',0.09); },140);
+      speakOrder('Mijlpaal bereikt! Beloning opgehaald, generaal.', true);
+      renderTrophy();
+      if(res.chestTier) showChestModal(res.chestTier);
+    });
+  });
+}
+function openTrophy(){
+  ensureAudio(); lastTrophyMsg=''; renderTrophy(); hideOverlays();
+  document.getElementById('trophyOverlay').hidden=false;
+  document.querySelector('#trophyOverlay .panelScroll').scrollTop=0;
+}
+
+/* ---------- Kist-openingsanimatie ---------- */
+var chestModalState = { tier:null, opened:false };
+function showChestModal(tier){
+  if(!CHESTS[tier] || (PROFILE.chests[tier]||0)<=0) return;
+  chestModalState={ tier:tier, opened:false };
+  var c=CHESTS[tier];
+  document.getElementById('chestKicker').textContent='Militaire voorraadkrat';
+  document.getElementById('chestTitle').innerHTML=c.name.replace(' kist','')+' <span class="accent">kist</span>';
+  var burst='';
+  for(var i=0;i<14;i++){
+    var ang=(i/14)*Math.PI*2+rand(-0.2,0.2), distPx=rand(85,155);
+    burst+='<i style="--tx:'+Math.round(Math.cos(ang)*distPx)+'px;--ty:'+
+      Math.round(Math.sin(ang)*distPx-46)+'px;--rot:'+Math.round(rand(-220,220))+
+      'deg;animation-delay:'+(i*0.028).toFixed(3)+'s;">M</i>';
+  }
+  var stage=document.getElementById('chestStage');
+  stage.className='chestStage';
+  stage.innerHTML='<div class="chestRays"></div>'+chestSVG(tier)+
+    '<div class="coinBurst" aria-hidden="true">'+burst+'</div>';
+  document.getElementById('chestLoot').innerHTML='';
+  var openBtn=document.getElementById('chestOpenBtn');
+  openBtn.hidden=false;
+  openBtn.textContent='Open de '+c.name.toLowerCase();
+  document.getElementById('chestAgainBtn').hidden=true;
+  document.getElementById('chestCloseBtn').hidden=true;
+  document.getElementById('chestModal').hidden=false;
+  buzz(18);
+}
+function closeChestModal(){
+  document.getElementById('chestModal').hidden=true;
+  chestModalState={ tier:null, opened:false };
+  if(typeof updateMenuInfo==='function') updateMenuInfo();
+  if(!document.getElementById('rewardsOverlay').hidden) renderRewards();
+  if(!document.getElementById('trophyOverlay').hidden) renderTrophy();
+}
+function lootItemHTML(item){
+  var ico;
+  if(item.icon==='card') ico='<canvas width="160" height="100" data-loot-card="'+item.type+'" aria-hidden="true"></canvas>';
+  else if(item.icon==='xp') ico=medalSVG();
+  else ico='<span class="lootCoin">M</span>';
+  return '<div class="lootItem"><span class="lIco">'+ico+'</span>'+
+    '<span><span class="lName">'+escHtml(item.name)+'</span>'+
+    '<div class="lSub">'+escHtml(item.sub)+'</div></span></div>';
+}
+document.getElementById('chestOpenBtn').addEventListener('click',function(){
+  ensureAudio();
+  var tier=chestModalState.tier;
+  if(!tier || chestModalState.opened || (PROFILE.chests[tier]||0)<=0) return;
+  chestModalState.opened=true;
+  PROFILE.chests[tier]--;
+  var res=rollChestLoot(tier);
+  var stage=document.getElementById('chestStage');
+  stage.classList.add('opened');
+  buzz([40,60,40,60,120]);
+  noiseHit(0.28,0.16,'lowpass',700,140,false);
+  [523,659,784,1046].forEach(function(f,i){
+    setTimeout(function(){ beep(f,0.2,'triangle',0.09); },120+i*115);
+  });
+  var lootEl=document.getElementById('chestLoot');
+  var html=res.loot.map(lootItemHTML).join('');
+  res.medals.forEach(function(m){
+    html+='<div class="lootItem"><span class="lIco"><span class="lootCoin">'+m.icon+'</span></span>'+
+      '<span><span class="lName">Medaille: '+escHtml(m.name)+'</span>'+
+      '<div class="lSub">'+escHtml(m.desc)+'</div></span></div>';
+  });
+  lootEl.innerHTML=html;
+  lootEl.querySelectorAll('[data-loot-card]').forEach(function(cvEl){
+    drawCardArt(cvEl, cvEl.getAttribute('data-loot-card'), 1);
+  });
+  var newCard=res.loot.filter(function(x){ return x.icon==='card'; })[0];
+  speakOrder(newCard ? 'Nieuwe kaart: '+CARDS[newCard.type].name+'! Wat een buit, generaal!'
+                     : 'De kist is open. Mooie buit, mannen!', true);
+  document.getElementById('chestOpenBtn').hidden=true;
+  var againBtn=document.getElementById('chestAgainBtn');
+  againBtn.hidden=chestTotal()<=0;
+  againBtn.textContent='Nog een kist openen ('+chestTotal()+' over)';
+  document.getElementById('chestCloseBtn').hidden=false;
+  if(typeof updateMenuInfo==='function') updateMenuInfo();
+});
+document.getElementById('chestAgainBtn').addEventListener('click',function(){
+  ensureAudio();
+  var tier=chestModalState.tier;
+  if(!tier || (PROFILE.chests[tier]||0)<=0){
+    tier=null;
+    ['goud','zilver','brons'].forEach(function(t){
+      if(!tier && (PROFILE.chests[t]||0)>0) tier=t;
+    });
+  }
+  if(tier) showChestModal(tier);
+  else closeChestModal();
+});
+document.getElementById('chestCloseBtn').addEventListener('click',function(){
+  ensureAudio(); closeChestModal();
+});
+document.getElementById('chestModal').addEventListener('click',function(ev){
+  if(ev.target===this) closeChestModal();
+});
+
+/* ---------- Dagelijkse beloning: pop-up bij het openen ---------- */
+var dailyModalShownDate = '';
+var dailyModalClaimed = null;
+function renderDailyModal(){
+  var st=dailyRewardState(), r=st.reward;
+  document.getElementById('dailyModalBody').innerHTML=
+    '<p>Je bent er weer, generaal! Dit is <b>dag '+r.day+'</b> van je streak'+
+    (r.week>1?' (week '+r.week+', extra munten!)':'')+'. Haal je beloning op:</p>'+
+    '<div class="dailyBigReward">'+(r.chest?chestSVG(r.chest)
+      :'<div class="bigCoins">+'+fmtNum(r.coins)+'</div>')+'</div>'+
+    '<p><b>'+rewardLabel(r)+'</b>'+(r.chest&&r.coins?' — de kist open je meteen hierna!':'')+'</p>'+
+    weekTilesHTML(st);
+  var claimBtn=document.getElementById('dailyClaimBtn');
+  claimBtn.innerHTML='Haal dag '+r.day+' op<small>'+rewardLabel(r)+' · streak wordt '+st.streak+(st.streak===1?' dag':' dagen')+'</small>';
+  document.getElementById('dailyLaterBtn').hidden=false;
+  dailyModalClaimed=null;
+}
+function maybeShowDailyModal(){
+  var st=dailyRewardState();
+  if(st.claimedToday || dailyModalShownDate===todayStr()) return;
+  if(!document.getElementById('chestModal').hidden) return;
+  dailyModalShownDate=todayStr();
+  renderDailyModal();
+  document.getElementById('dailyModal').hidden=false;
+}
+document.getElementById('dailyClaimBtn').addEventListener('click',function(){
+  ensureAudio();
+  if(dailyModalClaimed){
+    var tier=dailyModalClaimed.reward.chest;
+    document.getElementById('dailyModal').hidden=true;
+    dailyModalClaimed=null;
+    if(tier) showChestModal(tier);
+    return;
+  }
+  var res=claimDailyReward();
+  if(!res){ document.getElementById('dailyModal').hidden=true; return; }
+  dailyModalClaimed=res;
+  buzz([30,60,30,60,90]);
+  [659,784,1046].forEach(function(f,i){
+    setTimeout(function(){ beep(f,0.18,'triangle',0.09); },i*120);
+  });
+  speakOrder('Dagelijkse beloning opgehaald. Dag '+res.streak+' van je streak, generaal!', true);
+  var r=res.reward;
+  document.getElementById('dailyModalBody').innerHTML=
+    '<p><b>Opgehaald!</b> Je streak staat nu op <b>'+res.streak+(res.streak===1?' dag':' dagen')+'</b>.</p>'+
+    '<div class="dailyBigReward">'+(r.chest?chestSVG(r.chest)
+      :'<div class="bigCoins">+'+fmtNum(r.coins)+'</div>')+'</div>'+
+    '<p><b>'+rewardLabel(r)+'</b>'+(r.coins&&!r.chest?' staat in je kas.':'')+
+    (res.medals.length?'<br>Medaille verdiend: <b>'+res.medals.map(function(m){ return escHtml(m.name); }).join(', ')+'</b>':'')+
+    '<br>Kom morgen terug voor dag '+(r.day%7+1)+'!</p>';
+  var claimBtn=document.getElementById('dailyClaimBtn');
+  claimBtn.textContent=r.chest ? 'Open je '+CHESTS[r.chest].name.toLowerCase()+'!' : 'Mooi, naar het menu';
+  document.getElementById('dailyLaterBtn').hidden=true;
+  if(!document.getElementById('rewardsOverlay').hidden) renderRewards();
+});
+document.getElementById('dailyLaterBtn').addEventListener('click',function(){
+  ensureAudio();
+  document.getElementById('dailyModal').hidden=true;
+});
+document.getElementById('dailyModal').addEventListener('click',function(ev){
+  if(ev.target===this && !dailyModalClaimed) this.hidden=true;
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Escape') return;
+  if(!document.getElementById('chestModal').hidden) closeChestModal();
+  else if(!document.getElementById('dailyModal').hidden && !dailyModalClaimed)
+    document.getElementById('dailyModal').hidden=true;
+});
+document.getElementById('rewardsBtn').addEventListener('click',openRewards);
+document.getElementById('rewardsClose').addEventListener('click',showMenu);
+document.getElementById('trophyBtn').addEventListener('click',openTrophy);
+document.getElementById('trophyClose').addEventListener('click',showMenu);
+document.getElementById('trophyPill').addEventListener('click',openTrophy);
+document.getElementById('trophyPillIco').innerHTML=medalSVG();
 
 /* ================= Stem van generaal Ivar ================= */
 var voiceOn = true;
@@ -2474,6 +3508,41 @@ function applySaveData(data){
   if(typeof p.tutorialDone==='boolean') PROFILE.tutorialDone=p.tutorialDone;
   else if(PROFILE.stats.battles>0 || Object.keys(PROFILE.campaign.completed).length>0 || PROFILE.xp>0)
     PROFILE.tutorialDone=true;
+  /* schatkisten, dagelijkse beloning en trofeeënpad (nieuwe velden;
+     oude saves en save-codes zonder deze velden blijven werken) */
+  if(p.chests && typeof p.chests==='object'){
+    CHEST_ORDER.forEach(function(tier){
+      if(isFinite(p.chests[tier]))
+        PROFILE.chests[tier]=Math.max(0,Math.min(999,Math.floor(p.chests[tier])));
+    });
+  }
+  if(p.dailyReward && typeof p.dailyReward==='object'){
+    var dr=p.dailyReward;
+    PROFILE.dailyReward={
+      last:(typeof dr.last==='string' && /^\d{4}-\d{2}-\d{2}$/.test(dr.last)) ? dr.last : '',
+      streak:isFinite(dr.streak)?Math.max(0,Math.min(10000,Math.floor(dr.streak))):0,
+      bestStreak:isFinite(dr.bestStreak)?Math.max(0,Math.min(10000,Math.floor(dr.bestStreak))):0,
+      total:isFinite(dr.total)?Math.max(0,Math.min(100000,Math.floor(dr.total))):0
+    };
+    PROFILE.dailyReward.bestStreak=Math.max(PROFILE.dailyReward.bestStreak,PROFILE.dailyReward.streak);
+  }
+  if(isFinite(p.trophies)){
+    PROFILE.trophies=Math.max(0,Math.min(999999,Math.floor(p.trophies)));
+    PROFILE.trophyPeak=Math.max(PROFILE.trophies,
+      isFinite(p.trophyPeak)?Math.max(0,Math.min(999999,Math.floor(p.trophyPeak))):0);
+  } else if(hadStats || PROFILE.stats.wins>0){
+    /* bestaande spelers: eerdere overwinningen tellen meteen mee
+       als starttrofeeën, zodat het pad niet op nul begint */
+    var seeded=Math.max(0,Math.min(1500,
+      PROFILE.stats.wins*20-PROFILE.stats.losses*8));
+    PROFILE.trophies=Math.max(PROFILE.trophies,seeded);
+    PROFILE.trophyPeak=Math.max(PROFILE.trophyPeak||0,PROFILE.trophies);
+  }
+  if(p.trophyClaimed && typeof p.trophyClaimed==='object'){
+    MILESTONES.forEach(function(m,i){
+      if(p.trophyClaimed[i]) PROFILE.trophyClaimed[i]=true;
+    });
+  }
   ensureDaily();
   checkMedals();
   loadedPrefs={
@@ -7124,7 +8193,7 @@ function updateHUD(force){
 
 /* ================= Spelverloop ================= */
 function hideOverlays(){
-  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','tutorialBox'].forEach(function(id){
+  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox'].forEach(function(id){
     document.getElementById(id).hidden=true;
   });
   clearTutHighlights();
@@ -7135,8 +8204,8 @@ function updateMenuInfo(){
   var stars=0; Object.keys(PROFILE.campaign.stars).forEach(function(k){ stars+=PROFILE.campaign.stars[k]; });
   var pp=document.getElementById('progressPill');
   if(pp) pp.textContent = done>=MISSIONS.length
-    ? 'Campagne klaar · '+stars+' sterren'
-    : 'Campagne '+Math.min(PROFILE.campaign.unlocked,MISSIONS.length)+'/'+MISSIONS.length+' · '+stars+' sterren';
+    ? 'Campagne klaar · ★'+stars
+    : 'Campagne '+Math.min(PROFILE.campaign.unlocked,MISSIONS.length)+'/'+MISSIONS.length+' · ★'+stars;
   var cs=document.getElementById('campaignSub');
   if(cs) cs.textContent = done>0
     ? done+'/'+MISSIONS.length+' missies gewonnen · speel verder!'
@@ -7171,6 +8240,7 @@ function updateMenuInfo(){
   }
   var voiceSub=document.getElementById('voiceSub');
   if(voiceSub) voiceSub.textContent=voiceOn?'Gesproken bevelen: aan':'Gesproken bevelen: uit';
+  updateRewardBadges();
 }
 var wakeLock=null;
 function requestWakeLock(){
@@ -7197,6 +8267,7 @@ function showMenu(){
   orderIdx=(orderIdx+1)%IVAR_ORDERS.length;
   showIvarOrder();
   updateMenuInfo(); updateHUD(true); refreshIcons();
+  maybeShowDailyModal();
 }
 function startGame(mode, missionIdx, friend){
   ensureAudio();
@@ -7214,7 +8285,7 @@ function startGame(mode, missionIdx, friend){
     : mode==='friend' && G.friend
       ? '<b>Vriendenuitdaging:</b> generaal '+escHtml(G.friend.name)+' ('+RANKS[G.friend.rankIdx].name+') vecht met zijn eigen deck, gemiddeld level '+String(friendAvgLevel(G.friend)).replace('.',',')+'. Let op zijn generaalsmeter! <b>'+wd.name+':</b> '+wd.effect
     : mode==='daily'
-      ? '<b>Dagelijkse missie:</b> '+daily.text.toLowerCase()+' ('+PROFILE.daily.progress+'/'+daily.target+') voor <b>+'+daily.reward+' munten</b>. <b>'+wd.name+':</b> '+wd.effect
+      ? '<b>Dagelijkse missie:</b> '+daily.text.toLowerCase()+' ('+PROFILE.daily.progress+'/'+daily.target+') voor <b>+'+daily.reward+' munten en een zilveren kist</b>. <b>'+wd.name+':</b> '+wd.effect
       : '<b>'+wd.name+'.</b> '+wd.effect+' Kies een kaart om je troepen in te zetten.');
   showBanner(mode==='campaign' ? MISSIONS[missionIdx].name+'!'
            : mode==='daily' ? 'Dagelijkse missie!'
@@ -7425,7 +8496,10 @@ function renderCareer(){
     [st.unitsDestroyed,'eenheden verslagen'],[st.towersDestroyed,'stellingen veroverd'],
     [st.bossesDefeated,'eindbazen verslagen'],[st.abilitiesUsed,'generaalsvaardigheden gebruikt'],
     [st.cardsPlayed,'kaarten gespeeld'],[st.dailyDone,'dagmissies volbracht'],
-    [campaignStarsTotal()+' / 39','campagnesterren'],[PROFILE.coins,'munten in kas']
+    [campaignStarsTotal()+' / 39','campagnesterren'],[PROFILE.coins,'munten in kas'],
+    [fmtNum(PROFILE.trophies),'trofeeën · '+arenaFor(PROFILE.trophies).cur.name],
+    [PROFILE.stats.chestsOpened,'schatkisten geopend'],
+    [PROFILE.dailyReward.bestStreak,'langste dagelijkse streak']
   ];
   html+='<div class="statGrid">'+stats.map(function(x){
     return '<div class="statBox"><div class="sv">'+x[0]+'</div><div class="sl2">'+x[1]+'</div></div>';
@@ -7603,9 +8677,11 @@ function endGame(winner,how){
   // beloningen
   var reward=0, stars=0, unlockName=null, campaignDone=false;
   var xpGain=0, newMedals=[], rankUp=null, dailyRewardLine=0;
+  var trophyRes=null, chestEarned=null, chestLines=[];
   if(!G.rewardGiven){
     G.rewardGiven=true;
     var mission=G.mode==='campaign'?MISSIONS[G.missionIdx]:null;
+    var missionWasDone=mission ? !!PROFILE.campaign.completed[G.missionIdx] : false;
     var rankBefore=rankFor(PROFILE.xp);
     if(winner==='ally'){
       var base=mission?mission.reward:(G.mode==='daily'?100:G.mode==='friend'?100:80);
@@ -7625,6 +8701,16 @@ function endGame(winner,how){
           unlockName=CARDS[mission.unlock].name;
         }
       }
+      /* schatkist voor de overwinning */
+      if(mission){
+        chestEarned=!missionWasDone ? (mission.boss?'goud':'zilver')
+                    : (Math.random()<0.4?'brons':null);
+      } else if(G.mode==='daily'){
+        if(Math.random()<0.5) chestEarned='brons';
+      } else if(G.mode==='free'||G.mode==='friend'){
+        if(Math.random()<0.3) chestEarned='brons';
+      }
+      if(chestEarned) addChest(chestEarned,1);
     } else if(winner===null){
       reward=(G.mode==='friend'?50:40) + G.crowns.ally*10;
     } else {
@@ -7658,11 +8744,13 @@ function endGame(winner,how){
       xpGain=15+G.crowns.ally*5;
     }
     PROFILE.xp+=xpGain;
+    trophyRes=applyTrophyDelta(winner,G.crowns.ally,!!(mission&&mission.boss));
     var rankAfter=rankFor(PROFILE.xp);
     if(rankAfter.idx>rankBefore.idx) rankUp=rankAfter.cur;
     newMedals=pendingMedals.concat(checkMedals());
     pendingMedals=[];
     if(pendingDailyReward>0){ dailyRewardLine=pendingDailyReward; pendingDailyReward=0; }
+    chestLines=pendingChestNames.slice(); pendingChestNames=[];
     saveProfile();
   }
   var rb=document.getElementById('rewardBox');
@@ -7670,6 +8758,20 @@ function endGame(winner,how){
   if(G.mode==='campaign' && winner==='ally') rhtml+=starHTML(stars,'rstars');
   rhtml+='<div class="rline">+<b>'+reward+' munten</b> verdiend</div>';
   if(dailyRewardLine>0) rhtml+='<div class="rline">Dagmissie volbracht: <b>+'+dailyRewardLine+' munten</b> extra!</div>';
+  if(chestEarned) rhtml+='<div class="rline">Schatkist verdiend: <b>'+CHESTS[chestEarned].name+'</b>!</div>';
+  chestLines.forEach(function(nm){
+    rhtml+='<div class="rline">Dagmissie-kist: <b>'+nm+'</b> verdiend!</div>';
+  });
+  if(chestEarned||chestLines.length)
+    rhtml+='<button type="button" class="roadClaimBtn" id="endChestBtn" style="max-width:300px;">Open je schatkist</button>';
+  if(trophyRes){
+    rhtml+='<div class="rline">'+(trophyRes.delta>=0?'+':'')+'<b>'+trophyRes.delta+' trofeeën</b> · nu '+fmtNum(trophyRes.total)+' · '+trophyRes.arena.cur.name+'</div>';
+    if(trophyRes.arenaUp) rhtml+='<div class="rline">Nieuwe arena bereikt: <b>'+trophyRes.arena.cur.name+'</b>!</div>';
+    if(trophyRes.newMilestone){
+      rhtml+='<div class="rline">Mijlpaal bereikt op het <b>trofeeënpad</b>!</div>'+
+        '<button type="button" class="roadClaimBtn" id="endTrophyBtn" style="max-width:300px;">Haal je beloning op</button>';
+    }
+  }
   if(xpGain>0) rhtml+='<div class="rline">+<b>'+xpGain+' ervaringspunten</b> · rang: '+rankFor(PROFILE.xp).cur.name+'</div>';
   if(rankUp) rhtml+='<div class="rline">Promotie! Je bent nu <b>'+rankUp.name+' Ivar</b> '+rankUp.insignia+'</div>';
   newMedals.forEach(function(m){
@@ -7679,6 +8781,13 @@ function endGame(winner,how){
   if(friendMode) rhtml+='<div class="rline">Tegen vrienden: <b>'+PROFILE.stats.friendWins+' gewonnen</b> · '+PROFILE.stats.friendLosses+' verloren'+(PROFILE.stats.friendDraws?' · '+PROFILE.stats.friendDraws+' gelijk':'')+'</div>';
   if(campaignDone) rhtml+='<div class="rline">De hele campagne is gewonnen. <b>Generaal Ivar, de oorlog is voorbij!</b></div>';
   rb.innerHTML=rhtml; rb.hidden=false;
+  var endChestBtn=document.getElementById('endChestBtn');
+  if(endChestBtn) endChestBtn.addEventListener('click',function(){
+    ensureAudio();
+    showChestModal(chestEarned||'zilver');
+  });
+  var endTrophyBtn=document.getElementById('endTrophyBtn');
+  if(endTrophyBtn) endTrophyBtn.addEventListener('click',openTrophy);
   var nextBtn=document.getElementById('nextMissionBtn');
   nextBtn.hidden = !(G.mode==='campaign' && winner==='ally' && G.missionIdx<MISSIONS.length-1);
   if(!nextBtn.hidden) nextBtn.textContent='Volgende missie: '+MISSIONS[G.missionIdx+1].name;
@@ -8158,7 +9267,7 @@ document.getElementById('importSaveBtn').addEventListener('click',function(){
   saveProfile();
   updateMenuInfo(); renderCollection(); renderDeckList(); refreshIcons();
   if(G.state==='menu') resetGame('free',-1);
-  saveMsg('Voortgang teruggezet en opgeslagen: '+PROFILE.coins+' munten, campagne tot missie '+Math.min(PROFILE.campaign.unlocked,MISSIONS.length)+'.');
+  saveMsg('Voortgang teruggezet en opgeslagen: '+PROFILE.coins+' munten, '+fmtNum(PROFILE.trophies)+' trofeeën, campagne tot missie '+Math.min(PROFILE.campaign.unlocked,MISSIONS.length)+'.');
   beep(784,0.09,'triangle',0.07);
 });
 document.getElementById('againBtn').addEventListener('click',function(){ startGame(G.mode,G.missionIdx); });
@@ -8443,6 +9552,8 @@ requestAnimationFrame(function(){ resize(); });
 if(!PROFILE.tutorialDone && PROFILE.stats.battles===0 &&
    Object.keys(PROFILE.campaign.completed).length===0 && PROFILE.xp===0){
   startTutorial(true);
+} else {
+  maybeShowDailyModal();
 }
 
 var lastT=performance.now();
