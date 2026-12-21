@@ -1066,6 +1066,87 @@
     .factCard p{ font-size:12px; }
     #factBtn{ min-height:32px; }
   }
+
+  /* ---------- Tutorial (training) ---------- */
+  #tutorialBox{
+    position:absolute; left:50%; top:10px; transform:translateX(-50%); z-index:8;
+    width:min(430px,94%); text-align:left; padding:12px 14px 13px; border-radius:12px;
+    background:linear-gradient(180deg, rgba(44,48,36,.97), rgba(24,27,19,.97));
+    border:2px solid var(--brass);
+    box-shadow:0 18px 40px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  #tutorialBox[hidden]{ display:none; }
+  #tutorialBox.bottom{ top:auto; bottom:38px; }
+  .tutHead{ display:flex; align-items:center; gap:10px; }
+  #tutStepLbl{
+    font-family:"Oswald",sans-serif; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    font-size:11.5px; color:var(--brass2); flex:1;
+  }
+  .tutDots{ display:flex; gap:5px; }
+  .tutDots i{ width:8px; height:8px; border-radius:50%; background:#454b38; display:block; }
+  .tutDots i.on{ background:var(--brass2); box-shadow:0 0 7px rgba(238,194,106,.8); }
+  #tutTitle{
+    font-family:"Stardos Stencil",serif; font-size:21px; line-height:1.1; text-transform:uppercase;
+    letter-spacing:.03em; color:#f4efdb; margin-top:4px; text-shadow:0 2px 0 rgba(0,0,0,.55);
+  }
+  #tutText{ margin:5px 0 10px; font-size:14.5px; line-height:1.48; color:#f0ead2; }
+  #tutText b{ color:var(--brass2); }
+  .tutBtns{ display:flex; gap:8px; flex-wrap:wrap; }
+  .tutBtns button{
+    min-height:45px; padding:9px 16px; border-radius:9px; font-family:"Oswald",sans-serif;
+    font-weight:700; font-size:14.5px; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .tutBtns button[hidden]{ display:none; }
+  #tutNext, #tutMissionBtn{
+    border:1px solid #8a5f14; color:#2a1d05;
+    background:linear-gradient(180deg,#f4cd76,#d9a441 55%,#b9822a);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 0 #7a5210;
+  }
+  #tutNext:active, #tutMissionBtn:active{ transform:translateY(3px); box-shadow:0 1px 0 #7a5210; }
+  #tutSkip, #tutMenuBtn{
+    border:1px solid var(--line); color:var(--ink); background:var(--steel);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 4px 0 #101208;
+  }
+  #tutZone{
+    position:absolute; left:2%; right:2%; top:53.5%; bottom:1.5%; z-index:4; pointer-events:none;
+    border:2.5px dashed rgba(238,194,106,.9); border-radius:12px;
+    background:rgba(110,168,232,.10);
+  }
+  #tutZone[hidden]{ display:none; }
+  #tutZone span{
+    position:absolute; left:10px; top:8px; padding:3px 10px; border-radius:999px;
+    background:rgba(16,18,12,.88); border:1px solid rgba(238,194,106,.6);
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:12px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--brass2);
+  }
+  #tutMarks{ position:absolute; inset:0; z-index:4; pointer-events:none; }
+  #tutMarks[hidden]{ display:none; }
+  .tutMark{
+    position:absolute; width:66px; height:66px; border-radius:50%;
+    border:3px solid var(--brass2); transform:translate(-50%,-50%);
+    box-shadow:0 0 0 2px rgba(16,14,8,.55), 0 0 22px rgba(238,194,106,.75), inset 0 0 18px rgba(238,194,106,.35);
+    animation:tutMarkPulse .9s ease-in-out infinite alternate;
+  }
+  .tutMark.hq{ width:82px; height:82px; border-color:#ffb08a; }
+  @keyframes tutMarkPulse{
+    from{ opacity:.65; } to{ opacity:1; }
+  }
+  .tutGlow{ border-radius:10px; animation:tutGlowPulse .9s ease-in-out infinite alternate; }
+  @keyframes tutGlowPulse{
+    from{ box-shadow:0 0 0 2px rgba(238,194,106,.55), 0 0 10px rgba(238,194,106,.35); }
+    to{ box-shadow:0 0 0 3px rgba(238,194,106,.95), 0 0 26px rgba(238,194,106,.85); }
+  }
+  @media (max-width:560px){
+    #tutorialBox{ padding:10px 12px 11px; top:8px; }
+    #tutorialBox.bottom{ bottom:34px; }
+    #tutTitle{ font-size:18.5px; }
+    #tutText{ font-size:13.5px; }
+    .tutMark{ width:54px; height:54px; }
+    .tutMark.hq{ width:68px; height:68px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tutMark, .tutGlow{ animation:none; }
+  }
 </style>
 </head>
 <body>
@@ -1084,6 +1165,7 @@
     <p>Jij bent <b>generaal Ivar</b>, bevelhebber van het geallieerde leger. Je <b>generaalsmeter</b> loopt vol tijdens het gevecht. Besteed hem aan een <b>artilleriebarrage</b> (65), een <b>rookgordijn</b> dat je troepen onzichtbaar maakt (30) of een <b>noodreparatie</b> (45).</p>
     <p>Let op de <b>eindbaas-missies</b>: een superzware Maus-tank, een gepantserde trein en een V2-lanceerplaats. Alleen de eindbaas verslaan telt!</p>
     <p>Onder <b>Historie</b> in het menu vind je de vlaggen van alle landen, de belangrijkste personages en historische feiten bij elke missie. Met de <b>fullscreen-knop</b> (of toets F) speel je schermvullend.</p>
+    <p>Nieuw hier? De <b>tutorial</b> in het menu leert je in een minuut hoe je kaarten inzet, brandstof spaart en bunkers verovert.</p>
     <p>Nieuw: <b>vrienden uitdagen</b> — deel je <b>uitdaging-code</b> en je vriend speelt tegen jouw deck, levels, evoluties en generaal. Plak andersom zijn code en neem het tegen hem op, inclusief zijn generaalsvaardigheden.</p>
     <p>Ook in het spel: <b>nacht- en weermissies</b> (regen en modder vertragen voertuigen, mist verkleint het bereik, zoeklichten verlichten de nacht), <b>kaart-evoluties</b> op level 5 en 10, <b>rangen en medailles</b> van soldaat tot generaal, een <b>dagelijkse missie</b> met extra munten en de <b>gesproken bevelen</b> van generaal Ivar.</p>
   </aside>
@@ -1163,6 +1245,9 @@
             <div class="menuRow">
               <button class="menuBtn secondary" id="voiceBtn">Stem van Ivar<small id="voiceSub">Gesproken bevelen: aan</small></button>
               <button class="menuBtn secondary" id="fsMenuBtn">Volledig scherm<small id="fsMenuSub">Speel schermvullend</small></button>
+            </div>
+            <div class="menuRow">
+              <button class="menuBtn secondary" id="tutorialBtn">Tutorial<small>Leer in 1 minuut hoe je speelt</small></button>
             </div>
           </div>
           <div class="diffRow" role="group" aria-label="Moeilijkheidsgraad vrij gevecht">
@@ -1302,6 +1387,24 @@
           <h3 class="sectionTitle">Wist je dat?</h3>
           <div id="factList"></div>
         </div>
+
+        <div id="tutZone" hidden><span>Jouw helft — zet hier in</span></div>
+        <div id="tutMarks" hidden aria-hidden="true">
+          <span class="tutMark" style="left:20%;top:20%"></span>
+          <span class="tutMark" style="left:80%;top:20%"></span>
+          <span class="tutMark hq" style="left:50%;top:10%"></span>
+        </div>
+        <div id="tutorialBox" hidden role="dialog" aria-label="Tutorial">
+          <div class="tutHead"><span id="tutStepLbl">Stap 1 van 7</span><span class="tutDots" id="tutDots" aria-hidden="true"></span></div>
+          <div id="tutTitle"></div>
+          <p id="tutText"></p>
+          <div class="tutBtns">
+            <button type="button" id="tutNext">Verder</button>
+            <button type="button" id="tutMissionBtn" hidden>Start missie 1</button>
+            <button type="button" id="tutMenuBtn" hidden>Naar het menu</button>
+            <button type="button" id="tutSkip">Overslaan</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1369,22 +1472,22 @@ function angDiff(a,b){ var d=a-b; while(d>Math.PI)d-=Math.PI*2; while(d<-Math.PI
 
 /* ================= Kaarten ================= */
 var CARDS = {
-  infanterie:{ name:'Infanterie', cost:2, role:'×3 · snel inzetbaar', count:3, hp:230, dmg:48, rate:1.0, speed:46, range:58, radius:9,  projSpeed:460, splash:0, gun:'rifle' },
-  jeep:      { name:'Jeep',       cost:2, role:'Razendsnel',          count:1, hp:380, dmg:56, rate:0.7, speed:84, range:62, radius:13, projSpeed:500, splash:0, gun:'mg', vehicle:true },
-  bazooka:   { name:'Bazooka-team', short:'Bazooka',cost:3,role:'×2 · anti-tank',      count:2, hp:210, dmg:135,rate:1.6, speed:40, range:92, radius:9,  projSpeed:320, splash:14, gun:'bazooka' },
-  pantser:   { name:'Pantserwagen', short:'Pantser',cost:3,role:'Snelvuur',            count:1, hp:680, dmg:72, rate:0.75,speed:54, range:78, radius:14, projSpeed:520, splash:0, gun:'mg', vehicle:true },
-  mortier:   { name:'Mortier',    cost:3, role:'Splash · lange afstand',count:1,hp:430,dmg:165,rate:2.4, speed:32, range:122,radius:14, projSpeed:215, splash:40, arc:true, gun:'mortar', vehicle:true },
-  sherman:   { name:'Sherman-tank', short:'Sherman',cost:4,role:'Allround tank',       count:1, hp:1150,dmg:155,rate:1.4, speed:38, range:82, radius:16, projSpeed:420, splash:24, gun:'cannon', vehicle:true },
-  zwaar:     { name:'Zware tank', cost:6, role:'Rijdend fort',        count:1, hp:2200,dmg:235,rate:1.8, speed:27, range:86, radius:19, projSpeed:440, splash:28, gun:'cannon', vehicle:true },
-  mitrailleur:{ name:'Mitrailleurteam', short:'Mitrailleur',cost:3,role:'×2 · snelvuur',        count:2, hp:250, dmg:32, rate:0.3, speed:38, range:86, radius:9,  projSpeed:520, splash:0, gun:'mg' },
-  vlammenwerper:{name:'Vlammenwerper', short:'Vlam-werper',cost:3,role:'×2 · vuur van dichtbij',count:2,hp:300,dmg:62,rate:0.55,speed:44,range:54,radius:9,projSpeed:420,splash:36,gun:'flame' },
-  commando:  { name:'Commando',   cost:4, role:'Elite · taai en snel', count:1, hp:760, dmg:105,rate:0.55,speed:60, range:78, radius:10, projSpeed:520, splash:0, gun:'mg' },
+  infanterie:{ name:'Infanterie', cost:2, role:'×3 · snel inzetbaar', count:3, hp:215, dmg:44, rate:1.0, speed:46, range:58, radius:9,  projSpeed:460, splash:0, gun:'rifle' },
+  jeep:      { name:'Jeep',       cost:2, role:'Razendsnel',          count:1, hp:420, dmg:60, rate:0.7, speed:84, range:62, radius:13, projSpeed:500, splash:0, gun:'mg', vehicle:true },
+  bazooka:   { name:'Bazooka-team', short:'Bazooka',cost:3,role:'×2 · anti-tank',      count:2, hp:210, dmg:128,rate:1.6, speed:40, range:92, radius:9,  projSpeed:320, splash:14, gun:'bazooka' },
+  pantser:   { name:'Pantserwagen', short:'Pantser',cost:3,role:'Snelvuur',            count:1, hp:720, dmg:72, rate:0.75,speed:54, range:78, radius:14, projSpeed:520, splash:0, gun:'mg', vehicle:true },
+  mortier:   { name:'Mortier',    cost:3, role:'Splash · lange afstand',count:1,hp:430,dmg:175,rate:2.4, speed:32, range:122,radius:14, projSpeed:215, splash:40, arc:true, gun:'mortar', vehicle:true },
+  sherman:   { name:'Sherman-tank', short:'Sherman',cost:4,role:'Allround tank',       count:1, hp:1180,dmg:155,rate:1.4, speed:38, range:82, radius:16, projSpeed:420, splash:24, gun:'cannon', vehicle:true },
+  zwaar:     { name:'Zware tank', cost:6, role:'Rijdend fort',        count:1, hp:2300,dmg:240,rate:1.8, speed:27, range:86, radius:19, projSpeed:440, splash:28, gun:'cannon', vehicle:true },
+  mitrailleur:{ name:'Mitrailleurteam', short:'Mitrailleur',cost:3,role:'×2 · snelvuur',        count:2, hp:250, dmg:29, rate:0.3, speed:38, range:86, radius:9,  projSpeed:520, splash:0, gun:'mg' },
+  vlammenwerper:{name:'Vlammenwerper', short:'Vlam-werper',cost:3,role:'×2 · vuur van dichtbij',count:2,hp:300,dmg:56,rate:0.55,speed:44,range:54,radius:9,projSpeed:420,splash:34,gun:'flame' },
+  commando:  { name:'Commando',   cost:4, role:'Elite · taai en snel', count:1, hp:720, dmg:98,rate:0.55,speed:60, range:78, radius:10, projSpeed:520, splash:0, gun:'mg' },
   lichtetank:{ name:'Lichte tank',cost:3, role:'Snel en wendbaar',     count:1, hp:780, dmg:110,rate:1.05,speed:58, range:78, radius:14, projSpeed:440, splash:16,gun:'cannon', vehicle:true },
-  tankjager: { name:'Tankjager',  cost:4, role:'Anti-tank · ver bereik',count:1,hp:860, dmg:250,rate:1.9, speed:40, range:114,radius:15, projSpeed:500, splash:8, gun:'cannon', vehicle:true, bonusVehicle:1.7 },
-  houwitser: { name:'Houwitser',  cost:5, role:'Artillerie · grote splash',count:1,hp:580,dmg:240,rate:2.9,speed:26,range:152,radius:15,projSpeed:200,splash:50,arc:true,gun:'mortar',vehicle:true },
-  parachutisten:{name:'Parachutisten',short:'Paratroepen',cost:4,role:'×3 · land overal',count:3,hp:310,dmg:58,rate:0.85,speed:50,range:62,radius:9,projSpeed:480,splash:0,gun:'rifle',deployAnywhere:true },
-  luchtaanval:{name:'Luchtaanval', short:'Bomaanval',cost:4, role:'Bombardeer overal',   count:0, hp:0,  dmg:340,rate:0,   speed:0,  range:0,  radius:56, projSpeed:0,   splash:56, spell:true },
-  raketvuur: { name:'Raketvuur',  cost:5, role:'Raketregen · groot gebied',count:0,hp:0,dmg:225,rate:0,speed:0,range:0,radius:74,projSpeed:0,splash:74,spell:true }
+  tankjager: { name:'Tankjager',  cost:4, role:'Anti-tank · ver bereik',count:1,hp:860, dmg:245,rate:1.9, speed:40, range:114,radius:15, projSpeed:500, splash:8, gun:'cannon', vehicle:true, bonusVehicle:1.6 },
+  houwitser: { name:'Houwitser',  cost:5, role:'Artillerie · grote splash',count:1,hp:580,dmg:255,rate:2.8,speed:26,range:152,radius:15,projSpeed:200,splash:50,arc:true,gun:'mortar',vehicle:true },
+  parachutisten:{name:'Parachutisten',short:'Paratroepen',cost:4,role:'×3 · land overal',count:3,hp:285,dmg:54,rate:0.85,speed:50,range:62,radius:9,projSpeed:480,splash:0,gun:'rifle',deployAnywhere:true },
+  luchtaanval:{name:'Luchtaanval', short:'Bomaanval',cost:4, role:'Bombardeer overal',   count:0, hp:0,  dmg:330,rate:0,   speed:0,  range:0,  radius:56, projSpeed:0,   splash:56, spell:true },
+  raketvuur: { name:'Raketvuur',  cost:5, role:'Raketregen · groot gebied',count:0,hp:0,dmg:235,rate:0,speed:0,range:0,radius:74,projSpeed:0,splash:74,spell:true }
 };
 var DECK = ['infanterie','jeep','bazooka','pantser','mortier','sherman','zwaar','luchtaanval'];
 var CARD_ORDER = ['infanterie','jeep','bazooka','mitrailleur','pantser','mortier','vlammenwerper','lichtetank','sherman','commando','tankjager','parachutisten','houwitser','zwaar','luchtaanval','raketvuur'];
@@ -1392,7 +1495,7 @@ var CARD_ORDER = ['infanterie','jeep','bazooka','mitrailleur','pantser','mortier
 /* ================= Profiel: munten, levels, deck, campagne ================= */
 var MAX_LEVEL = 10;
 var PROFILE = { coins:200, levels:{}, unlocked:{}, deck:DECK.slice(),
-  generalName:'Ivar', lastFriend:null,
+  generalName:'Ivar', lastFriend:null, tutorialDone:false,
   campaign:{ unlocked:1, stars:{}, completed:{} },
   xp:0, medals:{}, daily:{ date:'', progress:0, done:false },
   stats:{ battles:0, wins:0, losses:0, draws:0, campaignWins:0, freeWins:0,
@@ -1898,6 +2001,11 @@ function applySaveData(data){
     });
     if(PROFILE.xp<=0) PROFILE.xp=doneCount*70+starCount*15;
   }
+  /* tutorial: oude saves zonder vlagje — wie al gespeeld heeft,
+     krijgt de tutorial niet opnieuw opgedrongen */
+  if(typeof p.tutorialDone==='boolean') PROFILE.tutorialDone=p.tutorialDone;
+  else if(PROFILE.stats.battles>0 || Object.keys(PROFILE.campaign.completed).length>0 || PROFILE.xp>0)
+    PROFILE.tutorialDone=true;
   ensureDaily();
   checkMedals();
   loadedPrefs={
@@ -2033,53 +2141,53 @@ function updateEnemyTag(){
   }
 }
 function levelMul(lvl){ return 1 + (lvl-1)*0.09; }
-function upgradeCost(lvl){ return 40 + (lvl-1)*30 + (lvl-1)*(lvl-1)*10; }
+function upgradeCost(lvl){ return 35 + (lvl-1)*28 + (lvl-1)*(lvl-1)*9; }
 function cardStats(type,lvl){
   var c=CARDS[type], m=levelMul(lvl), evo=evoMods(type,lvl);
   return { hp:Math.round(c.hp*m*evo.hpMul), dmg:Math.round(c.dmg*m*evo.dmgMul) };
 }
 var MISSIONS = [
   { name:'Strandlanding', weather:'helder', place:'Normandië · 6 juni 1944', briefing:'De landing is gelukt, maar aan de overkant van de rivier houdt de vijand stand. Neem de bunkers in!',
-    fuelMul:0.8, think:0.7, threshold:[6.5,9.5], smart:0.2, towerMul:0.85, enemyMul:0.85, timer:180, reward:110, unlock:'vlammenwerper',
+    fuelMul:0.78, think:0.75, threshold:[7,10], smart:0.15, towerMul:0.82, enemyMul:0.82, timer:180, reward:120, unlock:'vlammenwerper',
     enemyDeck:['infanterie','jeep','bazooka','mitrailleur','pantser','mortier','sherman','luchtaanval'] },
   { name:'Bruggenhoofd', weather:'regen', place:'De rivier · juni 1944', briefing:'Verstevig het bruggenhoofd en breek door de eerste verdedigingslinie heen.',
-    fuelMul:0.88, think:0.62, threshold:[6,9], smart:0.35, towerMul:0.92, enemyMul:0.92, timer:180, reward:130, unlock:'tankjager',
+    fuelMul:0.86, think:0.66, threshold:[6.5,9.5], smart:0.3, towerMul:0.9, enemyMul:0.9, timer:180, reward:140, unlock:'tankjager',
     enemyDeck:['infanterie','jeep','bazooka','pantser','lichtetank','mortier','sherman','luchtaanval'] },
   { name:'Bocage-oorlog', weather:'mist', place:'De heggen · juli 1944', briefing:'In de dichte heggen van de bocage wacht achter elke hoek een hinderlaag. Ruk voorzichtig op.',
-    fuelMul:0.95, think:0.55, threshold:[5.5,8.5], smart:0.45, towerMul:1.0, enemyMul:1.0, timer:180, reward:150, unlock:'commando',
+    fuelMul:0.93, think:0.58, threshold:[6,9], smart:0.42, towerMul:0.97, enemyMul:0.97, timer:180, reward:165, unlock:'commando',
     enemyDeck:['infanterie','mitrailleur','bazooka','pantser','lichtetank','mortier','sherman','zwaar'] },
   { name:'De Maus', weather:'nacht', place:'Eindbaas · de heggen · juli 1944', briefing:'EINDBAAS! Een superzware Maus-tank rolt op je af — bijna onkwetsbaar pantser en een enorm kanon. Alleen de Maus verslaan telt. Gebruik bazooka\'s, je generaalsmeter en alles wat je hebt!',
-    fuelMul:0.55, think:0.55, threshold:[6,9], smart:0.4, towerMul:0.95, enemyMul:0.9, timer:210, reward:280, unlock:null,
-    boss:{ type:'maus', name:'Maus · superzware tank', hp:6800 },
+    fuelMul:0.5, think:0.6, threshold:[6.5,9.5], smart:0.35, towerMul:0.92, enemyMul:0.85, timer:210, reward:300, unlock:null,
+    boss:{ type:'maus', name:'Maus · superzware tank', hp:6200 },
     enemyDeck:['infanterie','bazooka','mitrailleur','pantser','mortier','sherman','jeep','luchtaanval'] },
   { name:'Op naar Caen', weather:'helder', place:'Caen · juli 1944', briefing:'De stad Caen is zwaar verdedigd. Breek de linie open met tanks en artillerie.',
-    fuelMul:1.0, think:0.5, threshold:[5.5,8.5], smart:0.55, towerMul:1.05, enemyMul:1.05, timer:180, reward:170, unlock:'houwitser',
+    fuelMul:0.98, think:0.52, threshold:[5.5,8.5], smart:0.52, towerMul:1.03, enemyMul:1.03, timer:180, reward:185, unlock:'houwitser',
     enemyDeck:['infanterie','bazooka','vlammenwerper','pantser','tankjager','mortier','sherman','luchtaanval'] },
   { name:'Doorbraak bij Falaise', weather:'regen', place:'Falaise · augustus 1944', briefing:'De vijand zit in de tang. Sluit de zak en laat niemand ontsnappen over de bruggen.',
-    fuelMul:1.05, think:0.47, threshold:[5,8], smart:0.62, towerMul:1.1, enemyMul:1.1, timer:180, reward:200, unlock:null,
+    fuelMul:1.02, think:0.5, threshold:[5.2,8.2], smart:0.58, towerMul:1.08, enemyMul:1.08, timer:180, reward:215, unlock:null,
     enemyDeck:['commando','bazooka','mitrailleur','lichtetank','tankjager','mortier','sherman','zwaar'] },
   { name:'Race naar Parijs', weather:'helder', place:'Parijs · augustus 1944', briefing:'De weg naar Parijs ligt open, maar de vijand vecht voor elke brug. Snelheid is alles!',
-    fuelMul:1.08, think:0.44, threshold:[5,8], smart:0.68, towerMul:1.15, enemyMul:1.16, timer:170, reward:220, unlock:'parachutisten',
+    fuelMul:1.05, think:0.47, threshold:[5,8], smart:0.64, towerMul:1.12, enemyMul:1.12, timer:175, reward:235, unlock:'parachutisten',
     enemyDeck:['infanterie','jeep','commando','lichtetank','houwitser','sherman','zwaar','luchtaanval'] },
   { name:'De gepantserde trein', weather:'nacht', place:'Eindbaas · spoorlijn · augustus 1944', briefing:'EINDBAAS! Een gepantserde trein patrouilleert over het spoor en bestookt je stellingen met artilleriesalvo\'s. Sloop de trein voordat hij je hoofdkwartier platlegt!',
-    fuelMul:0.6, think:0.5, threshold:[5.5,8.5], smart:0.55, towerMul:1.05, enemyMul:1.05, timer:210, reward:360, unlock:null,
-    boss:{ type:'trein', name:'Gepantserde trein', hp:7800 },
+    fuelMul:0.55, think:0.52, threshold:[6,9], smart:0.5, towerMul:1.02, enemyMul:1.0, timer:210, reward:390, unlock:null,
+    boss:{ type:'trein', name:'Gepantserde trein', hp:7200 },
     enemyDeck:['infanterie','bazooka','commando','lichtetank','mortier','sherman','pantser','luchtaanval'] },
   { name:'Operatie Market Garden', weather:'mist', place:'Arnhem · september 1944', briefing:'Parachutisten landen bij Arnhem en moeten de brug vasthouden tot de tanks arriveren.',
-    fuelMul:1.12, think:0.42, threshold:[4.8,7.8], smart:0.74, towerMul:1.2, enemyMul:1.22, timer:180, reward:250, unlock:'raketvuur',
+    fuelMul:1.08, think:0.45, threshold:[4.8,7.8], smart:0.7, towerMul:1.16, enemyMul:1.17, timer:180, reward:270, unlock:'raketvuur',
     enemyDeck:['parachutisten','bazooka','mitrailleur','pantser','tankjager','houwitser','sherman','zwaar'] },
   { name:'Ardennenoffensief', weather:'sneeuw', place:'De Ardennen · december 1944', briefing:'In de sneeuw lanceert de vijand een tegenoffensief. Houd stand en sla daarna terug.',
-    fuelMul:1.16, think:0.4, threshold:[4.5,7.5], smart:0.8, towerMul:1.28, enemyMul:1.3, timer:180, reward:300, unlock:null,
+    fuelMul:1.11, think:0.43, threshold:[4.6,7.6], smart:0.75, towerMul:1.22, enemyMul:1.23, timer:180, reward:320, unlock:null,
     enemyDeck:['commando','vlammenwerper','bazooka','lichtetank','tankjager','houwitser','zwaar','raketvuur'] },
   { name:'Over de Rijn', weather:'regen', place:'De Rijn · maart 1945', briefing:'De laatste grote rivier. Steek over en open de weg naar het hart van vijandelijk gebied.',
-    fuelMul:1.2, think:0.37, threshold:[4.5,7.2], smart:0.86, towerMul:1.35, enemyMul:1.38, timer:180, reward:350, unlock:null,
+    fuelMul:1.14, think:0.4, threshold:[4.5,7.4], smart:0.8, towerMul:1.28, enemyMul:1.3, timer:185, reward:375, unlock:null,
     enemyDeck:['parachutisten','commando','bazooka','tankjager','houwitser','sherman','zwaar','raketvuur'] },
   { name:'V2-lanceerplaats', weather:'nacht', place:'Eindbaas · lanceerbasis · maart 1945', briefing:'EINDBAAS! Vanaf deze basis worden V2-raketten op je hoofdkwartier afgevuurd — elke lancering slaat een enorm gat. Vernietig de lanceerplaats voordat je hoofdkwartier valt!',
-    fuelMul:0.62, think:0.45, threshold:[5,8], smart:0.7, towerMul:1.2, enemyMul:1.25, timer:220, reward:480, unlock:null,
-    boss:{ type:'v2', name:'V2-lanceerplaats', hp:5800 },
+    fuelMul:0.58, think:0.48, threshold:[5.5,8.5], smart:0.65, towerMul:1.15, enemyMul:1.18, timer:220, reward:520, unlock:null,
+    boss:{ type:'v2', name:'V2-lanceerplaats', hp:5400 },
     enemyDeck:['commando','bazooka','mitrailleur','tankjager','houwitser','sherman','zwaar','raketvuur'] },
   { name:'Berlijn', weather:'nacht', place:'Berlijn · april 1945', briefing:'De hoofdstad zelf. Verover het hoofdkwartier en beëindig de oorlog, generaal!',
-    fuelMul:1.26, think:0.34, threshold:[4.2,7], smart:0.92, towerMul:1.45, enemyMul:1.48, timer:200, reward:500, unlock:null,
+    fuelMul:1.18, think:0.37, threshold:[4.4,7.2], smart:0.86, towerMul:1.36, enemyMul:1.38, timer:200, reward:550, unlock:null,
     enemyDeck:['commando','parachutisten','vlammenwerper','tankjager','houwitser','sherman','zwaar','raketvuur'] }
 ];
 
@@ -2340,15 +2448,16 @@ function aiParams(){
       threshold:[Math.max(4.4,5.4-r*0.1),Math.max(7.2,8.6-r*0.14)],
       smart:Math.min(0.92,0.5+r*0.045) };
   }
-  if(G && G.mode==='daily') return { name:'Dagmissie', fuelMul:1.06, think:0.42, threshold:[4.8,8], smart:0.65 };
+  if(G && G.mode==='tutorial') return { name:'Training', fuelMul:0.45, think:0.9, threshold:[8,10], smart:0.1 };
+  if(G && G.mode==='daily') return { name:'Dagmissie', fuelMul:1.04, think:0.43, threshold:[4.9,8], smart:0.62 };
   return DIFFS[difficulty];
 }
 
 /* ================= Spelstatus ================= */
 var DIFFS = [
-  { name:'Rekruut',  fuelMul:0.82, think:0.65, threshold:[6,9.5], smart:0.25 },
-  { name:'Veteraan', fuelMul:1.0,  think:0.45, threshold:[5,8.5], smart:0.6 },
-  { name:'Generaal', fuelMul:1.14, think:0.32, threshold:[4.5,8], smart:0.9 }
+  { name:'Rekruut',  fuelMul:0.8,  think:0.7,  threshold:[6.5,9.5], smart:0.2 },
+  { name:'Veteraan', fuelMul:1.0,  think:0.45, threshold:[5,8.5],   smart:0.6 },
+  { name:'Generaal', fuelMul:1.12, think:0.35, threshold:[4.5,8],   smart:0.88 }
 ];
 var G = null;
 var difficulty = 1;
@@ -2411,28 +2520,35 @@ function resetGame(mode, missionIdx, friend){
   if(mode==='friend' && friendData) currentFriend = friendData;
   var weather = mission ? (mission.weather||'helder')
               : mode==='daily' ? ensureDaily().weather
+              : mode==='tutorial' ? 'helder'
               : randomWeather();
-  var deck = shuffle(PROFILE.deck.slice());
+  /* training: vaste hand, zodat de stappen altijd kloppen */
+  var deck = mode==='tutorial'
+    ? ['infanterie','jeep','bazooka','sherman','pantser','mortier','zwaar','luchtaanval']
+    : shuffle(PROFILE.deck.slice());
   var eDeck = mission ? shuffle(mission.enemyDeck.slice())
+                      : mode==='tutorial' ? ['infanterie','jeep','mitrailleur','pantser','bazooka','mortier','lichtetank','luchtaanval']
                       : friendData ? shuffle(friendData.deck.slice())
                       : shuffle(CARD_ORDER.slice()).slice(0,8);
   G = {
-    state:'menu', time:0, timer: mission?mission.timer:180, overtime:false, otTimer:60,
-    fuel:5, enemyFuel:5, units:[],
-    towers:makeTowers(mission?mission.towerMul:friendData?1+friendData.rankIdx*0.02:1),
+    state:'menu', time:0, timer: mission?mission.timer:(mode==='tutorial'?300:180), overtime:false, otTimer:60,
+    fuel:5, enemyFuel: mode==='tutorial'?3:5, units:[],
+    towers:makeTowers(mission?mission.towerMul:mode==='tutorial'?0.8:friendData?1+friendData.rankIdx*0.02:1),
     projectiles:[], particles:[], strikes:[], planes:[], bombs:[], decals:[],
     hand:deck.slice(0,4), queue:deck.slice(4),
     enemyHand:eDeck.slice(0,4), enemyQueue:eDeck.slice(4),
-    crowns:{ally:0, enemy:0}, aiTimer:2.2, aiThreshold:7,
-    general:25, enemyGeneral:15, friend:friendData,
+    crowns:{ally:0, enemy:0}, aiTimer: mode==='tutorial'?4:(mode==='campaign'&&missionIdx===0)?3.4:2.2, aiThreshold:7, aiThreatT:0,
+    general:30, enemyGeneral:15, friend:friendData,
     smokes:[], barrages:[], rockets:[], boss:null, bossWarned:false,
     shake:0, winner:null, ambientT:rand(3,6),
     mode:mode, missionIdx:missionIdx, rewardGiven:false,
-    enemyMul: mission ? mission.enemyMul : mode==='daily' ? 1.06
-            : mode==='friend' ? 1 : [0.88,1,1.12][difficulty],
+    enemyMul: mission ? mission.enemyMul : mode==='daily' ? 1.04
+            : mode==='tutorial' ? 0.7
+            : mode==='friend' ? 1 : [0.85,1,1.1][difficulty],
     weather:weather, wxT:0, searchlights:[], rain:[], snow:[], puddles:[],
     mist:[]
   };
+  var _aiP=aiParams(); G.aiThreshold=rand(_aiP.threshold[0],_aiP.threshold[1]);
   var mistCount = weather==='mist' ? 17 : 7;
   for(var i=0;i<mistCount;i++) G.mist.push({ x:rand(0,W), y:rand(0,H), r:rand(70,150), vx:rand(2.5,6),
     a: weather==='mist' ? rand(0.12,0.2) : rand(0.04,0.09) });
@@ -2729,15 +2845,14 @@ function canDeployAt(type, x, y){
   if(foe && !foe.alive && y > 168) return true;
   return false;
 }
-function playCard(handIdx, x, y){
+function playCard(handIdx, x, y, via){
   var type = G.hand[handIdx], c = CARDS[type];
   if(G.fuel < c.cost) return false;
   if(!canDeployAt(type,x,y)){ showHint('Zet je troepen op <b>jouw helft</b> van het veld in.'); return false; }
   G.fuel -= c.cost;
   if(c.spell) castStrike('ally',x,y,type); else spawnUnits('ally',type,x,y);
   sndDeploy();
-  PROFILE.stats.cardsPlayed++;
-  dailyProgress('cards',1);
+  if(G.mode!=='tutorial'){ PROFILE.stats.cardsPlayed++; dailyProgress('cards',1); }
   if(type==='zwaar') speakOrder('Zware tank, voorwaarts!');
   else if(type==='parachutisten') speakOrder('Parachutisten, landen en vasthouden!');
   else if(type==='luchtaanval'||type==='raketvuur') speakOrder('Luchtaanval onderweg!');
@@ -2745,6 +2860,7 @@ function playCard(handIdx, x, y){
   G.queue.push(type);
   selected = -1; selectedGeneral = null;
   renderHand(); showHint('Kies een kaart om je troepen in te zetten.');
+  tutEvent('card', via);
   return true;
 }
 function enemyPlay(type, x, y){
@@ -2780,8 +2896,7 @@ function castAbility(type,x,y){
   x=clamp(x,16,W-16); y=clamp(y,16,H-16);
   G.general -= ab.cost;
   selectedGeneral = null;
-  PROFILE.stats.abilitiesUsed++;
-  dailyProgress('abilities',1);
+  if(G.mode!=='tutorial'){ PROFILE.stats.abilitiesUsed++; dailyProgress('abilities',1); }
   speakOrder(type==='artillerie' ? 'Artillerie, vuur! Laat de granaten regenen!'
            : type==='rook' ? 'Rookgordijn, nu! Onzichtbaar oprukken!'
            : 'Noodreparatie, snel! Die voertuigen moeten weer rijden!', true);
@@ -2830,6 +2945,7 @@ function castAbility(type,x,y){
                      : '<b>Generaal Ivar:</b> noodreparatie uitgevoerd, maar er was niets beschadigd in dat gebied.');
   }
   updateHUD(true);
+  tutEvent('ability');
   return true;
 }
 
@@ -2963,9 +3079,9 @@ function spawnBoss(def){
     hp:def.hp, maxHp:def.hp, vehicle:true, bonusVehicle:1, level:1,
     cooldown:1.2, spawnT:0.7, recoil:0, walk:rand(0,6.28), flash:0, moving:false,
     trackT:0, dustT:0, exhaustT:0, dmgT:0, seed:rand(0,100), dead:false,
-    abilityT:8, phase:1, dir:1, launchT:42, launchWarned:false, introT:2.6 };
+    abilityT:8, phase:1, dir:1, launchT:44, launchWarned:false, introT:2.6 };
   if(def.type==='maus'){
-    Object.assign(base,{ x:180, y:138, dmg:330, rate:2.3, speed:13*weatherDef().vehicleMul, range:104, radius:27,
+    Object.assign(base,{ x:180, y:138, dmg:315, rate:2.3, speed:13*weatherDef().vehicleMul, range:104, radius:27,
       splash:42, arc:false, projSpeed:430, gun:'cannon', angle:Math.PI/2, turret:Math.PI/2 });
   } else if(def.type==='trein'){
     Object.assign(base,{ x:-86, y:158, dmg:245, rate:1.7, speed:21, range:126, radius:30,
@@ -3019,7 +3135,7 @@ function bossUpdate(b,dt){
   // fase 2 onder halve HP
   if(b.phase===1 && b.hp < b.maxHp*0.5){
     b.phase=2;
-    if(b.type==='maus'){ b.speed=19*weatherDef().vehicleMul; b.rate=1.85; showBanner('De Maus is woedend!'); speakOrder('Hij is woedend! Blijf vuren, mannen!'); }
+    if(b.type==='maus'){ b.speed=19*weatherDef().vehicleMul; b.rate=1.95; showBanner('De Maus is woedend!'); speakOrder('Hij is woedend! Blijf vuren, mannen!'); }
     else if(b.type==='trein'){ b.speed=29; b.abilityT=Math.min(b.abilityT,5); showBanner('De trein versnelt!'); }
     else { showBanner('De V2-basis lanceert sneller!'); }
     sndBoom(false); G.shake=Math.max(G.shake,4);
@@ -3084,7 +3200,7 @@ function bossUpdate(b,dt){
       var shells=[];
       for(var i=0;i<5;i++){
         var aa=rand(0,6.28), rd=Math.sqrt(Math.random())*40;
-        shells.push({ delay:0.8+i*0.3, x:tx+Math.cos(aa)*rd, y:ty+Math.sin(aa)*rd*0.8, dmg:145, splash:36, done:false });
+        shells.push({ delay:0.8+i*0.3, x:tx+Math.cos(aa)*rd, y:ty+Math.sin(aa)*rd*0.8, dmg:135, splash:36, done:false });
       }
       scheduleBarrage('enemy',tx,ty,52,shells,0.55);
       showBanner('Trein-salvo onderweg!');
@@ -3102,13 +3218,13 @@ function bossUpdate(b,dt){
       setTimeout(function(){ beep(880,0.22,'square',0.06); },480);
     }
     if(b.launchT<=0){
-      b.launchT = b.phase===2?32:42;
+      b.launchT = b.phase===2?34:44;
       b.launchWarned=false;
       var king2=G.towers.filter(function(t){ return t.side==='ally'&&t.kind==='king'&&t.alive; })[0];
       if(king2){
         G.rockets.push({ x:b.x, y:b.y-8, t:0, dur:1.7, tx:king2.x, ty:king2.y });
         scheduleBarrage('enemy',king2.x,king2.y,58,
-          [{ delay:1.7, x:king2.x, y:king2.y, dmg:640, splash:62, done:false }],1);
+          [{ delay:1.7, x:king2.x, y:king2.y, dmg:580, splash:62, done:false }],1);
         showBanner('V2 gelanceerd!');
         noiseHit(1.6,0.34,'lowpass',700,90,true);
         subThump(1.5,0.3,70,28);
@@ -3173,7 +3289,7 @@ function applyDamage(target, amount, bySide){
     if(bySide==='enemy' && target.side==='ally') gainEnemyGeneral(3);
     if(bySide==='ally'){
       gainGeneral(3);
-      if(target.side==='enemy'){
+      if(target.side==='enemy' && G.mode!=='tutorial'){
         PROFILE.stats.unitsDestroyed++;
         dailyProgress('units',1);
         if(target.vehicle){
@@ -3203,8 +3319,7 @@ function destroyTower(t, bySide){
   if(winnerSide==='ally'){
     gainGeneral(12);
     if(t.side==='enemy'){
-      PROFILE.stats.towersDestroyed++;
-      dailyProgress('towers',1);
+      if(G.mode!=='tutorial'){ PROFILE.stats.towersDestroyed++; dailyProgress('towers',1); }
       speakOrder(t.kind==='king' ? 'Hoofdkwartier veroverd! De overkant is van ons!'
                                   : 'Bunker veroverd! Doorstoten, mannen!', true);
     }
@@ -3256,7 +3371,7 @@ function enemyAI(dt){
     for(var i=0;i<allies.length;i++){
       var near = allies.filter(function(u){ return dist(u.x,u.y,allies[i].x,allies[i].y)<58; });
       var totalHp = near.reduce(function(s,u){return s+u.hp;},0);
-      if(near.length>=3 && totalHp>650){
+      if(near.length>=3 && totalHp>750){
         enemyPlay(spellCard, allies[i].x, allies[i].y);
         return;
       }
@@ -3266,6 +3381,16 @@ function enemyAI(dt){
   var threats = G.units.filter(function(u){ return u.side==='ally' && u.y < RIVER_TOP+34 && u.spawnT<=0; });
   var nonSpell = afford.filter(function(t){ return !CARDS[t].spell; });
   if(!nonSpell.length) return;
+
+  /* eerlijke reactietijd: de vijand countert niet in dezelfde
+     tel als dat je troepen de rivier oversteken — hoe slimmer
+     de vijand, hoe sneller hij reageert */
+  if(threats.length){
+    G.aiThreatT=(G.aiThreatT||0)+D.think;
+    var deepest=Math.min.apply(null, threats.map(function(u){ return u.y; }));
+    var reactNeed=0.25+(1-D.smart)*1.15;
+    if(G.aiThreatT<reactNeed && deepest>RIVER_TOP-26) return;
+  } else G.aiThreatT=0;
 
   if(threats.length){
     threats.sort(function(a,b){ return a.y-b.y; });
@@ -3290,7 +3415,7 @@ function enemyAI(dt){
     else if(laneTowers.length===1) lane = laneTowers[0].lane;
     else lane = Math.random()<0.5?0:1;
     nonSpell.sort(function(a,b){ return CARDS[b].cost-CARDS[a].cost; });
-    var choice = Math.random()<0.75 ? nonSpell[0] : nonSpell[Math.floor(Math.random()*nonSpell.length)];
+    var choice = Math.random()<0.6 ? nonSpell[0] : nonSpell[Math.floor(Math.random()*nonSpell.length)];
     var ax = BRIDGES[lane] + rand(-30,30);
     var ay = rand(150,196);
     if(enemyPlay(choice, clamp(ax,30,W-30), ay)){
@@ -6429,6 +6554,7 @@ function updateHUD(force){
       G.state==='ended'?'Strijd voorbij':
       G.overtime?'Verlenging \u2014 eerste bunker wint':
       G.timer<=60?'Laatste minuut \u00b7 dubbele brandstof':
+      G.mode==='tutorial'?'Training · leer de kneepjes':
       G.boss?'Versla de eindbaas! · '+weatherDef().name:
       G.mode==='daily'?'Dagelijkse missie · '+weatherDef().name:
       G.mode==='friend'&&G.friend?'Tegen generaal '+G.friend.name+' · '+weatherDef().name:
@@ -6480,9 +6606,10 @@ function updateHUD(force){
 
 /* ================= Spelverloop ================= */
 function hideOverlays(){
-  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay'].forEach(function(id){
+  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','tutorialBox'].forEach(function(id){
     document.getElementById(id).hidden=true;
   });
+  clearTutHighlights();
 }
 function updateMenuInfo(){
   document.querySelectorAll('.coinAmt').forEach(function(el){ el.textContent=PROFILE.coins; });
@@ -6936,6 +7063,14 @@ function endGame(winner,how){
   releaseWakeLock();
   G.state='ended'; G.winner=winner; selected=-1; selectedGeneral=null;
   renderHand(); updateHUD(true); refreshIcons();
+  if(G.mode==='tutorial'){
+    /* training: geen beloningen of statistieken, gewoon afsluiten */
+    if(typeof tutState!=='undefined' && tutState && tutState.step<TUT_STEPS.length-1){
+      tutState.step=TUT_STEPS.length-1;
+      renderTutStep();
+    }
+    return;
+  }
   var title=document.getElementById('endTitle');
   var text=document.getElementById('endText');
   var friendMode = G.mode==='friend' && G.friend;
@@ -6955,7 +7090,7 @@ function endGame(winner,how){
     var mission=G.mode==='campaign'?MISSIONS[G.missionIdx]:null;
     var rankBefore=rankFor(PROFILE.xp);
     if(winner==='ally'){
-      var base=mission?mission.reward:(G.mode==='daily'?90:G.mode==='friend'?100:70);
+      var base=mission?mission.reward:(G.mode==='daily'?100:G.mode==='friend'?100:80);
       if(mission && PROFILE.campaign.completed[G.missionIdx]) base=Math.round(base*0.6);
       reward=base + G.crowns.ally*15;
       if(mission){
@@ -6973,9 +7108,9 @@ function endGame(winner,how){
         }
       }
     } else if(winner===null){
-      reward=(G.mode==='friend'?45:35) + G.crowns.ally*10;
+      reward=(G.mode==='friend'?50:40) + G.crowns.ally*10;
     } else {
-      reward=(mission?25:G.mode==='friend'?25:15) + G.crowns.ally*10;
+      reward=(mission?30:G.mode==='friend'?30:20) + G.crowns.ally*10;
     }
     PROFILE.coins+=reward;
     /* staat van dienst, ervaring en dagmissie */
@@ -7136,7 +7271,7 @@ function showChip(text,cant,x,y){
 }
 function hideChip(){ dragChip.style.display='none'; }
 
-function finishAim(p){
+function finishAim(p, via){
   if(selectedGeneral){
     var ab=ABILITIES[selectedGeneral];
     if(castAbility(selectedGeneral,p.x,p.y)) buzz(25);
@@ -7153,7 +7288,7 @@ function finishAim(p){
     beep(180,0.12,'square',0.05,140); buzz(40);
     return;
   }
-  if(playCard(selected,p.x,p.y)) buzz(18); else buzz(40);
+  if(playCard(selected,p.x,p.y,via)) buzz(18); else buzz(40);
 }
 
 /* kaart of generaalsknop het veld op slepen */
@@ -7217,7 +7352,7 @@ function dragEnd(ev){
     suppressClickUntil=Date.now()+450;
     hideChip();
     hoverPos=null;
-    if(drop) finishAim(p);
+    if(drop) finishAim(p,'drag');
   }
 }
 function dragCancel(ev){
@@ -7255,7 +7390,7 @@ function canvasAimEnd(ev,cancelled){
   if(!aimDrag || aimDrag.kind!=='canvas' || ev.pointerId!==aimDrag.id) return;
   var p=aimDrag.moved ? aimPoint(ev) : clampField(canvasPos(ev));
   aimDrag=null;
-  if(!cancelled) finishAim(p);
+  if(!cancelled) finishAim(p,'tap');
   if(ev.pointerType!=='mouse') hoverPos=null;
 }
 cv.addEventListener('pointerup',function(ev){ canvasAimEnd(ev,false); });
@@ -7486,6 +7621,137 @@ soundBtn.addEventListener('click',function(){
   if(soundOn) beep(880,0.06,'square',0.03);
 });
 
+
+/* ================= Tutorial (training) =================
+   Een rustig trainingsgevecht dat stap voor stap uitlegt hoe je
+   kaarten inzet (tikken én slepen), hoe brandstof en munten
+   werken, dat je bunkers moet veroveren en hoe de
+   generaalsvaardigheid werkt. Verschijnt automatisch bij de
+   eerste keer spelen en is opnieuw te starten vanuit het menu. */
+var tutState=null;
+var tutTimer=null;
+var TUT_STEPS=[
+  { kind:'info', title:'Welkom, generaal!',
+    html:'Dit is je <b>training</b>. Je doel in elk gevecht: verover de <b>twee bunkers</b> aan de overkant van de rivier en daarna het <b>hoofdkwartier</b> — voordat de tijd om is. Ik leg het stap voor stap uit en de vijand doet het rustig aan. Je voortgang blijft gewoon zoals hij is.' },
+  { kind:'card', title:'Zet een kaart in',
+    html:'<b>Tik op een kaart</b> onderaan het scherm en <b>tik daarna op jouw helft</b> van het veld, onder de rivier. Je troepen verschijnen precies daar. Probeer het nu met een kaart naar keuze!' },
+  { kind:'card2', title:'Brandstof & munten',
+    html:'Elke kaart kost <b>brandstof</b> — dat is het oranje getal op de kaart. Je brandstofbalk vult vanzelf bij, en in de <b>laatste minuut dubbel zo snel</b>. Spaar dus soms even voor een grote aanval. <b>Munten</b> verdien je door gevechten te winnen; daarmee <b>upgrade</b> je je kaarten. Zet nu nog een kaart in.',
+    doneHtml:'Elke kaart kost <b>brandstof</b> — het oranje getal op de kaart. Je balk vult vanzelf bij, in de <b>laatste minuut dubbel zo snel</b>. <b>Munten</b> verdien je door te winnen; daarmee upgrade je kaarten. Dat inzetten heb je al door!' },
+  { kind:'drag', title:'Slepen kan ook',
+    html:'Je kunt een kaart ook <b>slepen</b>: houd hem vast, sleep hem het veld op en laat los waar je troepen moeten staan. Zo mik je precies. <b>Sleep nu een kaart</b> het veld op — wacht desnoods even tot je genoeg brandstof hebt.',
+    doneHtml:'Je kunt een kaart ook <b>slepen</b>: vasthouden, het veld op slepen en loslaten waar je troepen moeten staan. Dat heb je net al gedaan — netjes!' },
+  { kind:'info', title:'Verover de bunkers', bottom:true,
+    html:'De twee <b>bunkers</b> aan de overkant zijn je eerste doel. Verover je er een, dan krijg je een <b>kroon</b> én mag je in die baan <b>dieper op vijandelijk gebied</b> inzetten. Sloop je het <b>hoofdkwartier</b> in het midden, dan win je meteen. Let op: in <b>eindbaas-missies</b> telt alleen de eindbaas verslaan.' },
+  { kind:'ability', title:'Generaalsvaardigheid',
+    html:'Je <b>generaalsmeter</b> (goud, onder het veld) loopt vol tijdens het gevecht. Ik heb hem voor je gevuld! Tik op <b>Artillerie</b> (65), <b>Rook</b> (30) of <b>Reparatie</b> (45) en tik daarna op het veld — slepen kan ook. <b>Probeer er nu een uit.</b>',
+    doneHtml:'Je <b>generaalsmeter</b> loopt vol tijdens het gevecht en je besteedt hem aan <b>Artillerie</b> (65), <b>Rook</b> (30) of <b>Reparatie</b> (45). Dat heb je al uitgeprobeerd!' },
+  { kind:'finish', title:'Klaar voor de strijd!',
+    html:'Je kent de kneepjes: <b>kaarten inzetten</b> met tikken of slepen, <b>brandstof</b> sparen voor een grote aanval, <b>bunkers veroveren</b> en je <b>generaalsmeter</b> slim inzetten. Verdedig met bazooka\u2019s, val aan achter een tank en upgrade je kaarten met verdiende munten. Succes, generaal!' }
+];
+function tutRequirementMet(step){
+  if(!tutState) return false;
+  if(step.kind==='card') return tutState.cards>=1;
+  if(step.kind==='card2') return tutState.cards>=2;
+  if(step.kind==='drag') return tutState.dragged;
+  if(step.kind==='ability') return tutState.ability;
+  return false;
+}
+function clearTutHighlights(){
+  document.querySelectorAll('.tutGlow').forEach(function(el){ el.classList.remove('tutGlow'); });
+  var zone=document.getElementById('tutZone'); if(zone) zone.hidden=true;
+  var marks=document.getElementById('tutMarks'); if(marks) marks.hidden=true;
+}
+function tutGlow(id){
+  var el=document.getElementById(id);
+  if(el) el.classList.add('tutGlow');
+}
+function renderTutStep(){
+  if(!tutState) return;
+  var i=tutState.step, step=TUT_STEPS[i];
+  var box=document.getElementById('tutorialBox');
+  box.hidden=false;
+  box.classList.toggle('bottom', !!step.bottom);
+  document.getElementById('tutStepLbl').textContent='Training · stap '+(i+1)+' van '+TUT_STEPS.length;
+  document.getElementById('tutTitle').textContent=step.title;
+  var alreadyDone=tutRequirementMet(step);
+  document.getElementById('tutText').innerHTML=(alreadyDone && step.doneHtml) ? step.doneHtml : step.html;
+  var dots='';
+  for(var d=0;d<TUT_STEPS.length;d++) dots+='<i class="'+(d<=i?'on':'')+'"></i>';
+  document.getElementById('tutDots').innerHTML=dots;
+  document.getElementById('tutNext').hidden=step.kind!=='info';
+  document.getElementById('tutNext').textContent=i===0?'Start de uitleg':'Begrepen, verder';
+  document.getElementById('tutMissionBtn').hidden=step.kind!=='finish';
+  document.getElementById('tutMenuBtn').hidden=step.kind!=='finish';
+  document.getElementById('tutSkip').hidden=step.kind==='finish';
+  clearTutHighlights();
+  if(i===1){ tutGlow('hand'); document.getElementById('tutZone').hidden=false; }
+  else if(i===2){ tutGlow('fuelRow'); tutGlow('hand'); }
+  else if(i===3){ tutGlow('hand'); document.getElementById('tutZone').hidden=false; }
+  else if(i===4){ document.getElementById('tutMarks').hidden=false; }
+  else if(i===5){
+    tutGlow('generalBtns'); tutGlow('generalMeter');
+    if(G && G.state==='playing'){ G.general=Math.max(G.general,70); updateHUD(true); }
+  }
+  clearTimeout(tutTimer);
+  if(alreadyDone && step.kind!=='info' && step.kind!=='finish'){
+    tutTimer=setTimeout(tutAdvance,1700);
+  }
+}
+function tutAdvance(){
+  if(!tutState) return;
+  clearTimeout(tutTimer);
+  if(tutState.step<TUT_STEPS.length-1){
+    tutState.step++;
+    beep(880,0.05,'square',0.03); buzz(12);
+    renderTutStep();
+  }
+}
+function tutEvent(type, via){
+  if(!tutState || !G || G.mode!=='tutorial') return;
+  if(type==='card'){
+    tutState.cards++;
+    if(via==='drag') tutState.dragged=true;
+  } else if(type==='ability'){
+    tutState.ability=true;
+  }
+  var step=TUT_STEPS[tutState.step];
+  if(step && tutRequirementMet(step)){
+    clearTimeout(tutTimer);
+    tutTimer=setTimeout(tutAdvance,750);
+  }
+}
+function startTutorial(auto){
+  if(!auto) ensureAudio();
+  resetGame('tutorial',-1);
+  G.state='playing';
+  hideOverlays();
+  document.getElementById('pauseTag').hidden=true;
+  tutState={ step:0, cards:0, dragged:false, ability:false };
+  updateWeatherBar();
+  showHint('Training: volg de stappen in het paneel op het veld.');
+  showBanner('Training!');
+  if(!auto) speakOrder('Welkom bij de training, generaal. Ik leg alles stap voor stap uit.', true);
+  renderTutStep();
+  updateHUD(true);
+  refreshIcons();
+}
+function endTutorial(dest){
+  clearTimeout(tutTimer);
+  PROFILE.tutorialDone=true;
+  saveProfile();
+  tutState=null;
+  clearTutHighlights();
+  document.getElementById('tutorialBox').hidden=true;
+  if(dest==='mission') startGame('campaign',0);
+  else showMenu();
+}
+document.getElementById('tutorialBtn').addEventListener('click',function(){ startTutorial(false); });
+document.getElementById('tutNext').addEventListener('click',function(){ ensureAudio(); tutAdvance(); });
+document.getElementById('tutSkip').addEventListener('click',function(){ ensureAudio(); endTutorial('menu'); });
+document.getElementById('tutMenuBtn').addEventListener('click',function(){ ensureAudio(); endTutorial('menu'); });
+document.getElementById('tutMissionBtn').addEventListener('click',function(){ ensureAudio(); endTutorial('mission'); });
+
 function renderDeckList(){
   var el=document.getElementById('deckList');
   if(!el) return;
@@ -7534,6 +7800,11 @@ resetGame();
 refreshIcons();
 resize();
 requestAnimationFrame(function(){ resize(); });
+/* eerste keer spelen? dan start de tutorial automatisch */
+if(!PROFILE.tutorialDone && PROFILE.stats.battles===0 &&
+   Object.keys(PROFILE.campaign.completed).length===0 && PROFILE.xp===0){
+  startTutorial(true);
+}
 
 var lastT=performance.now();
 var fpsAcc=0, fpsFrames=0, pausedDrawn=false;
