@@ -1,1 +1,1 @@
-# -D-Day-Duel-
+d-day-duel
