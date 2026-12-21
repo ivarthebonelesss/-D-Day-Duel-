@@ -1334,14 +1334,15 @@
             <div class="saveBtns">
               <button type="button" id="shareFriendBtn">Deel uitdaging</button>
               <button type="button" id="copyFriendBtn">Kopieer code</button>
+              <button type="button" id="selfFriendBtn">Test tegen je eigen deck</button>
             </div>
             <p class="friendMsg" id="ownFriendMsg" role="status"></p>
           </div>
 
           <div class="saveBox friendBox">
             <h3><span class="step">2</span>Uitdaging aannemen</h3>
-            <p>Plak hier de code van je vriend. Je mag ook het hele bericht plakken waarin de code staat — het spel vist de code er zelf uit.</p>
-            <textarea class="codeBox" id="friendCodeInput" aria-label="Uitdaging-code van je vriend" placeholder="Plak hier de code van je vriend (begint met WO2V-)…" spellcheck="false"></textarea>
+            <p>Plak hier de code van je vriend — het spel leest hem meteen. Je mag ook het hele bericht plakken waarin de code staat, het spel vist de code er zelf uit.</p>
+            <textarea class="codeBox" id="friendCodeInput" aria-label="Uitdaging-code van je vriend" placeholder="Plak hier de code van je vriend (begint met WO2V-)…" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"></textarea>
             <div class="saveBtns">
               <button type="button" id="readFriendBtn">Lees code</button>
             </div>
@@ -2101,12 +2102,22 @@ function sanitizeFriendData(d){
   };
 }
 function readFriendCode(text){
-  var m=String(text||'').match(/WO2V-[A-Za-z0-9\-_]+\.[a-z0-9]{3}/);
+  /* Bij plakken of typen op een telefoon komen er soms spaties,
+     regeleinden of een lange streep (–) in de code, en de laatste
+     drie tekens kunnen in hoofdletters staan. Maak dat eerst ongedaan,
+     anders wordt een goede code geweigerd. */
+  var clean=String(text||'')
+    .replace(/[‐-―−]/g,'-')
+    .replace(/\s+/g,'');
+  var m=clean.match(/WO2V-([A-Za-z0-9\-_]+)(?:\.([A-Za-z0-9]{3}))?/i);
   if(!m) return null;
-  var parts=m[0].slice(5).split('.');
-  if(friendChecksum(parts[0])!==parts[1]) return null;
+  var body=m[1];
+  /* Controlecode afkeuren als hij er is én niet klopt. Ontbreekt hij
+     (bij het kopiëren afgekapt), probeer de code dan toch te lezen;
+     sanitizeFriendData bewaakt dat het deck echt klopt. */
+  if(m[2] && friendChecksum(body)!==m[2].toLowerCase()) return null;
   try{
-    var b64=parts[0].replace(/-/g,'+').replace(/_/g,'/');
+    var b64=body.replace(/-/g,'+').replace(/_/g,'/');
     while(b64.length%4) b64+='=';
     var data=JSON.parse(decodeURIComponent(escape(window.atob(b64))));
     return sanitizeFriendData(data);
@@ -7457,20 +7468,39 @@ document.getElementById('shareFriendBtn').addEventListener('click',function(){
   ensureAudio();
   shareFriendText(ownChallengeText(),'ownFriendMsg');
 });
-document.getElementById('readFriendBtn').addEventListener('click',function(){
-  ensureAudio();
+function tryReadFriendInput(showError){
   var f=readFriendCode(document.getElementById('friendCodeInput').value);
   if(!f){
     pendingFriend=null;
     document.getElementById('friendPreview').hidden=true;
-    friendMsg('friendMsg','Deze code klopt niet. Plak de hele code van je vriend (hij begint met WO2V-) en probeer het opnieuw.',true);
-    beep(220,0.09,'square',0.03);
+    if(showError){
+      friendMsg('friendMsg','Deze code klopt niet. Kopieer de hele code van je vriend — inclusief de punt en de laatste 3 tekens — plak hem hier en probeer het opnieuw.',true);
+      beep(220,0.09,'square',0.03);
+    }
     return;
   }
+  if(pendingFriend && pendingFriend.name===f.name &&
+     pendingFriend.deck.join()===f.deck.join() && !showError) return;
   showFriendPreview(f);
-  friendMsg('friendMsg','Uitdaging gelezen! Dit is het deck van generaal '+f.name+'. Klaar voor de strijd?');
+  friendMsg('friendMsg','Uitdaging gelezen! Dit is het deck van generaal '+f.name+'. Tik hieronder op Start om te vechten.');
   beep(784,0.09,'triangle',0.07);
-  document.getElementById('friendPreview').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  /* zorg dat de startknop echt in beeld staat, ook op een klein scherm */
+  document.getElementById('startFriendBtn').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+document.getElementById('readFriendBtn').addEventListener('click',function(){
+  ensureAudio();
+  tryReadFriendInput(true);
+});
+/* meteen lezen zodra er een complete code geplakt of getypt wordt */
+document.getElementById('friendCodeInput').addEventListener('input',function(ev){
+  if(/\.[A-Za-z0-9]{3}/.test(String(ev.target.value||'').replace(/\s+/g,'')))
+    tryReadFriendInput(false);
+});
+document.getElementById('selfFriendBtn').addEventListener('click',function(){
+  ensureAudio();
+  var f=readFriendCode(makeFriendCode());
+  if(f) startFriendBattle(f);
+  else friendMsg('ownFriendMsg','Je eigen code kon niet gelezen worden. Kies eerst 8 kaarten in je deck en probeer het opnieuw.',true);
 });
 document.getElementById('startFriendBtn').addEventListener('click',function(){
   ensureAudio();
