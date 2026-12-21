@@ -1927,6 +1927,188 @@
     .chestStage .chestLid,.chestRays,.arenaFill{ transition:none; }
     .chestStage.opened .coinBurst i{ animation:none; opacity:0; }
   }
+
+  /* ================= Rustig hoofdmenu =================
+     Alleen de drie speelknoppen groot in beeld (Campagne, Vrij
+     gevecht, Vrienden uitdagen). Dagelijkse missie als slanke balk,
+     Kaarten/Beloningen/Trofeeën als compacte tegels en de rest
+     (historie, rangen, tutorial, stem, volledig scherm,
+     moeilijkheid, historisch feit) achter de knop Meer. */
+  #startOverlay{
+    justify-content:center; gap:clamp(8px,1.7dvh,15px);
+    background:linear-gradient(180deg,rgba(12,14,9,.9),rgba(12,14,9,.72) 45%,rgba(12,14,9,.94));
+  }
+  #startOverlay .kicker,#startOverlay .tagline,#startOverlay .flagStrip{ display:none; }
+  #startOverlay .menuTop{ gap:0; }
+  #startOverlay .appLogo{ width:clamp(40px,6dvh,54px); height:clamp(40px,6dvh,54px); }
+  #startOverlay h1{ font-size:clamp(31px,5.2dvh,46px); }
+  /* Generaal Ivar en bondgenoot Dano: compacte strip, geen citaten */
+  #startOverlay .commanderRow{ width:min(520px,100%); gap:8px; }
+  #startOverlay .commanderCard{ padding:7px 9px 7px 7px; gap:7px; }
+  #startOverlay .commanderCard .ivarAvatar{
+    width:clamp(34px,5dvh,42px); height:clamp(43px,6.3dvh,53px);
+  }
+  #startOverlay .commanderCard .cbody{ overflow:hidden; }
+  #startOverlay .commanderCard .crank{
+    display:block; font-size:8.5px; letter-spacing:.07em;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  #startOverlay .commanderCard .cname{ font-size:clamp(13.5px,3.7vw,17px); gap:6px; white-space:nowrap; }
+  #startOverlay .commanderCard .cname .flagIcon{ width:19px; height:13px; }
+  #startOverlay .commanderCard .cquote,#startOverlay .commanderCard .ctap{ display:none; }
+  #startOverlay .danoCard{
+    flex-direction:row; justify-content:flex-start; text-align:left;
+    padding:7px 8px 7px 7px; gap:7px;
+  }
+  #startOverlay .danoCard .danoAvatar{
+    width:clamp(33px,4.9dvh,41px); height:clamp(42px,6.1dvh,51px);
+  }
+  #startOverlay .danoCard .dbody{ flex:1 1 auto; min-width:0; overflow:hidden; text-align:left; }
+  #startOverlay .danoCard .drank{ font-size:7.5px; letter-spacing:.03em; white-space:nowrap; }
+  #startOverlay .danoCard .dname{ font-size:clamp(12.5px,3.5vw,15.5px); white-space:nowrap; }
+  #startOverlay .danoCard .dquote{ display:none; }
+  /* munten, voortgang en trofeeën als rustige pillenrij */
+  #startOverlay .walletRow{ width:min(520px,100%); gap:7px; }
+  #startOverlay .walletRow .pill{ font-size:clamp(11.5px,1.8dvh,13.5px); padding:5px 11px; }
+  #startOverlay #savePill{ display:none; }
+  /* de drie grote speelknoppen */
+  #startOverlay .menuBtns{
+    flex:0 0 auto; width:min(520px,100%); max-height:none; margin:0;
+    display:flex; flex-direction:column; gap:clamp(8px,1.5dvh,12px);
+  }
+  #startOverlay .menuBtns .menuBtn{ height:auto; min-height:0; }
+  #startOverlay #campaignBtn{
+    min-height:clamp(68px,11dvh,94px); padding:10px 16px;
+    font-size:clamp(25px,4.2dvh,34px); letter-spacing:.06em; border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  #startOverlay #campaignBtn small{ font-size:clamp(12px,1.9dvh,14px); }
+  #startOverlay .playRow{ display:flex; gap:clamp(8px,1.5dvh,12px); }
+  #startOverlay .playRow .menuBtn{
+    flex:1 1 0; min-width:0; min-height:clamp(64px,10dvh,86px); padding:9px 10px;
+    font-size:clamp(16.5px,2.9dvh,21px); line-height:1.08; border-radius:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  #startOverlay .playRow .menuBtn small{ font-size:clamp(11px,1.7dvh,12.5px); }
+  #startOverlay #freeBtn{
+    background:linear-gradient(180deg,#5d6b38,#3d4726 58%,#2b331c); color:#f4efdb;
+    border:2px solid #a9bd6d;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18), 0 5px 0 #141a0c, 0 14px 26px rgba(0,0,0,.5);
+  }
+  #startOverlay #freeBtn small{ color:#d9e6ae; opacity:1; }
+  /* dagelijkse missie: één slanke balk */
+  #startOverlay #dailyBtn{
+    min-height:clamp(46px,7dvh,56px); padding:6px 14px; border-radius:12px;
+    font-size:clamp(14.5px,2.3dvh,17px); letter-spacing:.05em;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 4px 0 #171204, 0 10px 20px rgba(0,0,0,.45);
+  }
+  #startOverlay #dailyBtn small{
+    font-size:clamp(10.5px,1.6dvh,12px); white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; max-width:100%;
+  }
+  /* compacte tegels: kaarten, beloningen, trofeeën, meer */
+  #startOverlay .quickRow{ display:flex; gap:clamp(7px,1.3dvh,10px); }
+  #startOverlay .quickRow .menuBtn{
+    flex:1 1 0; min-width:0; min-height:clamp(52px,8dvh,64px); padding:6px 2px;
+    font-family:"Oswald",sans-serif; font-weight:600;
+    font-size:clamp(10.5px,2.9vw,12.5px); letter-spacing:0; line-height:1.1;
+    border-radius:12px; position:relative;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  #startOverlay .quickRow .menuBtn small{
+    font-size:clamp(9.5px,1.5dvh,11px); font-weight:600; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; max-width:100%;
+  }
+  #startOverlay .quickRow .btnBadge{ top:-7px; right:-4px; min-width:21px; height:21px; font-size:11.5px; }
+  #startOverlay #moreBtn .moreChev{ font-size:11px; color:var(--brass2); line-height:1; }
+  /* ---------- Meer-paneel (onderblad) ---------- */
+  #moreSheet{ position:fixed; inset:0; z-index:48; }
+  #moreSheet[hidden]{ display:none; }
+  .moreBackdrop{
+    position:absolute; inset:0; width:100%; height:100%; padding:0; border:0;
+    background:rgba(6,7,4,.62); cursor:pointer;
+  }
+  .morePanel{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:0; width:min(560px,100%);
+    max-height:calc(var(--app-height,100dvh) - max(env(safe-area-inset-top,0px),10px));
+    overflow-y:auto; overscroll-behavior:contain; touch-action:pan-y;
+    scrollbar-width:none;
+    background:linear-gradient(180deg,#262b1e,#171a11 30%);
+    border:1.5px solid var(--line); border-bottom:0; border-radius:18px 18px 0 0;
+    box-shadow:0 -18px 44px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1);
+    padding:8px 14px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);
+    animation:moreUp .22s ease-out;
+  }
+  .morePanel::-webkit-scrollbar{ display:none; }
+  @keyframes moreUp{ from{ transform:translate(-50%,26px); opacity:.4; } to{ transform:translate(-50%,0); opacity:1; } }
+  @media (prefers-reduced-motion:reduce){ .morePanel{ animation:none; } }
+  .moreHandle{
+    width:44px; height:5px; border-radius:999px; margin:2px auto 8px;
+    background:rgba(238,194,106,.45);
+  }
+  .moreHead{ display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+  .moreHead h2{
+    flex:1; margin:0; font-family:"Stardos Stencil",serif; font-size:22px;
+    letter-spacing:.05em; text-transform:uppercase; color:#f4efdb;
+    text-shadow:0 2px 0 rgba(0,0,0,.55);
+  }
+  #moreClose{
+    min-height:44px; min-width:88px; padding:8px 16px; border-radius:9px;
+    border:1px solid var(--line); background:var(--steel); color:var(--ink);
+    font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.07em;
+    text-transform:uppercase; font-size:13.5px;
+  }
+  .moreGrid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+  .moreGrid .menuBtn{
+    min-height:54px; padding:7px 10px; font-size:15.5px; line-height:1.1;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  .moreGrid .menuBtn small{
+    font-size:11.5px; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; max-width:100%;
+  }
+  .moreGrid #fsMenuBtn{ grid-column:1/-1; }
+  html.standalone .moreGrid #voiceBtn{ grid-column:auto; }
+  .moreLabel{
+    margin:12px 0 6px; font-family:"Oswald",sans-serif; font-weight:700;
+    font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--brass2);
+  }
+  .morePanel .diffRow{ width:100%; margin:0; flex-wrap:nowrap; }
+  .morePanel .diffBtn{ flex:1; min-height:46px; padding:7px 6px; font-size:13.5px; }
+  .morePanel .factCard{ width:100%; margin-top:10px; padding:9px 12px 10px; position:relative; }
+  .morePanel .factCard .factHead{ margin-bottom:2px; }
+  .morePanel .factCard #factBtn{ min-height:40px; padding:6px 13px; }
+  .morePanel .factCard p{
+    font-size:13.5px; line-height:1.42;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  /* liggend op de telefoon: links titel/generaals, rechts de knoppen */
+  @media (orientation:landscape) and (max-height:560px){
+    #startOverlay{
+      display:grid; align-items:center; align-content:center; justify-items:stretch;
+      grid-template-columns:minmax(250px,37%) minmax(0,1fr);
+      grid-template-rows:auto auto auto;
+      grid-template-areas:"top menu" "commander menu" "wallet menu";
+      column-gap:16px; row-gap:8px;
+    }
+    #startOverlay .menuTop{ grid-area:top; align-items:flex-start; text-align:left; }
+    #startOverlay .appLogo{ width:38px; height:38px; }
+    #startOverlay h1{ font-size:29px; }
+    #startOverlay .commanderRow{ grid-area:commander; width:100%; }
+    #startOverlay .commanderCard .ivarAvatar{ width:36px; height:45px; }
+    #startOverlay .danoCard .danoAvatar{ width:34px; height:43px; }
+    #startOverlay .walletRow{ grid-area:wallet; width:100%; justify-content:flex-start; flex-wrap:wrap; }
+    #startOverlay .menuBtns{ grid-area:menu; width:100%; height:auto; align-self:center; gap:8px; }
+    #startOverlay #campaignBtn{ min-height:60px; font-size:24px; }
+    #startOverlay .playRow .menuBtn{ min-height:56px; font-size:16px; }
+    #startOverlay #dailyBtn{ min-height:44px; font-size:14.5px; }
+    #startOverlay .quickRow .menuBtn{ min-height:48px; font-size:12.5px; }
+    .morePanel{ width:min(640px,100%); }
+    .moreGrid .menuBtn{ min-height:50px; }
+    .morePanel .diffBtn{ min-height:42px; }
+  }
 </style>
 </head>
 <body>
@@ -2030,26 +2212,42 @@
           </div>
           <div class="menuBtns">
             <button class="menuBtn wide" id="campaignBtn">Campagne<small id="campaignSub">13 missies · 3 eindbazen</small></button>
+            <div class="playRow">
+              <button class="menuBtn secondary" id="freeBtn">Vrij gevecht<small>Direct het veld in</small></button>
+              <button class="menuBtn friend" id="friendBtn">Vrienden uitdagen<small id="friendSub">Deel je deck-code</small></button>
+            </div>
             <button class="menuBtn daily wide" id="dailyBtn">Dagelijkse missie<small id="dailySub">Elke dag een nieuwe uitdaging</small></button>
-            <button class="menuBtn rewardsBtn" id="rewardsBtn">Beloningen<small id="rewardsSub">Dagelijkse beloning &amp; schatkisten</small><span class="btnBadge" id="rewardsBadge" hidden></span></button>
-            <button class="menuBtn trophyBtn" id="trophyBtn">Trofeeënpad<small id="trophySub">0 trofeeën · Normandië</small><span class="btnBadge" id="trophyBadge" hidden></span></button>
-            <button class="menuBtn secondary" id="freeBtn">Vrij gevecht<small>Direct het veld in</small></button>
-            <button class="menuBtn friend" id="friendBtn">Vrienden uitdagen<small id="friendSub">Deel je deck-code</small></button>
-            <button class="menuBtn secondary" id="collectionBtn">Kaarten &amp; upgrades<small id="collectionSub">16 kaarten · deck &amp; upgrades</small></button>
-            <button class="menuBtn secondary" id="historyBtn">Historie<small>Vlaggen &amp; personages</small></button>
-            <button class="menuBtn secondary" id="careerBtn">Rangen &amp; medailles<small id="careerSub">Van soldaat tot generaal</small></button>
-            <button class="menuBtn secondary" id="tutorialBtn">Tutorial<small>Leer spelen in 1 minuut</small></button>
-            <button class="menuBtn secondary" id="voiceBtn">Stem van Ivar<small id="voiceSub">Gesproken bevelen: aan</small></button>
-            <button class="menuBtn secondary" id="fsMenuBtn">Volledig scherm<small id="fsMenuSub">Speel schermvullend</small></button>
+            <div class="quickRow">
+              <button class="menuBtn secondary" id="collectionBtn" aria-label="Kaarten en upgrades">Kaarten<small id="collectionSub">Deck &amp; upgrades</small></button>
+              <button class="menuBtn rewardsBtn" id="rewardsBtn" aria-label="Beloningen: dagelijkse beloning en schatkisten">Beloningen<small id="rewardsSub">Kisten &amp; streak</small><span class="btnBadge" id="rewardsBadge" hidden></span></button>
+              <button class="menuBtn trophyBtn" id="trophyBtn" aria-label="Trofeeënpad">Trofeeën<small id="trophySub">Normandië</small><span class="btnBadge" id="trophyBadge" hidden></span></button>
+              <button class="menuBtn secondary" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet">Meer<span class="moreChev" aria-hidden="true">▲</span></button>
+            </div>
           </div>
-          <div class="diffRow" role="group" aria-label="Moeilijkheidsgraad vrij gevecht">
-            <button class="diffBtn" data-diff="0" aria-pressed="false">Rekruut</button>
-            <button class="diffBtn" data-diff="1" aria-pressed="true">Veteraan</button>
-            <button class="diffBtn" data-diff="2" aria-pressed="false">Generaal</button>
-          </div>
-          <div class="factCard">
-            <div class="factHead"><span class="factLbl">Historisch feit</span><button type="button" id="factBtn">Ander feit</button></div>
-            <p id="menuFact"></p>
+        </div>
+
+        <div id="moreSheet" hidden>
+          <button type="button" class="moreBackdrop" id="moreBackdrop" aria-label="Sluit het meer-menu"></button>
+          <div class="morePanel" role="dialog" aria-modal="true" aria-label="Meer opties">
+            <div class="moreHandle" aria-hidden="true"></div>
+            <div class="moreHead"><h2>Meer</h2><button type="button" id="moreClose">Sluiten</button></div>
+            <div class="moreGrid">
+              <button class="menuBtn secondary" id="historyBtn">Historie<small>Vlaggen &amp; personages</small></button>
+              <button class="menuBtn secondary" id="careerBtn" aria-label="Rangen en medailles">Rangen<small id="careerSub">Van soldaat tot generaal</small></button>
+              <button class="menuBtn secondary" id="tutorialBtn">Tutorial<small>Leer spelen in 1 minuut</small></button>
+              <button class="menuBtn secondary" id="voiceBtn">Stem van Ivar<small id="voiceSub">Gesproken bevelen: aan</small></button>
+              <button class="menuBtn secondary" id="fsMenuBtn">Volledig scherm<small id="fsMenuSub">Speel schermvullend</small></button>
+            </div>
+            <div class="moreLabel" id="diffLabel">Moeilijkheid · vrij gevecht</div>
+            <div class="diffRow" role="group" aria-labelledby="diffLabel">
+              <button class="diffBtn" data-diff="0" aria-pressed="false">Rekruut</button>
+              <button class="diffBtn" data-diff="1" aria-pressed="true">Veteraan</button>
+              <button class="diffBtn" data-diff="2" aria-pressed="false">Generaal</button>
+            </div>
+            <div class="factCard">
+              <div class="factHead"><span class="factLbl">Historisch feit</span><button type="button" id="factBtn">Ander feit</button></div>
+              <p id="menuFact"></p>
+            </div>
           </div>
         </div>
 
@@ -2960,9 +3158,9 @@ function updateRewardBadges(){
   var rs=document.getElementById('rewardsSub');
   if(rs){
     rs.textContent=!st.claimedToday
-      ? 'Dag '+st.reward.day+' staat klaar!'
+      ? 'Dag '+st.reward.day+' klaar!'
       : chestTotal()>0
-        ? chestTotal()+(chestTotal()===1?' kist':' kisten')+' te openen'
+        ? chestTotal()+(chestTotal()===1?' kist':' kisten')+' klaar'
         : 'Streak: '+st.streak+(st.streak===1?' dag':' dagen');
   }
   var arena=arenaFor(PROFILE.trophies);
@@ -2970,7 +3168,7 @@ function updateRewardBadges(){
   var tb=document.getElementById('trophyBadge');
   if(tb){ tb.hidden=ready<=0; tb.textContent=ready>0?ready:''; }
   var ts=document.getElementById('trophySub');
-  if(ts) ts.textContent=ready ? fmtNum(PROFILE.trophies)+' trofeeën · klaar!' : fmtNum(PROFILE.trophies)+' trofeeën · '+arena.cur.name;
+  if(ts) ts.textContent=ready ? 'Beloning klaar!' : arena.cur.name;
   var tp=document.getElementById('trophyPillAmt');
   if(tp) tp.textContent=fmtNum(PROFILE.trophies);
 }
@@ -8193,9 +8391,11 @@ function updateHUD(force){
 
 /* ================= Spelverloop ================= */
 function hideOverlays(){
-  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox'].forEach(function(id){
+  ['startOverlay','endOverlay','campaignOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox','moreSheet'].forEach(function(id){
     document.getElementById(id).hidden=true;
   });
+  var moreBtnEl=document.getElementById('moreBtn');
+  if(moreBtnEl) moreBtnEl.setAttribute('aria-expanded','false');
   clearTutHighlights();
 }
 function updateMenuInfo(){
@@ -8212,11 +8412,11 @@ function updateMenuInfo(){
     : MISSIONS.length+' missies · 3 eindbazen';
   var unlockedCount=CARD_ORDER.filter(function(t){ return PROFILE.unlocked[t]; }).length;
   var col=document.getElementById('collectionSub');
-  if(col) col.textContent=unlockedCount+'/'+CARD_ORDER.length+' kaarten · evoluties';
+  if(col) col.textContent=unlockedCount+'/'+CARD_ORDER.length+' kaarten';
   /* rang van generaal Ivar */
   var rank=rankFor(PROFILE.xp);
   var crank=document.getElementById('commanderRank');
-  if(crank) crank.innerHTML=rank.cur.name+' · bevelhebber<span class="cstars" aria-hidden="true">'+rank.cur.insignia+'</span>';
+  if(crank) crank.innerHTML=rank.cur.name+'<span class="cstars" aria-hidden="true">'+rank.cur.insignia+'</span>';
   var careerSub=document.getElementById('careerSub');
   if(careerSub){
     var medalCount=Object.keys(PROFILE.medals).length;
@@ -9224,6 +9424,27 @@ document.getElementById('factBtn').addEventListener('click',function(){
 });
 document.getElementById('fsBtn').addEventListener('click',toggleFullscreen);
 document.getElementById('fsMenuBtn').addEventListener('click',toggleFullscreen);
+
+/* Rustig hoofdmenu: de rest zit achter de knop Meer */
+function openMore(){
+  ensureAudio();
+  document.getElementById('moreSheet').hidden=false;
+  document.getElementById('moreBtn').setAttribute('aria-expanded','true');
+  document.getElementById('moreClose').focus();
+  beep(660,0.045,'square',0.025);
+}
+function closeMore(){
+  document.getElementById('moreSheet').hidden=true;
+  var b=document.getElementById('moreBtn');
+  b.setAttribute('aria-expanded','false');
+  b.focus();
+}
+document.getElementById('moreBtn').addEventListener('click',openMore);
+document.getElementById('moreClose').addEventListener('click',function(){ ensureAudio(); closeMore(); });
+document.getElementById('moreBackdrop').addEventListener('click',closeMore);
+document.addEventListener('keydown',function(ev){
+  if(ev.key==='Escape' && !document.getElementById('moreSheet').hidden) closeMore();
+});
 document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
 document.getElementById('campaignClose').addEventListener('click',showMenu);
