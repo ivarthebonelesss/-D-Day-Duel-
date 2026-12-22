@@ -3360,6 +3360,212 @@
     .collSheet,.collSheetBackdrop,.collGridSwap,#collectionOverlay .slot.swapTarget,.upBadge{ animation:none; }
     .miniTile,.deckBtn,#collectionOverlay .filterChip,#collectionOverlay .slot{ transition:none; }
   }
+
+  /* ================= Menu v3: twee grote speelknoppen, rest klein =================
+     Campagne en Vrij gevecht groot en breed bovenaan, daaronder alles
+     klein: Vrienden/Dagmissie/Ardennen, je deck als strook (direct
+     zien + tik om te wisselen), Kaarten/Beloningen/Trofeeën en
+     Instellingen/Meer. Past op één telefoonscherm. */
+  #startOverlay{ gap:clamp(6px,1.15dvh,11px); }
+  #startOverlay .menuBtns{ gap:clamp(6px,1.05dvh,10px); }
+  #startOverlay #campaignBtn{ min-height:clamp(62px,9.2dvh,88px); }
+  #startOverlay #freeBtn{
+    min-height:clamp(56px,8.2dvh,78px); padding:8px 16px; border-radius:14px;
+    font-size:clamp(22px,3.5dvh,29px); letter-spacing:.06em; line-height:1.05;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  #startOverlay #freeBtn small{ font-size:clamp(11.5px,1.8dvh,13.5px); }
+  #startOverlay .smallRow{ display:flex; gap:clamp(6px,1.05dvh,10px); }
+  #startOverlay .smallRow .menuBtn{
+    flex:1 1 0; min-width:0; min-height:clamp(48px,6.8dvh,60px); padding:5px 4px;
+    font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.01em;
+    font-size:clamp(12.5px,3.6vw,15px); line-height:1.08; border-radius:12px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  }
+  #startOverlay .smallRow .menuBtn small{
+    font-size:clamp(9.5px,1.45dvh,11px); white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; max-width:100%; line-height:1.15;
+  }
+  #startOverlay .quickRow .menuBtn{
+    min-height:clamp(46px,6.4dvh,56px); font-size:clamp(12px,3.4vw,14.5px);
+  }
+  #startOverlay .utilityRow{ display:flex; gap:clamp(6px,1.05dvh,10px); }
+  #startOverlay .utilityRow .menuBtn{
+    flex:1 1 0; min-width:0; min-height:44px; padding:6px 10px; border-radius:12px;
+    font-family:"Oswald",sans-serif; font-weight:600; font-size:14.5px; letter-spacing:.04em;
+    display:flex; flex-direction:row; align-items:center; justify-content:center; gap:7px;
+  }
+  #startOverlay .utilityRow .menuBtn svg{ width:18px; height:18px; flex:0 0 auto; color:var(--brass2); }
+  #startOverlay .utilityRow #moreBtn .moreChev{ font-size:11px; color:var(--brass2); line-height:1; }
+  /* deckstrook in het hoofdmenu: je 8 kaarten direct in beeld */
+  .menuDeck{
+    width:100%; padding:7px 9px 8px; border-radius:14px; text-align:left;
+    background:linear-gradient(180deg,rgba(38,43,30,.96),rgba(23,26,17,.96));
+    border:1.5px solid var(--line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09), 0 12px 24px rgba(0,0,0,.45);
+  }
+  .menuDeckHead{ display:flex; align-items:center; gap:8px; margin:0 0 6px; }
+  .menuDeckHead b{
+    font-family:"Stardos Stencil",serif; font-size:15px; letter-spacing:.05em;
+    text-transform:uppercase; color:#f4efdb; white-space:nowrap;
+  }
+  .menuDeckHead .deckMeta{
+    flex:1; min-width:0; font-size:11.5px; font-weight:700; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  #menuDeckBtn{
+    flex:0 0 auto; min-height:34px; padding:5px 13px; border-radius:999px; cursor:pointer;
+    border:1.5px solid var(--brass); color:#ffe9a8; background:rgba(0,0,0,.42);
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:12.5px;
+    letter-spacing:.04em; text-transform:uppercase;
+    transition:transform .13s ease,background .13s ease;
+  }
+  #menuDeckBtn:active{ transform:scale(.94); }
+  .menuDeckSlots{ display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px; }
+  .menuDeckSlots .slot{
+    min-height:0; padding:3px 2px 4px; gap:1px; cursor:pointer;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  .menuDeckSlots .slot canvas{ height:clamp(28px,4.4dvh,40px); }
+  .menuDeckSlots .slot .sn{
+    font-size:7.5px; letter-spacing:-.01em; max-width:100%; white-space:normal;
+    overflow-wrap:anywhere; line-height:1; min-height:15px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+  }
+  #startOverlay .quickRow .btnBadge{ right:2px; }
+  .menuDeckSlots .slot .sl{ font-size:9.5px; white-space:nowrap; }
+  .menuDeckSlots .slot:active{ transform:scale(.92); border-color:var(--brass2); }
+  /* ---------- Snel-deck & Instellingen: onderbladen zoals Meer ---------- */
+  #deckSheet,#settingsSheet{ position:fixed; inset:0; z-index:49; }
+  #deckSheet[hidden],#settingsSheet[hidden]{ display:none; }
+  .sheetPanelIn{ animation:moreUp .26s cubic-bezier(.22,1,.36,1); }
+  #deckClose,#settingsClose{
+    min-height:44px; min-width:88px; padding:8px 16px; border-radius:9px;
+    border:1px solid var(--line); background:var(--steel); color:var(--ink);
+    font-family:"Oswald",sans-serif; font-weight:600; letter-spacing:.07em;
+    text-transform:uppercase; font-size:13.5px; cursor:pointer;
+  }
+  .quickDeckSlots{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+  .quickDeckSlots .slot{ min-height:0; padding:4px 3px 5px; cursor:pointer; position:relative;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease; }
+  .quickDeckSlots .slot canvas{ height:44px; }
+  .quickDeckSlots .slot .sn{ font-size:10.5px; }
+  .quickDeckSlots .slot .sl{ font-size:10.5px; }
+  .quickDeckSlots .slot:active{ transform:scale(.94); }
+  .quickDeckSlots .slot.selectedSlot{ border-color:var(--brass2);
+    box-shadow:0 0 0 1.5px rgba(238,194,106,.7),0 0 16px rgba(217,164,65,.45); }
+  .quickDeckSlots .slot.selectedSlot::after{
+    content:"\21C4"; position:absolute; top:-8px; right:-4px; width:19px; height:19px;
+    display:grid; place-items:center; border-radius:50%; font-size:12px; font-weight:800;
+    background:linear-gradient(180deg,#ffe9a8,#d9a441); color:#2a1d05; border:1.5px solid #fff3d0;
+    box-shadow:0 3px 8px rgba(0,0,0,.55);
+  }
+  .quickDeckSlots .slot.swapTarget{ animation:slotPulse 1s ease-in-out infinite; }
+  .quickDeckSlots .slot.slotPop{ animation:slotPop .55s cubic-bezier(.2,1.6,.35,1); }
+  .benchGrid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+  .benchCard{
+    border:2px solid var(--line); border-radius:9px; cursor:pointer; min-width:0;
+    background:linear-gradient(180deg,#363c2e,#20241b); color:var(--ink);
+    padding:4px 3px 5px; display:flex; flex-direction:column; align-items:center; gap:1px;
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  .benchCard canvas{ width:100%; height:40px; border-radius:5px; display:block; }
+  .benchCard .sn{ font-family:"Oswald",sans-serif; font-weight:600; font-size:10.5px;
+    text-transform:uppercase; line-height:1.05; text-align:center; max-width:100%;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .benchCard .sl{ font-size:10.5px; color:var(--brass2); font-weight:700; }
+  .benchCard .bplus{ font-family:"Oswald",sans-serif; font-weight:700; font-size:11px;
+    letter-spacing:.03em; text-transform:uppercase; color:#b7dd84; }
+  .benchCard:active{ transform:scale(.94); }
+  .benchCard.selectedBench{ border-color:var(--brass2);
+    box-shadow:0 0 0 1.5px rgba(238,194,106,.7),0 0 16px rgba(217,164,65,.45); }
+  .sheetMsg{ display:flex; align-items:center; gap:8px; min-height:22px; margin:8px 0 0;
+    font-size:13.5px; line-height:1.35; color:var(--ink); }
+  .sheetMsg:empty{ min-height:0; margin:0; }
+  .sheetFootBtns{ display:flex; gap:8px; margin-top:12px; }
+  .sheetFootBtns .menuBtn{ flex:1; min-height:48px; font-size:15px;
+    display:flex; align-items:center; justify-content:center; }
+  /* instellingen: nette rijen met schakelaars */
+  .setRow{
+    width:100%; display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer;
+    min-height:58px; padding:9px 13px; border-radius:12px; margin:0 0 8px;
+    border:1.5px solid var(--line); color:var(--ink);
+    background:linear-gradient(180deg,#33382c,#20241b);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 6px 14px rgba(0,0,0,.35);
+    transition:transform .13s ease,border-color .13s ease;
+  }
+  .setRow:active{ transform:scale(.985); }
+  .setRow .setTxt{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .setRow .setName{ font-family:"Oswald",sans-serif; font-weight:600; font-size:16.5px;
+    letter-spacing:.03em; text-transform:uppercase; line-height:1.1; }
+  .setRow .setSub{ font-size:12.5px; line-height:1.3; color:var(--muted); font-weight:600; }
+  .setSwitch{
+    flex:0 0 auto; width:58px; height:32px; border-radius:999px; position:relative;
+    background:#171a11; border:1.5px solid var(--line);
+    transition:background .22s ease,border-color .22s ease;
+  }
+  .setSwitch i{
+    position:absolute; top:2px; left:2px; width:25px; height:25px; border-radius:50%;
+    background:linear-gradient(180deg,#8b8f7a,#5c6050);
+    box-shadow:0 2px 6px rgba(0,0,0,.55);
+    transition:transform .24s cubic-bezier(.22,1,.36,1),background .22s ease;
+  }
+  .setRow[aria-checked="true"] .setSwitch{
+    background:linear-gradient(180deg,#5d6b38,#3d4726); border-color:#a9bd6d;
+  }
+  .setRow[aria-checked="true"] .setSwitch i{
+    transform:translateX(26px); background:linear-gradient(180deg,#ffe9a8,#d9a441);
+  }
+  .setState{ flex:0 0 auto; min-width:30px; text-align:right;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .setRow[aria-checked="true"] .setState{ color:#d9e6ae; }
+  .settingsPanel .diffRow{ width:100%; margin:0; flex-wrap:nowrap; }
+  .settingsPanel .diffBtn{ flex:1; min-height:48px; padding:7px 6px; font-size:14px; }
+  .settingsPanel .setNote{ margin:8px 2px 0; font-size:12.5px; line-height:1.4; color:var(--muted); }
+  /* kleiner telefoonscherm (incl. Safari-balken): compacter, zodat
+     ook Instellingen en Meer boven de onderste balk blijven */
+  @media (orientation:portrait) and (max-height:840px){
+    #startOverlay{ gap:6px; }
+    #startOverlay .appLogo{ width:36px; height:36px; }
+    #startOverlay h1{ font-size:28px; }
+    #startOverlay .commanderCard{ padding:5px 8px 5px 6px; }
+    #startOverlay .commanderCard .ivarAvatar{ width:30px; height:38px; }
+    #startOverlay .bondgenootCard{ padding:5px 7px 5px 6px; }
+    #startOverlay .bondgenootCard .bondgenootAvatar{ width:29px; height:37px; }
+    #startOverlay .walletRow .pill{ font-size:11px; padding:3px 9px; }
+    #startOverlay .factionBtn{ min-height:38px; padding:5px; }
+    #startOverlay .menuBtns{ gap:6px; }
+    #startOverlay #campaignBtn{ min-height:54px; font-size:24px; padding:6px 14px; }
+    #startOverlay #freeBtn{ min-height:48px; font-size:20px; padding:6px 14px; }
+    #startOverlay .smallRow .menuBtn{ min-height:43px; }
+    .menuDeck{ padding:6px 8px 7px; }
+    .menuDeckHead{ margin-bottom:5px; }
+    .menuDeckHead b{ font-size:13.5px; }
+    #menuDeckBtn{ min-height:29px; padding:3px 11px; }
+    .menuDeckSlots .slot canvas{ height:24px; }
+    #startOverlay .quickRow .menuBtn{ min-height:43px; }
+    #startOverlay .utilityRow .menuBtn{ min-height:40px; }
+  }
+  /* liggend: menu rechts, alles compact in de hoogte */
+  @media (orientation:landscape) and (max-height:560px){
+    #startOverlay .menuBtns{ gap:6px; }
+    #startOverlay #campaignBtn{ min-height:50px; font-size:23px; }
+    #startOverlay #freeBtn{ min-height:46px; font-size:20px; }
+    #startOverlay .smallRow .menuBtn{ min-height:40px; font-size:12.5px; }
+    .menuDeck{ padding:5px 8px 6px; }
+    .menuDeckHead{ margin-bottom:4px; }
+    .menuDeckHead b{ font-size:13px; }
+    #menuDeckBtn{ min-height:28px; padding:3px 10px; font-size:11px; }
+    .menuDeckSlots .slot canvas{ height:24px; }
+    .menuDeckSlots .slot .sn{ display:none; }
+    #startOverlay .quickRow .menuBtn{ min-height:40px; }
+    #startOverlay .utilityRow .menuBtn{ min-height:36px; font-size:13px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sheetPanelIn,.quickDeckSlots .slot.swapTarget,.quickDeckSlots .slot.slotPop{ animation:none; }
+    .menuDeckSlots .slot,.quickDeckSlots .slot,.benchCard,.setRow,.setSwitch,.setSwitch i,#menuDeckBtn{ transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -3480,18 +3686,23 @@
           </div>
           <div class="menuBtns">
             <button class="menuBtn wide" id="campaignBtn">Campagne<small id="campaignSub">14 missies · 4 eindbazen</small></button>
-            <div class="playRow">
-              <button class="menuBtn secondary" id="freeBtn">Vrij gevecht<small>Direct het veld in</small></button>
-              <button class="menuBtn friend" id="friendBtn">Vrienden uitdagen<small id="friendSub">Deel je deck-code</small></button>
+            <button class="menuBtn secondary wide" id="freeBtn">Vrij gevecht<small id="freeSub">Direct het veld in</small></button>
+            <div class="smallRow">
+              <button class="menuBtn friend" id="friendBtn">Vrienden<small id="friendSub">Deel je deck-code</small></button>
+              <button class="menuBtn daily" id="dailyBtn" aria-label="Dagelijkse missie">Dagmissie<small id="dailySub">Elke dag een nieuwe uitdaging</small></button>
+              <button class="menuBtn eventBtn" id="eventBtn" aria-label="Kerst / Ardennen-event">Ardennen<small id="eventSub">4 wintermissies · extra beloningen</small></button>
             </div>
-            <div class="playRow">
-              <button class="menuBtn daily" id="dailyBtn">Dagelijkse missie<small id="dailySub">Elke dag een nieuwe uitdaging</small></button>
-              <button class="menuBtn eventBtn" id="eventBtn">Kerst / Ardennen<small id="eventSub">4 wintermissies · extra beloningen</small></button>
+            <div class="menuDeck" aria-label="Jouw deck">
+              <div class="menuDeckHead"><b>Mijn deck</b><span class="deckMeta" id="menuDeckMeta"></span><button type="button" id="menuDeckBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="deckSheet">Wissel ⇄</button></div>
+              <div class="menuDeckSlots" id="menuDeckSlots"></div>
             </div>
             <div class="quickRow">
               <button class="menuBtn secondary" id="collectionBtn" aria-label="Kaarten en upgrades">Kaarten<small id="collectionSub">Deck &amp; upgrades</small></button>
               <button class="menuBtn rewardsBtn" id="rewardsBtn" aria-label="Beloningen: dagelijkse beloning en schatkisten">Beloningen<small id="rewardsSub">Kisten &amp; streak</small><span class="btnBadge" id="rewardsBadge" hidden></span></button>
               <button class="menuBtn trophyBtn" id="trophyBtn" aria-label="Trofeeënpad">Trofeeën<small id="trophySub">Normandië</small><span class="btnBadge" id="trophyBadge" hidden></span></button>
+            </div>
+            <div class="utilityRow">
+              <button class="menuBtn secondary" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>Instellingen</button>
               <button class="menuBtn secondary" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet">Meer<span class="moreChev" aria-hidden="true">▲</span></button>
             </div>
           </div>
@@ -3505,21 +3716,61 @@
             <div class="moreGrid">
               <button class="menuBtn secondary" id="historyBtn">Historie<small>Vlaggen &amp; personages</small></button>
               <button class="menuBtn secondary" id="careerBtn" aria-label="Rangen en medailles">Rangen<small id="careerSub">Van soldaat tot generaal</small></button>
-              <button class="menuBtn secondary" id="tutorialBtn">Tutorial<small>Leer spelen in 1 minuut</small></button>
-              <button class="menuBtn secondary" id="voiceBtn">Stemmen<small id="voiceSub">Soldaten, radio en Duitse vijanden: aan</small></button>
-              <button class="menuBtn secondary" id="musicBtn">Oorlogsradio<small id="musicSub">Muziek in het menu: aan</small></button>
-              <button class="menuBtn secondary" id="fsMenuBtn">Volledig scherm<small id="fsMenuSub">Speel schermvullend</small></button>
+              <button class="menuBtn secondary" id="tutorialBtn" style="grid-column:1/-1;">Tutorial<small>Leer spelen in 1 minuut</small></button>
             </div>
+            <div class="factCard">
+              <div class="factHead"><span class="factLbl">Historisch feit</span><button type="button" id="factBtn">Ander feit</button></div>
+              <p id="menuFact"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="deckSheet" hidden>
+          <button type="button" class="moreBackdrop" id="deckBackdrop" aria-label="Sluit je deck"></button>
+          <div class="morePanel sheetPanelIn" role="dialog" aria-modal="true" aria-label="Mijn deck wisselen">
+            <div class="moreHandle" aria-hidden="true"></div>
+            <div class="moreHead"><h2>Mijn deck</h2><button type="button" id="deckClose">Sluiten</button></div>
+            <p class="panelSub" style="margin:0 0 9px;">Tik op een deckkaart die eruit gaat en daarna op een kaart van de bank — of andersom. Wisselen kan met één tik en wordt meteen opgeslagen.</p>
+            <div class="quickDeckSlots" id="quickDeckSlots"></div>
+            <p class="sheetMsg" id="quickDeckMsg" role="status"></p>
+            <div class="moreLabel">Op de bank</div>
+            <div class="benchGrid" id="benchGrid"></div>
+            <div class="sheetFootBtns">
+              <button type="button" class="menuBtn secondary" id="quickDeckCardsBtn">Kaarten &amp; upgrades</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="settingsSheet" hidden>
+          <button type="button" class="moreBackdrop" id="settingsBackdrop" aria-label="Sluit instellingen"></button>
+          <div class="morePanel settingsPanel sheetPanelIn" role="dialog" aria-modal="true" aria-label="Instellingen">
+            <div class="moreHandle" aria-hidden="true"></div>
+            <div class="moreHead"><h2>Instellingen</h2><button type="button" id="settingsClose">Sluiten</button></div>
+            <div class="moreLabel" style="margin-top:2px;">Geluid</div>
+            <button type="button" class="setRow" id="soundSetBtn" role="switch" aria-checked="true">
+              <span class="setTxt"><span class="setName">Geluid</span><span class="setSub" id="soundSub">Alle geluiden: schoten, explosies en radio</span></span>
+              <span class="setState" id="soundState">Aan</span><span class="setSwitch" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="setRow" id="voiceBtn" role="switch" aria-checked="true">
+              <span class="setTxt"><span class="setName">Stemmen</span><span class="setSub" id="voiceSub">Soldaten, radio en Duitse vijanden: aan</span></span>
+              <span class="setState" id="voiceState">Aan</span><span class="setSwitch" aria-hidden="true"><i></i></span>
+            </button>
+            <button type="button" class="setRow" id="musicBtn" role="switch" aria-checked="true">
+              <span class="setTxt"><span class="setName">Oorlogsradio</span><span class="setSub" id="musicSub">Muziek in het menu: aan</span></span>
+              <span class="setState" id="musicState">Aan</span><span class="setSwitch" aria-hidden="true"><i></i></span>
+            </button>
             <div class="moreLabel" id="diffLabel">Moeilijkheid · vrij gevecht</div>
             <div class="diffRow" role="group" aria-labelledby="diffLabel">
               <button class="diffBtn" data-diff="0" aria-pressed="false">Rekruut</button>
               <button class="diffBtn" data-diff="1" aria-pressed="true">Veteraan</button>
               <button class="diffBtn" data-diff="2" aria-pressed="false">Generaal</button>
             </div>
-            <div class="factCard">
-              <div class="factHead"><span class="factLbl">Historisch feit</span><button type="button" id="factBtn">Ander feit</button></div>
-              <p id="menuFact"></p>
-            </div>
+            <p class="setNote">De moeilijkheid geldt voor Vrij gevecht. Campagne, dagmissie en het Ardennen-event hebben hun eigen sterkte.</p>
+            <div class="moreLabel">Scherm</div>
+            <button type="button" class="setRow" id="fsMenuBtn">
+              <span class="setTxt"><span class="setName">Volledig scherm</span><span class="setSub" id="fsMenuSub">Speel schermvullend</span></span>
+              <span class="setState" aria-hidden="true">›</span>
+            </button>
           </div>
         </div>
 
@@ -12703,11 +12954,13 @@ function updateHUD(force){
 /* ================= Spelverloop ================= */
 function hideOverlays(){
   if(typeof stopErika==='function') stopErika();
-  ['startOverlay','endOverlay','campaignOverlay','eventOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox','moreSheet','leaveOverlay'].forEach(function(id){
+  ['startOverlay','endOverlay','campaignOverlay','eventOverlay','collectionOverlay','historyOverlay','careerOverlay','friendsOverlay','rewardsOverlay','trophyOverlay','tutorialBox','moreSheet','deckSheet','settingsSheet','leaveOverlay'].forEach(function(id){
     document.getElementById(id).hidden=true;
   });
-  var moreBtnEl=document.getElementById('moreBtn');
-  if(moreBtnEl) moreBtnEl.setAttribute('aria-expanded','false');
+  ['moreBtn','settingsBtn','menuDeckBtn'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b) b.setAttribute('aria-expanded','false');
+  });
   clearTutHighlights();
 }
 function updateMenuInfo(){
@@ -12776,6 +13029,8 @@ function updateMenuInfo(){
   var musicSub=document.getElementById('musicSub');
   if(musicSub) musicSub.textContent=musicOn?'Oorlogsradio in het menu: aan':'Oorlogsradio: uit';
   updateRewardBadges();
+  if(typeof renderMenuDeck==='function') renderMenuDeck();
+  if(typeof updateSettingsUI==='function') updateSettingsUI();
 }
 var wakeLock=null;
 function requestWakeLock(){
@@ -14594,6 +14849,7 @@ document.querySelectorAll('.diffBtn').forEach(function(b){
     difficulty=parseInt(b.getAttribute('data-diff'),10);
     document.querySelectorAll('.diffBtn').forEach(function(o){ o.setAttribute('aria-pressed',o===b?'true':'false'); });
     saveProfile();
+    if(typeof updateSettingsUI==='function') updateSettingsUI();
     ensureAudio(); beep(880,0.045,'square',0.028);
   });
 });
@@ -14852,6 +15108,211 @@ document.getElementById('moreBackdrop').addEventListener('click',closeMore);
 document.addEventListener('keydown',function(ev){
   if(ev.key==='Escape' && !document.getElementById('moreSheet').hidden) closeMore();
 });
+
+/* ================= Snel deck in het hoofdmenu =================
+   Je 8 deckkaarten staan als strook in het menu. Tik op een kaart
+   (of op Wissel) en je wisselt meteen met een kaart van de bank,
+   zonder eerst naar Kaarten te gaan. Zelfde deck en opslag als het
+   kaartenscherm, dus voortgang en save-codes blijven werken. */
+var quickSlot=null;   /* gekozen deckplek in het snel-deckblad */
+var quickBench=null;  /* gekozen bankkaart in het snel-deckblad */
+var quickSwappedIdx=-1;
+function renderMenuDeck(){
+  var slots=document.getElementById('menuDeckSlots');
+  if(!slots || typeof PROFILE==='undefined' || !PROFILE.deck) return;
+  var meta=document.getElementById('menuDeckMeta');
+  if(meta && typeof deckMetaText==='function') meta.textContent=deckMetaText();
+  slots.innerHTML=PROFILE.deck.map(function(type,idx){
+    var c=cardInfo(type), lvl=PROFILE.levels[type];
+    return '<button type="button" class="slot artTier'+artTier(lvl)+
+      '" aria-label="Deckplek '+(idx+1)+': '+c.name+' level '+lvl+'. Tik om te wisselen.">'+
+      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
+      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span></button>';
+  }).join('');
+  slots.querySelectorAll('.slot').forEach(function(el,idx){
+    drawCardArt(el.querySelector('canvas'), PROFILE.deck[idx], PROFILE.levels[PROFILE.deck[idx]]);
+    el.addEventListener('click',function(){ openQuickDeck(idx); });
+  });
+}
+function quickDeckMsg(msg,undoFn){
+  var el=document.getElementById('quickDeckMsg');
+  if(!el) return;
+  el.innerHTML='';
+  if(msg){ var sp=document.createElement('span'); sp.textContent=msg; el.appendChild(sp); }
+  if(undoFn){
+    var b=document.createElement('button');
+    b.type='button'; b.className='collUndo'; b.textContent='Ongedaan maken';
+    b.addEventListener('click',function(){ ensureAudio(); undoFn(); });
+    el.appendChild(b);
+  }
+}
+function syncAfterDeckChange(){
+  saveProfile();
+  renderCollection(); renderDeckList(); renderMenuDeck();
+  if(typeof G!=='undefined' && G && G.state==='menu') resetGame('free',-1);
+}
+function doQuickSwap(idx,type){
+  var before=PROFILE.deck.slice();
+  var old=PROFILE.deck[idx];
+  PROFILE.deck[idx]=type;
+  quickSlot=null; quickBench=null; quickSwappedIdx=idx;
+  syncAfterDeckChange();
+  renderQuickDeck();
+  quickSwappedIdx=-1;
+  quickDeckMsg(cardInfo(type).name+' zit nu in je deck in plaats van '+cardInfo(old).name+'.',
+    function(){
+      PROFILE.deck=before;
+      quickSlot=null; quickBench=null;
+      syncAfterDeckChange();
+      renderQuickDeck();
+      quickDeckMsg('Wissel ongedaan gemaakt: '+cardInfo(old).name+' zit weer in je deck.');
+      beep(660,0.05,'square',0.03);
+    });
+  beep(1040,0.06,'square',0.03);
+  buzz(25);
+}
+function renderQuickDeck(){
+  var slots=document.getElementById('quickDeckSlots');
+  var bench=document.getElementById('benchGrid');
+  if(!slots || !bench) return;
+  slots.innerHTML=PROFILE.deck.map(function(type,idx){
+    var c=cardInfo(type), lvl=PROFILE.levels[type];
+    return '<button type="button" class="slot artTier'+artTier(lvl)+
+      (quickBench?' swapTarget':'')+
+      (quickSlot===idx?' selectedSlot':'')+
+      (quickSwappedIdx===idx?' slotPop':'')+
+      '" aria-label="Deckplek '+(idx+1)+': '+c.name+' level '+lvl+
+      (quickSlot===idx?', gekozen om te vervangen':'')+'">'+
+      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
+      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span></button>';
+  }).join('');
+  slots.querySelectorAll('.slot').forEach(function(el,idx){
+    drawCardArt(el.querySelector('canvas'), PROFILE.deck[idx], PROFILE.levels[PROFILE.deck[idx]]);
+    el.addEventListener('click',function(){
+      ensureAudio();
+      if(quickBench){ doQuickSwap(idx,quickBench); return; }
+      if(quickSlot===idx){
+        quickSlot=null; renderQuickDeck(); quickDeckMsg('');
+        return;
+      }
+      quickSlot=idx;
+      renderQuickDeck();
+      quickDeckMsg(cardInfo(PROFILE.deck[idx]).name+' (plek '+(idx+1)+') gekozen — tik nu op een kaart van de bank die hem vervangt.');
+      beep(880,0.04,'square',0.025);
+    });
+  });
+  var bank=CARD_ORDER.filter(function(t){
+    return PROFILE.unlocked[t] && PROFILE.deck.indexOf(t)<0;
+  });
+  if(!bank.length){
+    bench.innerHTML='<div class="collEmpty" style="grid-column:1/-1;">Al je vrijgespeelde kaarten zitten al in je deck. Win campagnemissies om nieuwe kaarten vrij te spelen.</div>';
+    return;
+  }
+  bench.innerHTML=bank.map(function(type){
+    var c=cardInfo(type), lvl=PROFILE.levels[type];
+    return '<button type="button" class="benchCard artTier'+artTier(lvl)+
+      (quickBench===type?' selectedBench':'')+'" data-bench="'+type+
+      '" aria-label="Zet '+c.name+' level '+lvl+' in je deck">'+
+      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
+      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span>'+
+      '<span class="bplus">+ In deck</span></button>';
+  }).join('');
+  bench.querySelectorAll('.benchCard').forEach(function(el){
+    var type=el.getAttribute('data-bench');
+    drawCardArt(el.querySelector('canvas'), type, PROFILE.levels[type]);
+    el.addEventListener('click',function(){
+      ensureAudio();
+      if(quickSlot!==null && quickSlot>=0 && quickSlot<PROFILE.deck.length){
+        doQuickSwap(quickSlot,type);
+        return;
+      }
+      quickBench = quickBench===type ? null : type;
+      renderQuickDeck();
+      quickDeckMsg(quickBench
+        ? cardInfo(type).name+' gekozen — tik nu bovenaan op de deckkaart die eruit gaat.'
+        : '');
+      beep(880,0.04,'square',0.025);
+    });
+  });
+}
+function openQuickDeck(slotIdx){
+  ensureAudio();
+  quickSlot=(typeof slotIdx==='number' && slotIdx>=0 && slotIdx<PROFILE.deck.length) ? slotIdx : null;
+  quickBench=null;
+  renderQuickDeck();
+  quickDeckMsg(quickSlot!==null
+    ? cardInfo(PROFILE.deck[quickSlot]).name+' (plek '+(quickSlot+1)+') gekozen — tik nu op een kaart van de bank die hem vervangt.'
+    : '');
+  document.getElementById('deckSheet').hidden=false;
+  document.getElementById('menuDeckBtn').setAttribute('aria-expanded','true');
+  document.getElementById('deckClose').focus();
+  beep(660,0.045,'square',0.025);
+}
+function closeQuickDeck(){
+  document.getElementById('deckSheet').hidden=true;
+  var b=document.getElementById('menuDeckBtn');
+  b.setAttribute('aria-expanded','false');
+  b.focus();
+}
+document.getElementById('menuDeckBtn').addEventListener('click',function(){ openQuickDeck(); });
+document.getElementById('deckClose').addEventListener('click',function(){ ensureAudio(); closeQuickDeck(); });
+document.getElementById('deckBackdrop').addEventListener('click',closeQuickDeck);
+document.getElementById('quickDeckCardsBtn').addEventListener('click',openCollection);
+
+/* ================= Instellingen: één duidelijk scherm =================
+   Geluid, stemmen, oorlogsradio en moeilijkheid bij elkaar, met
+   schakelaars die altijd de echte stand tonen. Zelfde voorkeuren
+   en opslag als voorheen (ook in de save-code). */
+function setSwitchUI(btnId,stateId,on){
+  var b=document.getElementById(btnId), s=document.getElementById(stateId);
+  if(b) b.setAttribute('aria-checked',on?'true':'false');
+  if(s) s.textContent=on?'Aan':'Uit';
+}
+function updateSettingsUI(){
+  setSwitchUI('soundSetBtn','soundState',typeof soundOn==='undefined' || soundOn!==false);
+  setSwitchUI('voiceBtn','voiceState',typeof voiceOn==='undefined' || voiceOn!==false);
+  setSwitchUI('musicBtn','musicState',typeof musicOn==='undefined' || musicOn!==false);
+  var soundSub=document.getElementById('soundSub');
+  if(soundSub) soundSub.textContent=(typeof soundOn!=='undefined' && soundOn===false)
+    ? 'Alles stil — ook stemmen en oorlogsradio'
+    : 'Alle geluiden: schoten, explosies en radio';
+  if(typeof difficulty==='number'){
+    document.querySelectorAll('.diffBtn').forEach(function(b){
+      b.setAttribute('aria-pressed',parseInt(b.getAttribute('data-diff'),10)===difficulty?'true':'false');
+    });
+    var freeSub=document.getElementById('freeSub');
+    if(freeSub) freeSub.textContent='Direct het veld in · '+['Rekruut','Veteraan','Generaal'][difficulty];
+  }
+}
+function openSettings(){
+  ensureAudio();
+  updateSettingsUI();
+  document.getElementById('settingsSheet').hidden=false;
+  document.getElementById('settingsBtn').setAttribute('aria-expanded','true');
+  document.getElementById('settingsClose').focus();
+  beep(660,0.045,'square',0.025);
+}
+function closeSettings(){
+  document.getElementById('settingsSheet').hidden=true;
+  var b=document.getElementById('settingsBtn');
+  b.setAttribute('aria-expanded','false');
+  b.focus();
+}
+document.getElementById('settingsBtn').addEventListener('click',openSettings);
+document.getElementById('settingsClose').addEventListener('click',function(){ ensureAudio(); closeSettings(); });
+document.getElementById('settingsBackdrop').addEventListener('click',closeSettings);
+document.getElementById('soundSetBtn').addEventListener('click',function(){
+  toggleSound();
+  updateSettingsUI();
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Escape') return;
+  if(!document.getElementById('deckSheet').hidden) closeQuickDeck();
+  else if(!document.getElementById('settingsSheet').hidden) closeSettings();
+});
 document.addEventListener('fullscreenchange',onFsChange);
 document.addEventListener('webkitfullscreenchange',onFsChange);
 document.getElementById('campaignClose').addEventListener('click',showMenu);
@@ -15001,6 +15462,7 @@ function toggleSound(){
   soundOn=!soundOn;
   if(!soundOn){ stopSpeaking(); stopErika(); stopRadioMusic(); }
   saveProfile(); ensureAudio(); refreshIcons(); refreshAmbient();
+  if(typeof updateSettingsUI==='function') updateSettingsUI();
   if(soundOn){
     /* stond Erika klaar op het eindscherm, start hem dan alsnog */
     if(erikaWanted && !erikaPlaying && !document.getElementById('endOverlay').hidden) playErika();
