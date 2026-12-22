@@ -4125,6 +4125,117 @@
     .genUpgraded .genPortrait,.card.comboReady{ animation:none; }
   }
 
+  /* ===== Kaarten duidelijker: soort-icoon + label + uitleg =====
+     Elke kaart toont groot wat het is: foto, daaronder de naam en
+     een pill met icoontje + soort ("Zware tank", "Vliegtuig",
+     "3 soldaten"), zodat ook wie "Tiger" niet kent meteen snapt
+     wat de kaart doet. Zelfde pill in hand, deck en kaartenmenu. */
+  .kindLine{
+    display:flex; align-items:center; justify-content:center; gap:4px;
+    max-width:100%; padding:2px 7px; border-radius:999px;
+    background:rgba(10,12,7,.72); border:1px solid rgba(238,194,106,.55);
+    color:#ffe9a8; font-family:"Oswald",sans-serif; font-weight:700;
+    font-size:10px; letter-spacing:.04em; text-transform:uppercase;
+    line-height:1.25; text-align:center; white-space:nowrap;
+  }
+  .kindLine svg{ flex:0 0 auto; width:19px; height:13px; display:block; }
+  .kindLine .kTxt{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  /* handkaart: soort altijd zichtbaar onder de naam, gecentreerd */
+  body.battle .card .kindLine{ width:100%; font-size:clamp(7.5px,2.15vw,10px); padding:2px 3px; gap:3px; }
+  body.battle .card .kindLine svg{ width:17px; height:12px; }
+  body.battle .card .nm{ text-align:center; }
+  @media (max-width:560px){
+    body.battle .card .kindLine{ font-size:clamp(7px,2vw,9px); }
+    body.battle .card .kindLine svg{ width:15px; height:11px; }
+  }
+  /* icoon-badge op de foto in kleine deckvakken (8 op een rij) */
+  .artWrap{ position:relative; display:block; width:100%; line-height:0; }
+  .kindBadge{
+    position:absolute; left:2px; bottom:2px; z-index:2;
+    display:grid; place-items:center; width:24px; height:17px;
+    border-radius:5px; background:rgba(10,12,7,.78);
+    border:1px solid rgba(238,194,106,.65); color:#ffe9a8;
+    pointer-events:none;
+  }
+  .kindBadge svg{ width:19px; height:13px; display:block; }
+  .slot,.benchCard{ position:relative; }
+  /* soorttekst in de kleine deckvakken (8 op een rij), onder de naam */
+  .slot .sk{
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:7px;
+    letter-spacing:.01em; text-transform:uppercase; line-height:1.12;
+    text-align:center; color:#ffe9a8; min-height:16px; max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .slot .kindLine,.benchCard .kindLine{ width:100%; font-size:9px; padding:1.5px 3px; }
+  .slot .kindLine svg,.benchCard .kindLine svg{ width:16px; height:11px; }
+  /* kaartenmenu-tegel: pill + korte uitleg wat de kaart doet */
+  .miniTile .kindLine{ width:100%; font-size:8.5px; letter-spacing:0; padding:2px 2px; gap:2px;
+    white-space:normal; min-height:29px; }
+  .miniTile .kindLine .kTxt{ overflow:visible; text-overflow:clip; }
+  body.battle .card .kindLine{
+    flex-direction:column; gap:0; padding:3px 2px 4px;
+    white-space:normal; min-height:39px; border-radius:9px;
+  }
+  body.battle .card .kindLine svg{ width:21px; height:14px; }
+  body.battle .card .kindLine .kTxt{
+    overflow:visible; text-overflow:clip; line-height:1.12;
+    font-size:clamp(7.5px,2.1vw,9.5px);
+  }
+  .slot .kindLine,.benchCard .kindLine{ white-space:normal; min-height:25px; }
+  .slot .kindLine .kTxt,.benchCard .kindLine .kTxt{ overflow:visible; text-overflow:clip; }
+  .miniTile .kindLine svg{ width:14px; height:10px; }
+  .slot .kindLine,.benchCard .kindLine{ font-size:8.5px; letter-spacing:0; }
+  .miniTile .kindDesc{
+    font-size:10px; line-height:1.26; color:#ddd6ba;
+    min-height:25px; text-align:left;
+    overflow-wrap:normal; word-break:normal; hyphens:auto;
+  }
+  /* alles in beeld: samenvatting en filters breken af, scrollen niet zijwaarts */
+  #collectionOverlay .collSummary{
+    flex-wrap:wrap; overflow-x:visible; white-space:normal;
+  }
+  #collectionOverlay .collTools{ flex-wrap:wrap; }
+  #collectionOverlay .filterChips{
+    flex-wrap:wrap; overflow-x:visible;
+    -webkit-mask-image:none; mask-image:none;
+  }
+  /* detailpaneel: grote soort-banner met uitleg */
+  .kindBanner{
+    display:flex; align-items:center; gap:11px; margin:8px 0 2px;
+    padding:9px 12px; border-radius:12px;
+    background:rgba(10,12,7,.55); border:1.5px solid rgba(238,194,106,.55);
+  }
+  .kindBanner .kIco{
+    flex:0 0 52px; width:52px; height:52px; border-radius:50%;
+    display:grid; place-items:center; color:#2a1d05;
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#d9a441 72%);
+    border:2px solid #fff3d0; box-shadow:0 4px 12px rgba(0,0,0,.5);
+  }
+  .kindBanner .kIco svg{ width:36px; height:25px; display:block; }
+  .kindBanner .kLab{
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:18px;
+    letter-spacing:.04em; text-transform:uppercase; color:#ffe9a8; line-height:1.1;
+  }
+  .kindBanner .kDesc{ font-size:13.5px; line-height:1.35; color:#f0ead2; margin-top:2px; }
+  .collSheet .cardHist{ font-size:12.5px; line-height:1.4; color:var(--muted); margin:6px 0 8px; }
+  /* volgende kaart: naam + soort erbij, gecentreerd */
+  #nextCard .nn{
+    font-family:"Oswald",sans-serif; font-weight:700; font-size:9px;
+    letter-spacing:.02em; text-transform:uppercase; line-height:1.1;
+    text-align:center; color:#f0ead2; max-width:100%;
+    overflow-wrap:anywhere; padding:0 2px;
+  }
+  #nextCard .kindBadge{ width:21px; height:15px; }
+  #nextCard .kindBadge svg{ width:16px; height:11px; }
+  /* decklijst: icoontje voor de naam */
+  .decklist .kindIco{
+    flex:0 0 auto; display:grid; place-items:center; width:34px; height:24px;
+    border-radius:6px; background:rgba(10,12,7,.6);
+    border:1px solid rgba(238,194,106,.5); color:#ffe9a8;
+  }
+  .decklist .kindIco svg{ width:26px; height:18px; display:block; }
+
 </style>
 </head>
 <body>
@@ -5631,7 +5742,7 @@ function rollChestLoot(tier){
     if(locked.length && (tier==='goud' || Math.random()<0.65)){
       var type=unlockRandomCard();
       loot.push({ icon:'card', type:type, name:'Nieuwe kaart: '+cardInfo(type).name+'!',
-                  sub:cardInfo(type).role+' · zet hem in je deck onder Kaarten & upgrades.' });
+                  sub:cardKind(type).label+' — '+cardKind(type).desc+' Zet hem in je deck onder Kaarten & upgrades.' });
     } else {
       PROFILE.coins+=c.bonusCoins;
       PROFILE.stats.coinsEarned+=c.bonusCoins;
@@ -6682,6 +6793,89 @@ function cardInfo(type){
   if(!d) return c;
   return { name:d.name, short:d.short||d.name, role:d.role||c.role, hist:d.hist||c.hist,
            cost:c.cost, spell:c.spell, deployAnywhere:c.deployAnywhere };
+}
+
+/* ===== Wat is deze kaart? Soort, icoon en simpele uitleg =====
+   De historische naam (Tiger, Stuka, Püppchen) zegt niet iedereen
+   iets. Daarom heeft elke kaart een duidelijke soort met icoontje
+   ("Zware tank", "Vliegtuig", "3 soldaten") en één zin in gewone
+   taal wat de kaart doet. Overal hetzelfde: hand, deck, menu. */
+var CARD_KIND = {
+  infanterie:  { icon:'soldier',   label:'3 soldaten',          short:'Soldaten ×3',
+                 desc:'Drie soldaten met geweren. Goedkoop en overal handig.' },
+  jeep:        { icon:'car',       label:'Snelle jeep',         short:'Snelle jeep',
+                 desc:'Snelle jeep met mitrailleur. Razendsnel bij de vijand.' },
+  bazooka:     { icon:'antitank',  label:'2 anti-tank soldaten',short:'Anti-tank ×2',
+                 desc:'Twee soldaten die raketten op tanks schieten.' },
+  pantser:     { icon:'car',       label:'Pantserwagen',        short:'Pantserwagen',
+                 desc:'Snelle wagen met pantser en snelvuur.' },
+  mortier:     { icon:'mortar',    label:'Mortier',             short:'Mortier',
+                 desc:'Schiet granaten in een boog over muren en heggen.' },
+  sherman:     { icon:'tank',      label:'Tank',                short:'Tank',
+                 desc:'Sterke tank die overal goed in is.' },
+  zwaar:       { icon:'tank',      label:'Zware tank',          short:'Zware tank',
+                 desc:'Hele sterke, langzame tank. Een rijdend fort!' },
+  mitrailleur: { icon:'mg',        label:'2 mitrailleurs',      short:'Mitrailleur ×2',
+                 desc:'Heel veel kogels, heel snel vuur.' },
+  vlammenwerper:{ icon:'flame',    label:'2 vlammenwerpers',    short:'Vlammen ×2',
+                 desc:'Spuit vuur van dichtbij. Sterk tegen soldaten.' },
+  commando:    { icon:'soldier',   label:'Elite-soldaat',       short:'Elite-soldaat',
+                 desc:'Eén elite-soldaat: sterk en snel.' },
+  lichtetank:  { icon:'tank',      label:'Lichte tank',         short:'Lichte tank',
+                 desc:'Snelle, lichte tank die vlug vooruit rijdt.' },
+  tankjager:   { icon:'tank',      label:'Tankjager',           short:'Tankjager',
+                 desc:'Schiet tanks kapot van ver weg.' },
+  houwitser:   { icon:'artillery', label:'Artillerie',          short:'Artillerie',
+                 desc:'Artillerie: grote explosies van ver weg.' },
+  parachutisten:{ icon:'parachute',label:'3 parachutisten',     short:'Para ×3',
+                 desc:'Drie para\'s die overal kunnen landen.' },
+  luchtaanval: { icon:'plane',     label:'Vliegtuig',           short:'Vliegtuig',
+                 desc:'Vliegtuig dat bommen gooit waar jij tikt.' },
+  raketvuur:   { icon:'rockets',   label:'Raketregen',          short:'Raketregen',
+                 desc:'Regen van raketten over een groot gebied.' },
+  sluipschutter:{ icon:'crosshair',label:'Sluipschutter',       short:'Sluipschutter',
+                 desc:'Eén sterk schot van heel ver weg.' },
+  medic:       { icon:'medic',     label:'Medic',               short:'Medic',
+                 desc:'Geneest je eigen troepen in de buurt.' },
+  raketwerper: { icon:'rocket',    label:'Raketwerper',         short:'Raketwerper',
+                 desc:'Eén zware raket met een grote explosie.' }
+};
+function cardKind(type){
+  return CARD_KIND[type] || { icon:'soldier', label:'Eenheid', short:'Eenheid', desc:'' };
+}
+/* simpele, herkenbare silhouetten: tank, vliegtuig, soldaat, enz. */
+var KIND_ICONS = {
+  tank:'<path d="M2 21h44l-4-6H30l-3-6H15l-3 6H6z"/><rect x="25" y="7.5" width="21" height="3.4" rx="1.6"/><rect x="3" y="21" width="42" height="7" rx="3.5"/><circle cx="11" cy="24.5" r="2.1" fill="rgba(10,12,7,.85)"/><circle cx="19" cy="24.5" r="2.1" fill="rgba(10,12,7,.85)"/><circle cx="27" cy="24.5" r="2.1" fill="rgba(10,12,7,.85)"/><circle cx="35" cy="24.5" r="2.1" fill="rgba(10,12,7,.85)"/>',
+  plane:'<path d="M24 2c2.4 0 3.6 3.4 3.6 8l14.4 9.4v4.2L27.6 20v5.4l4.4 3.2v3.2l-8-2.4-8 2.4v-3.2l4.4-3.2V20L6 23.6v-4.2L20.4 10c0-4.6 1.2-8 3.6-8z"/>',
+  soldier:'<path d="M15 11a9 7.5 0 0 1 18 0l1.6 2.4H13.4z"/><circle cx="24" cy="16.5" r="4.4"/><path d="M15 31c0-6 3.6-9 9-9s9 3 9 9z"/><path d="M31 13l12-6 1.6 2.8-11 6.4z"/>',
+  car:'<path d="M4 20l3-7h9l4-6h13l5 7h6l1 6h-6.2a5.4 5.4 0 0 0-10.4 0H19.6a5.4 5.4 0 0 0-10.4 0H4z"/><circle cx="14.4" cy="21.6" r="3.6"/><circle cx="33.6" cy="21.6" r="3.6"/><rect x="22" y="9.4" width="8" height="4.6" fill="rgba(10,12,7,.85)"/>',
+  artillery:'<path d="M14 24L40 6l3.4 4.4L20 27z"/><circle cx="16" cy="24" r="6.4"/><circle cx="16" cy="24" r="2.4" fill="rgba(10,12,7,.85)"/><path d="M18 27l12 3v3H12z"/>',
+  mortar:'<path d="M26 4l5 2.6L20 26l-5-2.6z"/><path d="M10 29h22l-3-4H13z"/><path d="M22 18l8 9h-4.4l-6-7z"/>',
+  flame:'<path d="M24 2c2 7 10 10.4 10 19a10 10 0 1 1-20 0c0-5 3-8 5.4-11.4.8 2.6 2.2 4.4 4.6 5.4C22.6 10.6 22.8 6 24 2z"/>',
+  parachute:'<path d="M6 15a18 13 0 0 1 36 0c-4-2.6-8-2.6-12 0-4-2.6-8-2.6-12 0-4-2.6-8-2.6-12 0z"/><path d="M8 16l13 9M40 16L27 25M24 13v12" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="24" cy="27.6" r="3.2"/>',
+  medic:'<path d="M19 5h10v9h9v10h-9v9H19v-9h-9V14h9z"/>',
+  rocket:'<path d="M34 3c4.6 1 8 4.4 9 9L28 27l-9-9z"/><path d="M19 18l-8 2 4 6zM28 27l-2 8-6-4z"/><path d="M15 25c-3 1.4-5 3.4-6.4 6.4 3-1.4 5-3.4 6.4-6.4z"/><circle cx="34.6" cy="11.4" r="2.6" fill="rgba(10,12,7,.85)"/>',
+  rockets:'<path d="M14 3l4 6v13h-8V9z"/><path d="M32 3l4 6v13h-8V9z"/><path d="M10 24l-2 7 4-3 2 3-2-7zM28 24l-2 7 4-3 2 3-2-7z"/>',
+  antitank:'<path d="M8 20L38 6l3 5L13 25z"/><path d="M38 6l6-2-2 6z"/><circle cx="14" cy="24" r="4"/><path d="M7 32c0-4.4 3-6.6 7-6.6s7 2.2 7 6.6z"/>',
+  mg:'<rect x="4" y="11" width="34" height="5" rx="2.4"/><rect x="36" y="12.2" width="9" height="2.6"/><path d="M16 16l-6 14h5l5-11 5 11h5l-7-14z"/><rect x="10" y="7" width="9" height="4.6" rx="1.6"/>',
+  crosshair:'<circle cx="24" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M24 1v9M24 22v9M9 16h9M30 16h9" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="24" cy="16" r="2.6"/>'
+};
+function kindIconSVG(type){
+  var k=cardKind(type);
+  return '<svg viewBox="0 0 48 32" aria-hidden="true" focusable="false" fill="currentColor">'+
+    (KIND_ICONS[k.icon]||KIND_ICONS.soldier)+'</svg>';
+}
+/* pill met icoon + soort, bijv. [tank-icoon] ZWARE TANK */
+function kindLineHTML(type){
+  var k=cardKind(type);
+  return '<span class="kindLine" title="'+k.label+' — '+k.desc+'">'+
+    kindIconSVG(type)+'<span class="kTxt">'+k.short+'</span></span>';
+}
+/* alleen het icoontje, als badge op de foto in kleine vakken */
+function kindBadgeHTML(type){
+  var k=cardKind(type);
+  return '<span class="kindBadge" title="'+k.label+'" aria-hidden="true">'+
+    kindIconSVG(type)+'</span>';
 }
 
 /* De Duitse campagne: zelfde opbouw en balans als de geallieerde,
@@ -12962,6 +13156,10 @@ function loadCardImg(store,type,src){
     store[type]=ci;
     cardArtCache={};
     if(typeof renderHand==='function' && typeof G!=='undefined' && G && G.hand) renderHand();
+    if(typeof renderMenuDeck==='function') renderMenuDeck();
+    if(typeof renderDeckList==='function') renderDeckList();
+    var ds=document.getElementById('deckSheet');
+    if(ds && !ds.hidden && typeof renderQuickDeck==='function') renderQuickDeck();
     var ov=document.getElementById('collectionOverlay');
     if(ov && !ov.hidden && typeof renderCollection==='function') renderCollection();
   };
@@ -13373,19 +13571,44 @@ function paintVehicleCardArt(c,w,h,type,lvl,tier,skinId,choices){
   var skin=(skinId && skinId!=='standaard' && VEHICLE_SPRITES[type]) ? skinDef(skinId) : null;
   var imgFilter='saturate('+(1.04+tier*0.08)+') contrast('+(1.03+tier*0.035)+
              ') brightness('+(1+tier*0.02)+')'+(skin?' '+skin.filter:'');
-  /* De foto vult het hele kaartvak (cover): geen wazige randen meer,
-     het voertuig staat groot en scherp in beeld. Er wordt alleen aan
-     de randen bijgesneden, rond het middelpunt van het voertuig, en
-     per level komt het voertuig iets dichterbij. */
+  /* De foto staat groot en scherp in beeld, per level iets dichterbij.
+     Past de foto qua vorm slecht in het vak (smalle handkaart, brede
+     detailbanner), dan blijft het hele voertuig/vliegtuig/soldaatje
+     zichtbaar in plaats van afgesneden: dezelfde foto wazig en donker
+     erachter, het onderwerp scherp en compleet ervoor, gecentreerd. */
   var zoom=1+(lvl-1)*0.013;
-  var scale=Math.max(w/img.width,h/img.height)*zoom;
-  var sw=w/scale, sh=h/scale;
-  var sx=clamp(img.width/2-sw/2,0,img.width-sw);
-  var sy=clamp(img.height*focal-sh/2,0,img.height-sh);
+  var coverScale=Math.max(w/img.width,h/img.height);
+  var containScale=Math.min(w/img.width,h/img.height);
   c.save();
   c.imageSmoothingEnabled=true; c.imageSmoothingQuality='high';
-  try{ c.filter=imgFilter; }catch(e){}
-  c.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+  if(coverScale/containScale>1.18){
+    /* wazige achtergrond: eerst piepklein tekenen, dan groot uitrekken */
+    var bw=36, bh=Math.max(8,Math.round(36*h/w));
+    var bg=document.createElement('canvas'); bg.width=bw; bg.height=bh;
+    var bc=bg.getContext('2d');
+    var bsw=bw/coverScale, bsh=bh/coverScale;
+    bc.drawImage(img,
+      clamp(img.width/2-bsw/2,0,img.width-bsw),
+      clamp(img.height*focal-bsh/2,0,img.height-bsh),
+      bsw,bsh,0,0,bw,bh);
+    c.drawImage(bg,-w*0.08,-h*0.08,w*1.16,h*1.16);
+    c.fillStyle='rgba(8,10,6,0.44)'; c.fillRect(0,0,w,h);
+    /* onderwerp compleet in beeld, gecentreerd, met zachte schaduw */
+    var fgScale=containScale*1.1*zoom;
+    var dw=img.width*fgScale, dh=img.height*fgScale;
+    try{ c.filter=imgFilter; }catch(e){}
+    c.shadowColor='rgba(0,0,0,0.55)'; c.shadowBlur=Math.max(6,w*0.05);
+    c.shadowOffsetY=Math.max(2,h*0.02);
+    c.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);
+    c.shadowColor='transparent'; c.shadowBlur=0; c.shadowOffsetY=0;
+  } else {
+    var scale=coverScale*zoom;
+    var sw=w/scale, sh=h/scale;
+    var sx=clamp(img.width/2-sw/2,0,img.width-sw);
+    var sy=clamp(img.height*focal-sh/2,0,img.height-sh);
+    try{ c.filter=imgFilter; }catch(e){}
+    c.drawImage(img,sx,sy,sw,sh,0,0,w,h);
+  }
   c.restore();
   if(skin && skin.tint){ c.fillStyle=skin.tint; c.globalAlpha=0.55; c.fillRect(0,0,w,h); c.globalAlpha=1; }
   /* warmere, gouden lichtval naarmate het level stijgt */
@@ -13755,12 +13978,12 @@ function renderHand(){
     b.className='card artTier'+artTier(PROFILE.levels[type])+(idx===selected?' selected':'')+(G.fuel<c.cost?' cant':'')+(comboWindowOpen()?' comboReady':'')+(((c.short||c.name).length>11)?' longName':'');
     var evoList=activeEvolutions(type,PROFILE.levels[type]);
     var evoNames=evoList.map(function(e){ return e.name; }).join(', ');
-    b.setAttribute('aria-label',c.name+' level '+PROFILE.levels[type]+', '+levelLookText(type,PROFILE.levels[type])+(evoNames?', evolutie: '+evoNames:'')+', kost '+c.cost+' brandstof. '+c.role);
+    b.setAttribute('aria-label',c.name+', '+cardKind(type).label+', level '+PROFILE.levels[type]+', '+levelLookText(type,PROFILE.levels[type])+(evoNames?', evolutie: '+evoNames:'')+', kost '+c.cost+' brandstof. '+cardKind(type).desc);
     b.setAttribute('aria-pressed',idx===selected?'true':'false');
     b.innerHTML='<span class="cost">'+c.cost+'</span><span class="lvl'+(evoNames?' evo':'')+'">Lv '+PROFILE.levels[type]+(PROFILE.levels[type]>=10?' ★★':PROFILE.levels[type]>=5?' ★':'')+'</span>'+
       '<span class="art"><canvas width="220" height="286" aria-hidden="true"></canvas>'+
       (evoList.length?'<span class="evoTag">★ '+evoList[evoList.length-1].name+'</span>':'')+'</span>'+
-      '<span class="nm">'+(c.short||c.name)+'</span><span class="role">'+c.role+'</span>';
+      '<span class="nm">'+(c.short||c.name)+'</span>'+kindLineHTML(type);
     b.addEventListener('click',function(){
       if(Date.now()<suppressClickUntil) return;
       selectCard(idx);
@@ -13774,9 +13997,40 @@ function renderHand(){
   var nx=G.queue[0];
   var next=document.getElementById('nextCard');
   next.className='artTier'+artTier(PROFILE.levels[nx]);
-  next.innerHTML='<canvas width="150" height="198" aria-hidden="true"></canvas><span class="nc">kost '+CARDS[nx].cost+' · Lv '+PROFILE.levels[nx]+(PROFILE.levels[nx]>=10?' ★★':PROFILE.levels[nx]>=5?' ★':'')+'</span>';
+  var ncInfo=cardInfo(nx);
+  next.setAttribute('aria-label','Volgende kaart: '+ncInfo.name+', '+cardKind(nx).label+', kost '+CARDS[nx].cost+' brandstof');
+  next.innerHTML='<span class="artWrap"><canvas width="150" height="150" aria-hidden="true"></canvas>'+kindBadgeHTML(nx)+'</span>'+
+    '<span class="nn">'+(ncInfo.short||ncInfo.name)+'</span>'+
+    '<span class="nc">'+CARDS[nx].cost+' · Lv '+PROFILE.levels[nx]+(PROFILE.levels[nx]>=10?' ★★':PROFILE.levels[nx]>=5?' ★':'')+'</span>';
   fitCardArtCanvas(next.querySelector('canvas'));
   drawCardArt(next.querySelector('canvas'),nx,PROFILE.levels[nx]);
+  /* Staat het scherm nog te schikken (gevecht start, fullscreen),
+     dan klopt de maat van het fotovak nog niet en wordt de foto
+     als smalle strook getekend. Eén frame later opnieuw tekenen
+     als de echte maat bekend is: foto altijd compleet en scherp. */
+  if(window.requestAnimationFrame){
+    var handSnapshot=G.hand.slice(), nextSnapshot=nx;
+    requestAnimationFrame(function(){
+      cardEls.forEach(function(el,idx){
+        var cv=el.querySelector('canvas'); if(!cv) return;
+        var r=cv.getBoundingClientRect();
+        if(r.width<12 || r.height<12) return;
+        if(Math.abs(r.width/r.height-cv.width/cv.height)>0.12){
+          fitCardArtCanvas(cv);
+          drawCardArt(cv,handSnapshot[idx],PROFILE.levels[handSnapshot[idx]]);
+        }
+      });
+      var ncv=next.querySelector('canvas');
+      if(ncv){
+        var nr=ncv.getBoundingClientRect();
+        if(nr.width>=12 && nr.height>=12 &&
+           Math.abs(nr.width/nr.height-ncv.width/ncv.height)>0.12){
+          fitCardArtCanvas(ncv);
+          drawCardArt(ncv,nextSnapshot,PROFILE.levels[nextSnapshot]);
+        }
+      }
+    });
+  }
 }
 function selectCard(idx){
   if(G.state!=='playing') return;
@@ -15039,6 +15293,10 @@ function renderCollDetail(type){
     '<span class="tcost">'+c.cost+'</span><span class="tlvl">'+
     (st.unlocked?'Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':''):'Vergrendeld')+'</span></div>'+
     '<h3 id="collSheetName">'+c.name+'</h3><div class="trole">'+c.role+'</div>'+
+    '<div class="kindBanner"><span class="kIco" aria-hidden="true">'+kindIconSVG(type)+'</span>'+
+    '<span><span class="kLab">'+cardKind(type).label+'</span>'+
+    '<div class="kDesc">'+cardKind(type).desc+'</div></span></div>'+
+    (c.hist?'<p class="cardHist">'+c.hist+'</p>':'')+
     '<div class="lvlLine"><span class="llNow">Level '+lvl+' van 10</span><span>'+lvlNote+'</span></div>'+
     '<div class="lvlPips" aria-hidden="true">'+pips+'</div>'+
     '<div class="tstats">'+stats+'</div>'+
@@ -15077,11 +15335,12 @@ function renderCollection(animateGrid){
       (selectedColl&&PROFILE.deck.indexOf(selectedColl)<0?' swapTarget':'')+
       (selectedSlot===idx?' selectedSlot':'')+
       (lastSwappedIdx===idx?' slotPop':'')+
-      '" data-slot="'+idx+'" aria-label="Deckplek '+(idx+1)+': '+c.name+' level '+lvl+
+      '" data-slot="'+idx+'" aria-label="Deckplek '+(idx+1)+': '+c.name+', '+cardKind(type).label+', level '+lvl+
       (evos.length?', evolutie: '+evos.map(function(e){return e.name;}).join(', '):'')+
       (selectedSlot===idx?', gekozen om te vervangen':'')+'">'+
-      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
-      '<span class="sn">'+(c.short||c.name)+'</span><span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span>'+
+      '<span class="artWrap"><canvas width="160" height="84" aria-hidden="true"></canvas>'+kindBadgeHTML(type)+'</span>'+
+      '<span class="sn">'+(c.short||c.name)+'</span><span class="sk">'+cardKind(type).short+'</span>'+
+      '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span>'+
       (evos.length?'<span class="sevo">★ '+evos[evos.length-1].name+'</span>':'')+'</button>';
   }).join('');
   slots.querySelectorAll('.slot').forEach(function(el,idx){
@@ -15148,7 +15407,7 @@ function renderCollection(animateGrid){
     return '<div class="tile miniTile artTier'+artTier(lvl)+(st.unlocked?'':' lockedTile')+
       (st.inDeck?' inDeckTile':'')+
       (selectedColl===type?' selectedTile':'')+(lastUpgradedType===type?' justUpgraded':'')+
-      '" data-tile="'+type+'" role="button" tabindex="0" aria-label="'+c.name+
+      '" data-tile="'+type+'" role="button" tabindex="0" aria-label="'+c.name+', '+cardKind(type).label+'. '+cardKind(type).desc+
       (st.unlocked?', level '+lvl+' van 10'+(st.inDeck?', in je deck':'')+
         (evos.length?', evolutie: '+evos.map(function(e){return e.name;}).join(', '):'')
                   :', nog vergrendeld')+'. Tik voor info en upgrades.">'+
@@ -15159,7 +15418,8 @@ function renderCollection(animateGrid){
       (st.canUp?'<span class="upBadge" title="Upgrade betaalbaar">↑ '+fmtNum(st.cost)+'</span>':'')+
       (st.unlocked&&st.nextIsEvo?'<span class="evoBadge">★ Evo</span>':'')+
       '</span>'+
-      '<h3>'+(c.short||c.name)+'</h3>'+
+      '<h3>'+(c.short||c.name)+'</h3>'+kindLineHTML(type)+
+      '<div class="kindDesc">'+cardKind(type).desc+'</div>'+
       '<div class="tstats">'+stats+'</div>'+
       '<div class="lvlPips" aria-hidden="true">'+pips+'</div>'+
       '<div class="tileBtns">'+deckBtn+'</div>'+
@@ -15448,9 +15708,9 @@ function renderFriendDeck(el, deck, levels, choices){
   el.innerHTML=deck.map(function(type){
     var c=CARDS[type], lvl=levels[type]||1;
     var evos=activeEvolutions(type,lvl,choices);
-    return '<div class="slot artTier'+artTier(lvl)+'" role="img" aria-label="'+escHtml(c.name)+' level '+lvl+', '+escHtml(levelLookText(type,lvl,choices))+(evos.length?', evolutie: '+escHtml(evos.map(function(e){return e.name;}).join(', ')):'')+'">'+
-      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
-      '<span class="sn">'+escHtml(c.short||c.name)+'</span>'+
+    return '<div class="slot artTier'+artTier(lvl)+'" role="img" aria-label="'+escHtml(c.name)+', '+cardKind(type).label+', level '+lvl+', '+escHtml(levelLookText(type,lvl,choices))+(evos.length?', evolutie: '+escHtml(evos.map(function(e){return e.name;}).join(', ')):'')+'">'+
+      '<span class="artWrap"><canvas width="160" height="84" aria-hidden="true"></canvas>'+kindBadgeHTML(type)+'</span>'+
+      '<span class="sn">'+escHtml(c.short||c.name)+'</span>'+kindLineHTML(type)+
       '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · kost '+c.cost+'</span>'+
       (evos.length?'<span class="sevo">★ '+escHtml(evos[evos.length-1].name)+'</span>':'')+'</div>';
   }).join('');
@@ -15830,11 +16090,11 @@ function overCanvas(ev){
   return inField(ev);
 }
 function hintForCard(idx){
-  var c=cardInfo(G.hand[idx]);
-  if(G.fuel<c.cost) return 'Nog even wachten: <b>'+c.name+'</b> kost '+c.cost+' brandstof.';
-  if(c.spell) return '<b>'+c.name+'</b> gekozen \u2014 tik op het doel, of sleep de kaart ernaartoe.';
-  if(c.deployAnywhere) return '<b>'+c.name+'</b> gekozen \u2014 ze kunnen overal landen, ook achter de vijand!';
-  return '<b>'+c.name+'</b> gekozen \u2014 tik op jouw helft, of sleep de kaart het veld op.';
+  var type=G.hand[idx], c=cardInfo(type), k=cardKind(type);
+  if(G.fuel<c.cost) return 'Nog even wachten: <b>'+c.name+'</b> ('+k.label.toLowerCase()+') kost '+c.cost+' brandstof.';
+  if(c.spell) return '<b>'+c.name+'</b> · '+k.label+' \u2014 '+k.desc+' Tik op het doel, of sleep de kaart ernaartoe.';
+  if(c.deployAnywhere) return '<b>'+c.name+'</b> · '+k.label+' \u2014 '+k.desc+' Tik waar ze landen!';
+  return '<b>'+c.name+'</b> · '+k.label+' \u2014 '+k.desc+' Tik op jouw helft, of sleep de kaart het veld op.';
 }
 function markSelectedCard(){
   cardEls.forEach(function(el,i){
@@ -15910,7 +16170,7 @@ function dragMove(ev){
       selected=aimDrag.key; selectedGeneral=null;
       markSelectedCard(); updateHUD(true);
       var c=CARDS[G.hand[selected]];
-      showChip(c.name+' \u00b7 '+c.cost, G.fuel<c.cost, ev.clientX, ev.clientY);
+      showChip(cardInfo(G.hand[selected]).name+' \u00b7 '+cardKind(G.hand[selected]).label+' \u00b7 '+c.cost, G.fuel<c.cost, ev.clientX, ev.clientY);
       buzz(10);
     } else {
       var ab=ABILITIES[aimDrag.key];
@@ -16418,9 +16678,9 @@ function renderMenuDeck(){
   slots.innerHTML=PROFILE.deck.map(function(type,idx){
     var c=cardInfo(type), lvl=PROFILE.levels[type];
     return '<button type="button" class="slot artTier'+artTier(lvl)+
-      '" aria-label="Deckplek '+(idx+1)+': '+c.name+' level '+lvl+'. Tik om te wisselen.">'+
-      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
-      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '" aria-label="Deckplek '+(idx+1)+': '+c.name+', '+cardKind(type).label+', level '+lvl+'. Tik om te wisselen.">'+
+      '<span class="artWrap"><canvas width="160" height="84" aria-hidden="true"></canvas>'+kindBadgeHTML(type)+'</span>'+
+      '<span class="sn">'+(c.short||c.name)+'</span><span class="sk">'+cardKind(type).short+'</span>'+
       '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span></button>';
   }).join('');
   slots.querySelectorAll('.slot').forEach(function(el,idx){
@@ -16475,10 +16735,10 @@ function renderQuickDeck(){
       (quickBench?' swapTarget':'')+
       (quickSlot===idx?' selectedSlot':'')+
       (quickSwappedIdx===idx?' slotPop':'')+
-      '" aria-label="Deckplek '+(idx+1)+': '+c.name+' level '+lvl+
+      '" aria-label="Deckplek '+(idx+1)+': '+c.name+', '+cardKind(type).label+', level '+lvl+
       (quickSlot===idx?', gekozen om te vervangen':'')+'">'+
-      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
-      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '<span class="artWrap"><canvas width="160" height="84" aria-hidden="true"></canvas>'+kindBadgeHTML(type)+'</span>'+
+      '<span class="sn">'+(c.short||c.name)+'</span>'+kindLineHTML(type)+
       '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span></button>';
   }).join('');
   slots.querySelectorAll('.slot').forEach(function(el,idx){
@@ -16507,9 +16767,9 @@ function renderQuickDeck(){
     var c=cardInfo(type), lvl=PROFILE.levels[type];
     return '<button type="button" class="benchCard artTier'+artTier(lvl)+
       (quickBench===type?' selectedBench':'')+'" data-bench="'+type+
-      '" aria-label="Zet '+c.name+' level '+lvl+' in je deck">'+
-      '<canvas width="160" height="84" aria-hidden="true"></canvas>'+
-      '<span class="sn">'+(c.short||c.name)+'</span>'+
+      '" aria-label="Zet '+c.name+', '+cardKind(type).label+', level '+lvl+' in je deck">'+
+      '<span class="artWrap"><canvas width="160" height="84" aria-hidden="true"></canvas>'+kindBadgeHTML(type)+'</span>'+
+      '<span class="sn">'+(c.short||c.name)+'</span>'+kindLineHTML(type)+
       '<span class="sl">Lv '+lvl+(lvl>=10?' ★★':lvl>=5?' ★':'')+' · '+c.cost+'</span>'+
       '<span class="bplus">+ In deck</span></button>';
   }).join('');
@@ -16907,7 +17167,7 @@ function renderDeckList(){
   el.innerHTML=PROFILE.deck.map(function(t){
     var c=cardInfo(t);
     var ev=activeEvolutions(t,PROFILE.levels[t]);
-    return '<li><span class="cost">'+c.cost+'</span><span><b>'+c.name+'</b> <small style="display:inline;color:var(--brass2);font-weight:700;">Lv '+PROFILE.levels[t]+(PROFILE.levels[t]>=10?' ★★':PROFILE.levels[t]>=5?' ★':'')+'</small><small>'+(ev.length?ev.map(function(e){return e.name;}).join(' · '):c.role)+'</small></span></li>';
+    return '<li><span class="cost">'+c.cost+'</span><span class="kindIco" aria-hidden="true">'+kindIconSVG(t)+'</span><span><b>'+c.name+'</b> <small style="display:inline;color:var(--brass2);font-weight:700;">Lv '+PROFILE.levels[t]+(PROFILE.levels[t]>=10?' ★★':PROFILE.levels[t]>=5?' ★':'')+'</small><small>'+cardKind(t).label+' — '+cardKind(t).desc+(ev.length?' Evolutie: '+ev.map(function(e){return e.name;}).join(' · '):'')+'</small></span></li>';
   }).join('');
 }
 
