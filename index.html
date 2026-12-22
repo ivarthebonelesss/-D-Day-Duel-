@@ -3846,6 +3846,112 @@
     #startOverlay .walletRow{ display:none; }
   }
 
+  /* ===== Generaalskeuze compact op één scherm =====
+     Eén bevestigknop en één terug/hoofdmenu-rij onderaan, geen
+     dubbele knoppen bovenaan. Alle kaarten even hoog (vaste
+     statusregel), zodat er geen lege ruimte in de andere kaarten
+     ontstaat en de onderkant nooit afgesneden wordt. */
+  #generalOverlay{
+    padding:calc(max(env(safe-area-inset-top,0px),var(--top-padding,0px)) + 8px)
+            max(10px,env(safe-area-inset-right,0px))
+            calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 8px)
+            max(10px,env(safe-area-inset-left,0px));
+  }
+  #generalOverlay .generalCard{
+    display:flex; flex-direction:column; align-items:stretch; gap:8px;
+    width:min(620px,100%); max-height:100%; margin:auto;
+    padding:12px; overflow-y:auto; overflow-x:hidden;
+  }
+  #generalOverlay .generalTop{ min-height:26px; }
+  #generalOverlay .generalCoins{ padding:3px 10px; font-size:13px; }
+  #generalOverlay h2{ margin:0; font-size:clamp(25px,6.8vw,34px); line-height:1.05; }
+  #generalOverlay .generalIntro{
+    display:block; margin:0 auto !important; max-width:none;
+    font-size:12.5px; line-height:1.3; color:#d8d2ba;
+  }
+  #generalOverlay .generalChoices{ margin:0; gap:7px; align-items:stretch; }
+  #generalOverlay .generalChoice{ padding:8px 6px 8px; border-radius:13px; }
+  #generalOverlay .generalPick img{
+    width:min(118px,100%); aspect-ratio:1/1.02; object-position:50% 14%;
+    border-radius:10px;
+  }
+  #generalOverlay .generalName{
+    min-height:2.24em; margin-top:6px; font-size:13.5px; line-height:1.12;
+  }
+  #generalOverlay .generalStars{ min-height:0; font-size:12px; line-height:1.25; }
+  #generalOverlay .generalLevel{ font-size:10px; line-height:1.25; }
+  #generalOverlay .generalAbility{ margin-top:6px; padding-top:6px; }
+  #generalOverlay .generalAbility b{
+    display:flex; align-items:center; justify-content:center;
+    min-height:2.2em; font-size:11px; line-height:1.1;
+  }
+  /* één vaste statusregel in elke kaart: geselecteerd, speelt nu,
+     of leeg — zo blijven alle kaarten precies even hoog */
+  #generalOverlay .generalStatus{
+    display:inline-flex; align-items:center; justify-content:center;
+    max-width:100%; min-height:22px; margin-top:7px; padding:2px 8px; border-radius:999px;
+    font-size:9.5px; font-weight:800; letter-spacing:.04em;
+    text-transform:uppercase; line-height:1.15; white-space:nowrap;
+  }
+  #generalOverlay .generalStatus.sel{
+    color:#fffbe8; background:linear-gradient(180deg,#7fae4c,#4f7a2a);
+    border:1.5px solid #cfe0a8;
+  }
+  #generalOverlay .generalStatus.cur{
+    color:#2a1e08; background:linear-gradient(180deg,#f4cd76,#d9a441);
+    border:1.5px solid #ffe9a8;
+  }
+  #generalOverlay .generalStatus.empty{ visibility:hidden; }
+  #generalOverlay .generalUpgradeBtn{
+    margin-top:7px; min-height:42px; padding:5px 4px; font-size:11.5px;
+  }
+  #generalOverlay .generalFoot{ margin:0; gap:8px; }
+  #generalOverlay .generalFoot .confirmBtn{
+    flex:1 1 100%; min-height:52px; margin:0; padding:8px 12px; font-size:16px;
+  }
+  #generalOverlay .generalFoot .backBtn{
+    flex:1 1 0; min-height:44px; padding:7px 8px; font-size:14px;
+  }
+  @media (max-width:460px){
+    #generalOverlay .generalCard{ padding:11px 10px; gap:7px; }
+    #generalOverlay .generalName{ font-size:12.5px; }
+    #generalOverlay .generalAbility b{ font-size:10px; }
+    #generalOverlay .generalAbility span,
+    #generalOverlay .generalEffect{ display:none; }
+    #generalOverlay .generalUpgradeBtn{ font-size:10.5px; }
+    #generalOverlay .generalFoot .confirmBtn{ font-size:15.5px; }
+  }
+  /* kort scherm: foto's en knoppen kleiner, alles blijft in beeld */
+  @media (max-height:740px){
+    #generalOverlay .generalPick img{ width:min(88px,100%); }
+    #generalOverlay h2{ font-size:clamp(23px,6vw,30px); }
+    #generalOverlay .generalAbility span,
+    #generalOverlay .generalEffect{ display:none; }
+    #generalOverlay .generalFoot .confirmBtn{ min-height:48px; }
+    #generalOverlay .generalFoot .backBtn{ min-height:42px; }
+  }
+  @media (max-height:620px){
+    #generalOverlay .generalCard{ gap:6px; padding:10px; }
+    #generalOverlay .generalIntro{ display:none; }
+    #generalOverlay .generalPick img{ width:min(64px,100%); }
+    #generalOverlay .generalAbility{ display:none; }
+    #generalOverlay .generalUpgradeBtn{ min-height:40px; }
+  }
+  /* liggend: bevestigen en terug op één rij, kaarten extra compact */
+  @media (orientation:landscape) and (max-height:560px){
+    #generalOverlay .generalCard{ gap:5px; padding:9px 12px; }
+    #generalOverlay .generalTop{ min-height:22px; }
+    #generalOverlay h2{ font-size:23px; }
+    #generalOverlay .generalPick img{ width:min(54px,100%); }
+    #generalOverlay .generalName{ min-height:0; margin-top:4px; font-size:12px; }
+    #generalOverlay .generalStars{ display:none; }
+    #generalOverlay .generalStatus{ min-height:20px; margin-top:5px; }
+    #generalOverlay .generalUpgradeBtn{ margin-top:5px; min-height:38px; }
+    #generalOverlay .generalFoot{ flex-wrap:nowrap; }
+    #generalOverlay .generalFoot .confirmBtn{ flex:2 1 0; min-height:44px; font-size:14.5px; }
+    #generalOverlay .generalFoot .backBtn{ flex:1 1 0; min-height:44px; }
+  }
+
 </style>
 </head>
 <body>
@@ -4289,9 +4395,6 @@
 </div>
 <div class="modalOverlay" id="factionOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="factionTitle">
   <div class="modalCard factionCard">
-    <div class="choiceTop"><div class="backBar">
-      <button type="button" class="backBtn primaryBack" id="factionBackTop" aria-label="Terug naar het hoofdmenu zonder een kant te kiezen">&#8592; Terug naar hoofdmenu</button>
-    </div></div>
     <div class="kicker">Kies je kant · Tweede Wereldoorlog</div>
     <h2 id="factionTitle">Aan welke kant <span class="accent">vecht je?</span></h2>
     <p>Speel als <b>Geallieerden</b> met de twee nieuwe generaals, als <b>Duitsers</b> met General Ivar von Adler en de NSB-generaals Jay Stahl en Rob Blitz, of als <b>Russen</b> met Generaal Mikhail, Lexxxus en Johnny Volkov in de sneeuw van het Oostfront.</p>
@@ -4324,25 +4427,17 @@
 
 <div class="modalOverlay" id="generalOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="generalTitle">
   <div class="modalCard factionCard generalCard">
-    <div class="choiceTop">
-      <div class="backBar">
-        <button type="button" class="backBtn primaryBack" id="generalBackTop" aria-label="Terug naar de kantkeuze zonder een generaal te kiezen">&#8592; Terug: kant kiezen</button>
-        <button type="button" class="backBtn" id="generalMenuTop">Hoofdmenu</button>
-      </div>
-      <button type="button" class="confirmBtn" id="generalConfirmTop">&#9654; Bevestig: speel als deze generaal</button>
-    </div>
     <div class="generalTop">
       <div class="kicker" id="generalKicker">Kies je generaal</div>
       <span class="generalCoins" id="generalCoins" title="Jouw munten"><span class="coinDot">M</span><span class="coinAmt">200</span></span>
     </div>
     <h2 id="generalTitle">Wie voert <span class="accent">het bevel?</span></h2>
-    <p class="generalIntro" id="generalIntro">Kies als welke generaal je speelt. Elke generaal heeft een eigen speciale vaardigheid en een eigen upgradelevel.</p>
+    <p class="generalIntro" id="generalIntro">Tik op een generaal om hem te selecteren, bevestig daarna onderaan.</p>
     <div class="generalChoices" id="generalChoices"></div>
-    <p class="factionNote">Tik eerst op een generaal om hem te <b>selecteren</b> — hij wordt dan duidelijk gemarkeerd. Pas als je op de groene <b>Bevestig</b>-knop tikt, speel je echt als hem. Upgraden kan apart per generaal met munten; je keuze en levels worden automatisch opgeslagen.</p>
     <div class="generalFoot">
       <button type="button" class="confirmBtn" id="generalConfirmBtn">&#9654; Bevestig: speel als deze generaal</button>
-      <button type="button" class="backBtn primaryBack" id="generalBackBtn">&#8592; Terug: kant kiezen</button>
-      <button type="button" class="backBtn" id="generalMenuBtn">Naar hoofdmenu</button>
+      <button type="button" class="backBtn primaryBack" id="generalBackBtn" aria-label="Terug naar de kantkeuze zonder een generaal te kiezen">&#8592; Kant kiezen</button>
+      <button type="button" class="backBtn" id="generalMenuBtn" aria-label="Terug naar het hoofdmenu zonder een generaal te kiezen">Hoofdmenu</button>
     </div>
   </div>
 </div>
@@ -13958,15 +14053,13 @@ function renderGeneralChoice(){
   var kicker=document.getElementById('generalKicker');
   if(kicker) kicker.textContent='Kies je generaal \u00b7 '+factionName;
   var intro=document.getElementById('generalIntro');
-  if(intro) intro.innerHTML='Je speelt als <b>'+factionName+'</b>. Tik eerst op een generaal om hem te <b>selecteren</b>, tik daarna op de groene <b>Bevestig</b>-knop om echt als hem te spelen. Met <b>\u2190 Terug</b> ga je terug zonder te kiezen.';
+  if(intro) intro.innerHTML='Tik op een generaal om hem te <b>selecteren</b>, bevestig daarna onderaan.';
   var coins=document.querySelector('#generalCoins .coinAmt');
   if(coins) coins.textContent=PROFILE.coins;
   var pend=generalById(pendingGeneralId) || cur;
   pendingGeneralId=pend.id;
-  ['generalConfirmTop','generalConfirmBtn'].forEach(function(id){
-    var b=document.getElementById(id);
-    if(b) b.textContent='\u25B6 Bevestig: speel als '+pend.name;
-  });
+  var confirmBtn=document.getElementById('generalConfirmBtn');
+  if(confirmBtn) confirmBtn.textContent='\u25B6 Bevestig: speel als '+pend.name;
   var box=document.getElementById('generalChoices');
   if(!box) return;
   box.style.gridTemplateColumns='repeat('+gens.length+',minmax(0,1fr))';
@@ -13992,8 +14085,9 @@ function renderGeneralChoice(){
         '<span class="generalLevel">Level '+lvl+' / 5</span>'+
         '<span class="generalAbility"><b>'+def.name+'</b><span>'+def.desc+'</span>'+
         '<span class="generalEffect">'+def.effect+'</span></span>'+
-        (isPend?'<span class="generalSelTag">\u2713 Geselecteerd</span>':'')+
-        (isCur?'<span class="generalCurTag">Nu aan het spelen</span>':'')+
+        (isPend?'<span class="generalStatus sel">\u2713 Geselecteerd</span>'
+          :isCur?'<span class="generalStatus cur">Speelt nu</span>'
+          :'<span class="generalStatus empty" aria-hidden="true">\u00a0</span>')+
       '</button>'+upBtn+'</div>';
   }).join('');
 }
@@ -15849,16 +15943,12 @@ document.getElementById('generalChoices').addEventListener('click',function(ev){
     if(nb2) try{ nb2.focus({preventScroll:true}); }catch(e){}
   }
 });
-['generalBackBtn','generalBackTop'].forEach(function(id){
-  document.getElementById(id).addEventListener('click',backToFactionChoice);
-});
-['generalMenuBtn','generalMenuTop','factionBackBtn','factionBackTop'].forEach(function(id){
+document.getElementById('generalBackBtn').addEventListener('click',backToFactionChoice);
+['generalMenuBtn','factionBackBtn'].forEach(function(id){
   document.getElementById(id).addEventListener('click',backToMainMenu);
 });
-['generalConfirmBtn','generalConfirmTop'].forEach(function(id){
-  document.getElementById(id).addEventListener('click',function(){
-    if(pendingGeneralId) chooseGeneral(pendingGeneralId);
-  });
+document.getElementById('generalConfirmBtn').addEventListener('click',function(){
+  if(pendingGeneralId) chooseGeneral(pendingGeneralId);
 });
 document.getElementById('generalSwitchBtn').addEventListener('click',function(){
   ensureAudio(); beep(660,0.06,'triangle',0.04); buzz(15);
