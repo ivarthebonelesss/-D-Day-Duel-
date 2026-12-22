@@ -3952,6 +3952,179 @@
     #generalOverlay .generalFoot .backBtn{ flex:1 1 0; min-height:44px; }
   }
 
+  /* ================= Generaals-uiterlijk per level + evolutie =================
+     Het gezicht blijft altijd hetzelfde portret; wat groeit is de
+     versiering eromheen en erop (onder het gezicht): meer medailles
+     op de borst, sterren op de epauletten, rijkere rand en gloed.
+     Level 1 eenvoudig en mat, 2 brons, 3 zilver, 4 goud en level 5
+     is de EVOLUTIE: stralend goud met kroon, hoekornamenten en een
+     lichtveeg over het portret. Zichtbaar in generaalskeuze, menu,
+     HUD, campagne, collectie, historie en eindscherm. */
+  .genPortrait{ position:relative; display:inline-flex; flex:0 0 auto;
+    line-height:0; border-radius:11px; font-size:10px; }
+  .genPortrait>img{ display:block; }
+  .genPortrait[hidden]{ display:none !important; }
+  #generalOverlay .genPortrait{ font-size:12px; max-width:100%; }
+  #generalOverlay .genPortrait>img{ width:100%; }
+  #startOverlay .genPortrait{ font-size:5.5px; }
+  .endPortrait .genPortrait{ font-size:11px; }
+  .commanderStrip .genPortrait{ font-size:7.5px; }
+  .steunUpBox .genPortrait,.rankCard .genPortrait,.personCard .genPortrait{ font-size:8px; }
+  .genDecor{ position:absolute; inset:0; pointer-events:none; z-index:3;
+    border-radius:inherit; overflow:visible; }
+  /* epauletten met sterren op de schouders (onder het gezicht) */
+  .genEpaulette{ position:absolute; bottom:15%; width:34%; height:1.05em;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.72em; letter-spacing:.08em; line-height:1; color:#e8dfc2;
+    background:linear-gradient(180deg,#4a4a38,#2c2c20);
+    border:1px solid rgba(0,0,0,.65); border-radius:.35em;
+    box-shadow:0 .18em .35em rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22);
+    text-shadow:0 1px 1px #000; white-space:nowrap; overflow:hidden; }
+  .genEpaulette.left{ left:-3%; transform:rotate(-7deg); }
+  .genEpaulette.right{ right:-3%; transform:rotate(7deg); }
+  .genLook-lv2 .genEpaulette{ background:linear-gradient(180deg,#7a5a34,#4a351c); color:#ffe2b0; }
+  .genLook-lv3 .genEpaulette{ background:linear-gradient(180deg,#8f8f86,#55554c); color:#fff6d8; }
+  .genLook-lv4 .genEpaulette{ background:linear-gradient(180deg,#c99b3f,#7a5a16); color:#fff3c8;
+    border-color:#5d430c; }
+  .genLook-lv5 .genEpaulette{ background:linear-gradient(180deg,#ffe9a8,#d9a441 60%,#9a6d1c);
+    color:#4a3205; border-color:#7a5510; text-shadow:0 1px 0 rgba(255,255,255,.55);
+    box-shadow:0 .18em .4em rgba(0,0,0,.5), 0 0 .8em rgba(255,205,90,.75); }
+  /* medaillelint onderaan op de borst: eentje per level */
+  .genMedals{ position:absolute; left:50%; bottom:3.5%; transform:translateX(-50%);
+    display:flex; align-items:flex-end; gap:.28em; max-width:94%; }
+  .genMedals i{ position:relative; display:block; width:1.05em; height:1.05em;
+    flex:0 1 auto; border-radius:50%;
+    box-shadow:0 .15em .3em rgba(0,0,0,.6), inset 0 1px 1px rgba(255,255,255,.65); }
+  .genMedals i::before{ content:""; position:absolute; left:22%; right:22%;
+    top:-.62em; height:.68em; border-radius:.12em .12em 0 0;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.35); }
+  .genMedals i::after{ content:"★"; position:absolute; inset:0; display:grid;
+    place-items:center; font-size:.62em; line-height:1; color:rgba(40,26,4,.75); }
+  .genMedals .m1{ background:radial-gradient(circle at 35% 30%,#e0aa72,#8a5a2b 75%); }
+  .genMedals .m1::before{ background:repeating-linear-gradient(90deg,#7a2e22 0 .22em,#e8dfc2 .22em .44em); }
+  .genMedals .m2{ background:radial-gradient(circle at 35% 30%,#f2f2ea,#9a9a8e 75%); }
+  .genMedals .m2::before{ background:repeating-linear-gradient(90deg,#2e4a6b 0 .22em,#e8dfc2 .22em .44em); }
+  .genMedals .m3{ background:radial-gradient(circle at 35% 30%,#ffe9a8,#c99b3f 78%); }
+  .genMedals .m3::before{ background:repeating-linear-gradient(90deg,#3f5a2a 0 .22em,#f4cd76 .22em .44em); }
+  .genMedals .m4{ background:radial-gradient(circle at 35% 30%,#fff3c8,#d9a441 78%); }
+  .genMedals .m4::before{ background:repeating-linear-gradient(90deg,#6b1f1f 0 .22em,#f4cd76 .22em .44em); }
+  .genMedals .m5{ width:1.45em; height:1.45em;
+    background:radial-gradient(circle at 35% 28%,#fffbe8,#ffd968 55%,#b9822a 92%);
+    box-shadow:0 .15em .35em rgba(0,0,0,.6), 0 0 .9em rgba(255,214,100,.95),
+      inset 0 1px 2px rgba(255,255,255,.9); }
+  .genMedals .m5::before{ background:repeating-linear-gradient(90deg,#8a6d1c 0 .24em,#fff3c8 .24em .48em); }
+  .genMedals .m5::after{ font-size:.85em; color:#6b4a08; }
+  /* gouden galonlijn onderaan vanaf level 3 */
+  .genBraid{ position:absolute; left:6%; right:6%; bottom:12.5%; height:.34em;
+    border-radius:999px; opacity:0;
+    background:repeating-linear-gradient(45deg,#f4cd76 0 .4em,#9a6d1c .4em .8em);
+    box-shadow:0 1px 2px rgba(0,0,0,.55); }
+  .genLook-lv3 .genBraid{ opacity:.75; }
+  .genLook-lv4 .genBraid,.genLook-lv5 .genBraid{ opacity:1; }
+  /* hoekornamenten vanaf level 4, kroon bij de evolutie */
+  .genCorner{ position:absolute; width:1.7em; height:1.7em; opacity:0;
+    border:0 solid #ffe9a8; filter:drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+  .genCorner.tl{ top:-.35em; left:-.35em; border-top-width:.34em; border-left-width:.34em;
+    border-top-left-radius:.8em; }
+  .genCorner.tr{ top:-.35em; right:-.35em; border-top-width:.34em; border-right-width:.34em;
+    border-top-right-radius:.8em; }
+  .genCorner.bl{ bottom:-.35em; left:-.35em; border-bottom-width:.34em; border-left-width:.34em;
+    border-bottom-left-radius:.8em; }
+  .genCorner.br{ bottom:-.35em; right:-.35em; border-bottom-width:.34em; border-right-width:.34em;
+    border-bottom-right-radius:.8em; }
+  .genLook-lv4 .genCorner{ opacity:.9; }
+  .genLook-lv5 .genCorner{ opacity:1; border-color:#ffd968; }
+  .genCrown{ position:absolute; top:-1.15em; left:50%; transform:translateX(-50%);
+    width:2.1em; height:2.1em; display:grid; place-items:center; border-radius:50%;
+    font-size:1.25em; line-height:1; color:#5d430c;
+    background:radial-gradient(circle at 35% 28%,#fffbe8,#ffd968 58%,#b9822a 95%);
+    border:.14em solid #fff3c8;
+    box-shadow:0 .2em .45em rgba(0,0,0,.6), 0 0 1em rgba(255,214,100,.95);
+    text-shadow:0 1px 0 rgba(255,255,255,.6); }
+  /* rand, filter en gloed per level (portret én losse HUD-avatars) */
+  .genLook-lv1>img,img.genLook-lv1{ border-color:#7d7050 !important;
+    filter:saturate(.8) brightness(.93);
+    box-shadow:0 3px 9px rgba(0,0,0,.55) !important; }
+  .genLook-lv2>img,img.genLook-lv2{ border-color:#b08d57 !important;
+    filter:saturate(.95) brightness(.98);
+    box-shadow:0 3px 9px rgba(0,0,0,.55), 0 0 6px rgba(176,141,87,.45) !important; }
+  .genLook-lv3>img,img.genLook-lv3{ border-color:#d8c58a !important;
+    filter:saturate(1.03) brightness(1.02);
+    box-shadow:0 3px 10px rgba(0,0,0,.55), 0 0 10px rgba(216,197,138,.55) !important; }
+  .genLook-lv4>img,img.genLook-lv4{ border-color:#eec26a !important;
+    filter:saturate(1.08) brightness(1.05) contrast(1.03);
+    box-shadow:0 3px 10px rgba(0,0,0,.55), 0 0 0 2px rgba(122,85,16,.85),
+      0 0 16px rgba(238,194,106,.7) !important; }
+  .genLook-lv5>img,img.genLook-lv5{ border-color:#ffe9a8 !important;
+    filter:saturate(1.14) brightness(1.08) contrast(1.05);
+    box-shadow:0 4px 12px rgba(0,0,0,.55), 0 0 0 2px #b9822a,
+      0 0 22px rgba(255,214,100,.9) !important;
+    animation:genEvoGlow 1.8s ease-in-out infinite alternate; }
+  @keyframes genEvoGlow{
+    from{ box-shadow:0 4px 12px rgba(0,0,0,.55), 0 0 0 2px #b9822a,
+      0 0 14px rgba(255,214,100,.65); }
+    to{ box-shadow:0 4px 12px rgba(0,0,0,.55), 0 0 0 2px #ffd968,
+      0 0 30px rgba(255,224,130,1); } }
+  /* lichtveeg over het evolutieportret */
+  .genLook-lv5 .genDecor::after{ content:""; position:absolute; inset:0;
+    border-radius:inherit; overflow:hidden; pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,240,190,.34) 48%,
+      rgba(255,255,255,.5) 52%,transparent 68%);
+    background-size:260% 100%; animation:genEvoShine 2.8s ease-in-out infinite; }
+  @keyframes genEvoShine{ 0%{ background-position:120% 0; } 55%,100%{ background-position:-60% 0; } }
+  /* kaarten en knoppen groeien mee */
+  .generalChoice.genLook-lv3{ border-color:#d8c58a; }
+  .generalChoice.genLook-lv4{ border-color:#eec26a;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 0 18px rgba(238,194,106,.45); }
+  .generalChoice.genLook-lv5{
+    background:radial-gradient(120% 90% at 50% 0%,rgba(255,214,100,.38),transparent 60%),
+      linear-gradient(180deg,#5d4a1e,#33270d);
+    border-color:#ffe9a8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 0 26px rgba(255,214,100,.65); }
+  .generalChoice.genLook-lv5 .generalName{ color:#ffe9a8; }
+  .generalChoice.genLook-lv5 .generalStars{ color:#ffd968; text-shadow:0 0 8px rgba(255,214,100,.9); }
+  .commanderCard.genLook-lv4,.bondgenootCard.genLook-lv4{ border-color:#eec26a;
+    box-shadow:0 14px 30px rgba(0,0,0,.55), 0 0 16px rgba(238,194,106,.5); }
+  .commanderCard.genLook-lv5,.bondgenootCard.genLook-lv5{ border-color:#ffe9a8;
+    background:radial-gradient(120% 100% at 50% 0%,rgba(255,214,100,.34),transparent 62%),
+      linear-gradient(180deg,rgba(93,74,30,.96),rgba(42,32,12,.96));
+    box-shadow:0 14px 30px rgba(0,0,0,.55), 0 0 24px rgba(255,214,100,.7); }
+  .steunBtn.genLook-lv4{ border-color:#eec26a; }
+  .steunBtn.genLook-lv5{ border-color:#ffe9a8; color:#fff3c8;
+    background:linear-gradient(180deg,#8a6d2f,#5d4a1e 62%,#3d2f10);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 5px 12px rgba(0,0,0,.45),
+      0 0 18px rgba(255,214,100,.75); }
+  .steunUpBox.genLook-lv5,.rankCard.genLook-lv5{ border-color:#ffe9a8;
+    box-shadow:0 12px 26px rgba(0,0,0,.45), 0 0 22px rgba(255,214,100,.6); }
+  .genEvoBadge{ display:inline-flex; align-items:center; gap:5px; margin-top:2px;
+    padding:2px 10px; border-radius:999px; font-family:"Oswald",sans-serif;
+    font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:#4a3205; background:linear-gradient(180deg,#fff3c8,#ffd968 60%,#d9a441);
+    border:1.5px solid #fffbe8; box-shadow:0 0 14px rgba(255,214,100,.8);
+    line-height:1.3; }
+  .genEvoBadge[hidden]{ display:none; }
+  /* upgrade-moment: portret popt met een gouden flits */
+  @keyframes genUpgradePop{
+    0%{ transform:scale(.94); filter:brightness(1.9) saturate(1.4); }
+    45%{ transform:scale(1.06); filter:brightness(1.35); }
+    100%{ transform:scale(1); filter:none; } }
+  .genUpgraded .genPortrait{ animation:genUpgradePop .85s ease-out; }
+  /* combo-kans: handkaarten gloeien goud */
+  @keyframes comboPulse{
+    from{ box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 6px 14px rgba(0,0,0,.45),
+      0 0 8px rgba(255,190,70,.55); }
+    to{ box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 6px 14px rgba(0,0,0,.45),
+      0 0 20px rgba(255,205,90,.95); } }
+  .card.comboReady{ border-color:#ffd968; animation:comboPulse .55s ease-in-out infinite alternate; }
+  .card{ transition:transform .07s ease, border-color .07s ease, box-shadow .07s ease; }
+  /* laatste minuut: brandstofbalk gloeit */
+  #fuelRow.doubleFuel #fuelLabel{ color:#ffd968; text-shadow:0 0 10px rgba(255,190,70,.85); }
+  #fuelRow.doubleFuel .pip{ box-shadow:0 0 8px rgba(255,170,60,.65); }
+  @media (prefers-reduced-motion:reduce){
+    .genLook-lv5>img,img.genLook-lv5,.genLook-lv5 .genDecor::after,
+    .genUpgraded .genPortrait,.card.comboReady{ animation:none; }
+  }
+
 </style>
 </head>
 <body>
@@ -3961,7 +4134,7 @@
     <p id="asideMission">Normandië, 1944. Aan de overkant van de rivier staan twee bunkers en een hoofdkwartier van de vijand, verstopt tussen de heggen van de bocage. Verover ze voordat de tijd om is — of sloop het hoofdkwartier voor een directe overwinning.</p>
     <ul>
       <li><b>Sleep een kaart</b> het veld op, of kies een kaart en tik daarna op jouw helft om je voertuigen in te zetten.</li>
-      <li><b>Brandstof</b> vult vanzelf bij. In de laatste minuut gaat dat twee keer zo snel.</li>
+      <li><b>Brandstof</b> vult vanzelf bij. In de <b>laatste minuut dubbel zo snel</b> — voor jou én de vijand. Speel twee kaarten snel achter elkaar voor een <b>combo-bonus van +10% schade</b>.</li>
       <li><b>Verdedig</b> met bazooka's en mortieren, <b>val aan</b> achter een zware tank.</li>
       <li>Een <b>luchtaanval</b> mag je overal op het veld neerleggen.</li>
     </ul>
@@ -4041,7 +4214,7 @@
           </div>
           <div class="commanderRow">
           <button type="button" class="commanderCard" id="commanderCard" aria-label="Generaal Onbekend, jouw bevelhebber. Tik voor een nieuw bevel.">
-            <img decoding="async" class="ivarAvatar" id="commanderImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="78" height="96" />
+            <span class="genPortrait" id="commanderPortrait"><img decoding="async" class="ivarAvatar" id="commanderImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="78" height="96" /></span>
             <span class="cbody">
               <span class="crank" id="commanderRank">Bevelhebber van het leger<span class="cstars" aria-hidden="true">★★★★</span></span>
               <span class="cname"><span id="commanderName">Generaal Onbekend</span> <span class="flagIcon" id="commanderFlag" data-flag="nl" title="Nederland"></span></span>
@@ -4050,7 +4223,7 @@
             </span>
           </button>
           <button type="button" class="bondgenootCard" id="bondgenootCard" aria-label="Generaal Geheim, jouw bondgenoot. Tik voor zijn aanmoediging.">
-            <span class="bondgenootDuo"><img decoding="async" class="bondgenootAvatar" id="bondgenootImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw2.jpg" alt="Silhouet van de tweede nieuwe geallieerde generaal in WO2-uniform" width="54" height="66" /><img decoding="async" class="bondgenootAvatar" id="bondgenootImg2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-rob.jpg" alt="Generaalsportret van General Rob Blitz in zwart NSB-uniform" width="54" height="66" hidden /></span>
+            <span class="bondgenootDuo"><span class="genPortrait" id="bondgenootPortrait"><img decoding="async" class="bondgenootAvatar" id="bondgenootImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw2.jpg" alt="Silhouet van de tweede nieuwe geallieerde generaal in WO2-uniform" width="54" height="66" /></span><span class="genPortrait" id="bondgenootPortrait2"><img decoding="async" class="bondgenootAvatar" id="bondgenootImg2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-rob.jpg" alt="Generaalsportret van General Rob Blitz in zwart NSB-uniform" width="54" height="66" hidden /></span></span>
             <span class="dbody">
               <span class="drank" id="bondgenootRank">Bondgenoot ★★★</span>
               <span class="dname" id="bondgenootName">Gen. Geheim</span>
@@ -4166,8 +4339,9 @@
           <div class="endLeft">
           <div class="kicker" id="endKicker">Einde van de strijd</div>
           <div class="endPortrait">
-            <img decoding="async" class="ivarAvatar" id="endPortraitImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="96" height="118" />
-            <span class="epName"><span id="endPortraitName">Generaal Onbekend</span> <span class="cstars" aria-hidden="true">★★★★</span></span>
+            <span class="genPortrait" id="endPortraitWrap"><img decoding="async" class="ivarAvatar" id="endPortraitImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="96" height="118" /></span>
+            <span class="epName"><span id="endPortraitName">Generaal Onbekend</span> <span class="cstars" id="endPortraitStars" aria-hidden="true">★☆☆☆☆</span></span>
+            <span class="genEvoBadge" id="endEvoBadge" hidden>★ Evolutie · gouden generaal ★</span>
             <span class="allyLine" id="endAllyLine"><img decoding="async" id="endAllyImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw2-avatar.jpg" alt="" width="34" height="34" /><img decoding="async" class="endAllyImg2" id="endAllyImg2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-rob-avatar.jpg" alt="" width="34" height="34" hidden /><span id="endAllyText">met Generaal Geheim aan je zijde</span></span>
           </div>
           <h1 id="endTitle">Overwinning!</h1>
@@ -4192,11 +4366,11 @@
           <div class="panelHead"><h2>De <span class="accent">campagne</span></h2><button class="closeBtn" id="campaignClose">&#8592; Terug</button></div>
           <div class="panelScroll">
           <div class="commanderStrip">
-            <img decoding="async" class="ivarAvatar" id="campaignImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="58" height="72" />
-            <img decoding="async" class="ivarAvatar" id="campaignNieuw2Img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw2.jpg" alt="Silhouet van de tweede nieuwe geallieerde generaal in WO2-uniform" width="58" height="72" />
-            <img decoding="async" class="ivarAvatar" id="campaignRobImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-rob.jpg" alt="Generaalsportret van General Rob Blitz in zwart NSB-uniform" width="58" height="72" hidden />
+            <span class="genPortrait" id="campaignPortrait"><img decoding="async" class="ivarAvatar" id="campaignImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw1.jpg" alt="Silhouet van de nieuwe geallieerde generaal in WO2-uniform" width="58" height="72" /></span>
+            <span class="genPortrait" id="campaignPortrait2"><img decoding="async" class="ivarAvatar" id="campaignNieuw2Img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-nieuw2.jpg" alt="Silhouet van de tweede nieuwe geallieerde generaal in WO2-uniform" width="58" height="72" /></span>
+            <span class="genPortrait" id="campaignPortrait3"><img decoding="async" class="ivarAvatar" id="campaignRobImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-embedded-src="img/generaal-rob.jpg" alt="Generaalsportret van General Rob Blitz in zwart NSB-uniform" width="58" height="72" hidden /></span>
             <div>
-              <h3><span id="campaignWho">Generaal Onbekend</span> <span class="cstars" aria-hidden="true">★★★★</span></h3>
+              <h3><span id="campaignWho">Generaal Onbekend</span> <span class="cstars" id="campaignStars" aria-hidden="true">★☆☆☆☆</span></h3>
               <p id="campaignWhoText">Jij voert het bevel over het geallieerde leger, van het strand van Normandië tot in Berlijn. Elke missie hieronder staat onder jouw commando.</p>
             </div>
           </div>
@@ -4690,6 +4864,7 @@ function upgradeGeneral(id){
   if(typeof checkMedals==='function') checkMedals();
   saveProfile();
   if(typeof updateSteunBtnLabel==='function') updateSteunBtnLabel();
+  if(typeof applyFactionUI==='function') applyFactionUI();
   if(typeof updateMenuInfo==='function') updateMenuInfo();
   return true;
 }
@@ -4697,46 +4872,115 @@ function generalAbilityDef(gen,lvl){
   gen=(gen&&gen.id)?gen:currentGeneral();
   lvl=Math.max(1,Math.min(5,Math.floor(lvl)||generalLevel(gen.id)));
   var base=STEUN_LEVELS[lvl-1];
-  var d={ id:gen.id, name:gen.ability.name, desc:gen.ability.desc, level:lvl,
-    cd:base.cd, cost:base.cost, fuel:0, meter:0, towerHeal:0, unitHeal:0, effect:'' };
+  var evo=lvl>=5; /* level 5 = evolutie: gouden look + extra sterke vaardigheid */
+  var d={ id:gen.id, name:gen.ability.name+(evo?' \u2605':''), desc:gen.ability.desc, level:lvl,
+    evo:evo, cd:base.cd, cost:base.cost, fuel:0, meter:0, towerHeal:0, unitHeal:0, effect:'' };
   if(gen.id==='onbekend'){
-    d.fuel=base.fuel; d.meter=base.meter; d.towerHeal=base.towerHeal; d.unitHeal=base.unitHeal;
+    d.fuel=base.fuel+(evo?1:0); d.meter=base.meter+(evo?5:0);
+    d.towerHeal=base.towerHeal+(evo?0.04:0); d.unitHeal=base.unitHeal+(evo?0.04:0);
     d.effect='+'+d.fuel+' brandstof \u00b7 stellingen +'+Math.round(d.towerHeal*100)+'% HP'+
       (d.unitHeal?' \u00b7 troepen +'+Math.round(d.unitHeal*100)+'% HP':'')+
       (d.meter?' \u00b7 meter +'+d.meter:'');
   } else if(gen.id==='geheim'){
-    d.fuel=lvl>=4?2:1; d.meter=10+5*(lvl-1); d.smokeDur=6+lvl; d.smokeR=54+6*lvl; d.cd=base.cd-4;
+    d.fuel=(lvl>=4?2:1)+(evo?1:0); d.meter=10+5*(lvl-1)+(evo?5:0); d.smokeDur=6+lvl+(evo?2:0); d.smokeR=54+6*lvl+(evo?8:0); d.cd=base.cd-4;
     d.effect='Rook '+d.smokeDur+' sec over je stellingen \u00b7 +'+d.fuel+' brandstof \u00b7 meter +'+d.meter;
   } else if(gen.id==='ivar'){
-    d.shells=4+lvl; d.shellDmg=52+13*lvl; d.splash=36; d.radius=62; d.cd=58-3*(lvl-1);
+    d.shells=4+lvl+(evo?1:0); d.shellDmg=52+13*lvl+(evo?8:0); d.splash=36+(evo?4:0); d.radius=62+(evo?6:0); d.cd=58-3*(lvl-1);
     d.effect=d.shells+' granaten \u00b7 '+d.shellDmg+' schade per granaat';
   } else if(gen.id==='jay'){
-    d.fuel=2+Math.ceil(lvl/2); d.meter=12+6*(lvl-1); d.towerHeal=0.04+0.02*lvl;
+    d.fuel=2+Math.ceil(lvl/2)+(evo?1:0); d.meter=12+6*(lvl-1)+(evo?10:0); d.towerHeal=0.04+0.02*lvl+(evo?0.04:0);
     d.effect='+'+d.fuel+' brandstof \u00b7 meter +'+d.meter+' \u00b7 stellingen +'+Math.round(d.towerHeal*100)+'% HP';
   } else if(gen.id==='rob'){
-    d.buffDur=6+lvl; d.speedMul=1.16+0.04*lvl; d.dmgMul=1.08+0.03*lvl; d.cd=52-3*(lvl-1);
+    d.buffDur=6+lvl+(evo?3:0); d.speedMul=1.16+0.04*lvl+(evo?0.04:0); d.dmgMul=1.08+0.03*lvl+(evo?0.04:0); d.cd=52-3*(lvl-1);
     d.effect='Troepen +'+Math.round((d.speedMul-1)*100)+'% snelheid en +'+
       Math.round((d.dmgMul-1)*100)+'% schade, '+d.buffDur+' sec';
   } else if(gen.id==='mikhail'){
-    d.shells=6+2*lvl; d.shellDmg=30+8*lvl; d.splash=31; d.radius=80; d.cd=58-3*(lvl-1);
+    d.shells=6+2*lvl+(evo?2:0); d.shellDmg=30+8*lvl+(evo?6:0); d.splash=31+(evo?4:0); d.radius=80+(evo?8:0); d.cd=58-3*(lvl-1);
     d.effect=d.shells+' Katjoesja-raketten \u00b7 '+d.shellDmg+' schade per raket';
   } else if(gen.id==='lexxxus'){
-    d.fuel=lvl>=3?2:1; d.meter=8+4*(lvl-1);
-    d.towerHeal=0.10+0.03*lvl; d.unitHeal=0.05+0.03*lvl;
-    d.frostDur=4+lvl; d.frostMul=0.72;
+    d.fuel=(lvl>=3?2:1)+(evo?1:0); d.meter=8+4*(lvl-1);
+    d.towerHeal=0.10+0.03*lvl+(evo?0.04:0); d.unitHeal=0.05+0.03*lvl+(evo?0.04:0);
+    d.frostDur=4+lvl+(evo?2:0); d.frostMul=evo?0.62:0.72;
     d.effect='Stellingen +'+Math.round(d.towerHeal*100)+'% en troepen +'+
       Math.round(d.unitHeal*100)+'% HP \u00b7 vijand vertraagd '+d.frostDur+' sec';
   } else if(gen.id==='johnny'){
     d.cd=60-3*(lvl-1);
-    d.reinforcements=lvl>=5?'Infanterie + bazooka-team + commando'
+    d.reinforcements=lvl>=5?'Infanterie + bazooka-team + commando + jeep'
       : lvl>=4?'Infanterie + commando'
       : lvl>=3?'Infanterie + bazooka-team' : 'Infanterie';
     d.effect='Versterking: '+d.reinforcements.toLowerCase();
   }
-  d.effect+=' \u00b7 wachttijd '+d.cd+' sec';
+  if(evo) d.cd=Math.max(30,d.cd-6);
+  d.effect+=(evo?' \u00b7 \u2605 EVOLUTIE':'')+' \u00b7 wachttijd '+d.cd+' sec';
   return d;
 }
 function generalAbilityText(gen,lvl){ return generalAbilityDef(gen,lvl).effect; }
+
+/* ================= Uiterlijk per level =================
+   Elk level ziet er zichtbaar anders uit, met hetzelfde herkenbare
+   gezicht: 1 eenvoudig uniform met 1 bronzen medaille, 2 brons,
+   3 zilver met galonlijn, 4 goud met hoekornamenten en 5 de
+   EVOLUTIE: stralend goud, kroon, vijf medailles en een sterkere
+   vaardigheid. De versiering zit onder het gezicht (epauletten en
+   medailles op de borst), zodat niemand onherkenbaar wordt. */
+var GENERAL_LOOKS=[null,
+  { name:'Eenvoudig uniform', short:'Eenvoudig' },
+  { name:'Bronzen medailles', short:'Brons' },
+  { name:'Zilveren details', short:'Zilver' },
+  { name:'Gouden epauletten', short:'Goud' },
+  { name:'EVOLUTIE · gouden generaal', short:'★ Evolutie' }];
+function generalLookName(lvl){
+  lvl=Math.max(1,Math.min(5,Math.floor(lvl)||1));
+  return GENERAL_LOOKS[lvl].name;
+}
+function generalStarsText(lvl){
+  lvl=Math.max(1,Math.min(5,Math.floor(lvl)||1));
+  return '★★★★★'.slice(0,lvl)+'☆☆☆☆☆'.slice(0,5-lvl);
+}
+function applyGenLook(el,lvl){
+  if(!el) return;
+  lvl=Math.max(1,Math.min(5,Math.floor(lvl)||1));
+  for(var i=1;i<=5;i++) el.classList.remove('genLook-lv'+i);
+  el.classList.add('genLook-lv'+lvl);
+  el.setAttribute('data-gen-level',String(lvl));
+  if(el.tagName==='IMG') el.style.borderColor='';
+}
+function generalDecorHTML(lvl){
+  lvl=Math.max(1,Math.min(5,Math.floor(lvl)||1));
+  var medals='', stars='';
+  for(var i=1;i<=lvl;i++){ medals+='<i class="m'+i+'"></i>'; stars+='★'; }
+  var starSize=lvl>=5?'.5em':lvl>=4?'.58em':'.72em';
+  return '<span class="genEpaulette left" style="font-size:'+starSize+'">'+stars+'</span>'+
+    '<span class="genEpaulette right" style="font-size:'+starSize+'">'+stars+'</span>'+
+    '<span class="genBraid"></span>'+
+    '<span class="genCorner tl"></span><span class="genCorner tr"></span>'+
+    '<span class="genCorner bl"></span><span class="genCorner br"></span>'+
+    (lvl>=5?'<span class="genCrown">♛</span>':'')+
+    '<span class="genMedals">'+medals+'</span>';
+}
+function decorateGenPortrait(wrap,lvl){
+  if(!wrap) return;
+  applyGenLook(wrap,lvl);
+  var d=null;
+  for(var i=0;i<wrap.children.length;i++)
+    if(wrap.children[i].classList.contains('genDecor')) d=wrap.children[i];
+  if(!d){
+    d=document.createElement('span');
+    d.className='genDecor'; d.setAttribute('aria-hidden','true');
+    wrap.appendChild(d);
+  }
+  if(d.getAttribute('data-lvl')!==String(lvl)){
+    d.setAttribute('data-lvl',String(lvl));
+    d.innerHTML=generalDecorHTML(lvl);
+  }
+}
+function genPortraitHTML(imgHTML,lvl){
+  lvl=Math.max(1,Math.min(5,Math.floor(lvl)||1));
+  return '<span class="genPortrait genLook-lv'+lvl+'" data-gen-level="'+lvl+'">'+imgHTML+
+    '<span class="genDecor" aria-hidden="true" data-lvl="'+lvl+'">'+
+    generalDecorHTML(lvl)+'</span></span>';
+}
+
 
 /* ================= Steunknop sterker maken =================
    De steunknop hoort bij de gekozen generaal en zet zijn eigen
@@ -4768,7 +5012,12 @@ function updateSteunBtnLabel(){
   if(!nameEl || typeof factionUI!=='function') return;
   var gen=currentGeneral(), def=steunDef();
   var _p=gen.short.split(' '); nameEl.textContent=_p[_p.length-1]+' '+steunStars();
-  if(btn) btn.setAttribute('aria-label',gen.name+', level '+steunLevel()+': '+def.name+'. '+def.desc+' '+steunEffectText(def)+'.');
+  if(btn){
+    applyGenLook(btn,steunLevel());
+    btn.setAttribute('aria-label',gen.name+', level '+steunLevel()+
+      (def.evo?', evolutie met gouden look':'')+': '+def.name+'. '+def.desc+' '+steunEffectText(def)+'.');
+  }
+  applyGenLook(document.getElementById('steunBtnImg'),steunLevel());
 }
 
 /* ================= Tank-skins =================
@@ -6956,11 +7205,12 @@ function renderHistory(){
       ? 'Jouw bevelhebber in dit spel \u00b7 level '+generalLevel(gg.id)
       : 'Generaal aan je zijde \u00b7 level '+generalLevel(gg.id);
     copy.text=p.text+' Zijn speciale vaardigheid is '+gg.ability.name+' (level '+generalLevel(gg.id)+'): '+gg.ability.desc;
+    copy.genLevel=generalLevel(gg.id);
     return copy;
   });
   document.getElementById('personGrid').innerHTML=persons.map(function(p){
     var medal=p.photo
-      ? '<img class="ivarAvatar medalPhoto" src="'+embeddedSrc(p.photo)+'" alt="Generaalsportret van '+p.name+' in WO2-uniform" width="56" height="70" />'
+      ? genPortraitHTML('<img class="ivarAvatar medalPhoto" src="'+embeddedSrc(p.photo)+'" alt="Generaalsportret van '+p.name+' in WO2-uniform" width="56" height="70" />',p.genLevel||1)
       : '<span class="medal" aria-hidden="true">'+p.initials+'</span>';
     return '<div class="personCard'+(p.photo?' ivarCard':'')+'"><div class="personTop">'+medal+
       '<div><h4>'+p.name+'</h4><div class="prole">'+p.years+' · '+p.role+'</div></div>'+
@@ -7149,6 +7399,7 @@ function resetGame(mode, missionIdx, friend){
     enemyHand:eDeck.slice(0,4), enemyQueue:eDeck.slice(4),
     crowns:{ally:0, enemy:0}, aiTimer: mode==='tutorial'?4:((mode==='campaign'||mode==='event')&&missionIdx===0)?3.4:2.2, aiThreshold:7, aiThreatT:0,
     general:30, enemyGeneral:15, friend:friendData, steunCd:0,
+    lastCardAt:-99, comboReadyAt:0, combos:0, doubleFuelAnnounced:false,
     blitzT:0, blitzSpeedMul:1, blitzDmgMul:1, frostT:0, frostMul:1,
     smokes:[], barrages:[], rockets:[], boss:null, bossWarned:false,
     shake:0, winner:null, ambientT:rand(3,6),
@@ -8260,7 +8511,7 @@ function hitSparks(x,y){
 function sideEvoChoices(side){
   return side==='ally' ? PROFILE.evoPaths : (G && G.friend ? G.friend.evoPaths : null);
 }
-function spawnUnits(side, type, x, y){
+function spawnUnits(side, type, x, y, dmgMul){
   var c = CARDS[type];
   var lvl = side==='ally' ? PROFILE.levels[type] : enemyCardLevel(type);
   var mul = side==='ally' || G.mode==='friend' ? levelMul(lvl) : (G.enemyMul||1);
@@ -8276,7 +8527,7 @@ function spawnUnits(side, type, x, y){
     G.units.push({
       id:uid++, side:side, type:type, gun:c.gun, vehicle:!!c.vehicle,
       x:clamp(x+o[0],14,W-14), y:clamp(y+o[1],14,H-14),
-      hp:hp, maxHp:hp, dmg:Math.round(c.dmg*mul*evo.dmgMul),
+      hp:hp, maxHp:hp, dmg:Math.round(c.dmg*mul*evo.dmgMul*(dmgMul||1)),
       rate:c.rate*evo.rateMul, speed:c.speed*evo.speedMul,
       bonusVehicle:c.bonusVehicle||1, level:lvl,
       evoTier: lvl>=10?2:lvl>=5?1:0,
@@ -8285,12 +8536,14 @@ function spawnUnits(side, type, x, y){
       heal:c.heal?Math.round(c.heal*mul*evo.healMul):0, healT:0,
       crit:Math.max(c.crit||0,evo.crit||0),
       range:c.range*evo.rangeMul, radius:c.radius, splash:c.splash*evo.splashMul, arc:!!c.arc,
-      projSpeed:c.projSpeed, cooldown:rand(0.15,0.45), spawnT:c.deployAnywhere?0.95:0.55,
+      projSpeed:c.projSpeed, cooldown:rand(0.05,0.22),
+      spawnT:c.deployAnywhere?0.65:0.32, spawnMax:c.deployAnywhere?0.65:0.32, combo:!!(dmgMul&&dmgMul>1),
       angle:a, turret:a, recoil:0, walk:rand(0,6.28), flash:0, moving:false,
       trackT:0, dustT:rand(0,0.2), exhaustT:rand(0,0.3), dmgT:rand(0,0.4), seed:rand(0,100)
     });
   });
-  ringFx(x,y, lvl>=5 ? 'rgba(238,194,106,0.95)'
+  ringFx(x,y, (dmgMul&&dmgMul>1) ? 'rgba(255,205,90,0.98)'
+    : lvl>=5 ? 'rgba(238,194,106,0.95)'
     : side==='ally'?'rgba(150,195,245,0.8)':'rgba(245,150,130,0.8)');
   if(c.deployAnywhere){
     for(var pi=0;pi<8;pi++)
@@ -8298,14 +8551,14 @@ function spawnUnits(side, type, x, y){
         maxLife:rand(0.5,1),size:rand(4,8),grow:9,grav:-4});
   }
 }
-function castStrike(side, x, y, type){
+function castStrike(side, x, y, type, dmgMul){
   type = type || 'luchtaanval';
   var c = CARDS[type];
   var lvl = side==='ally' ? PROFILE.levels[type] : enemyCardLevel(type);
   var mul = side==='ally' || G.mode==='friend' ? levelMul(lvl) : (G.enemyMul||1);
   var evo = evoMods(type,lvl,sideEvoChoices(side));
   G.strikes.push({ side:side, x:x, y:y, t:0.9, bombed:false, type:type, level:lvl,
-    dmg:Math.round(c.dmg*mul*evo.dmgMul), radius:c.radius*evo.radiusMul });
+    dmg:Math.round(c.dmg*mul*evo.dmgMul*(dmgMul||1)), radius:c.radius*evo.radiusMul });
   G.planes.push({ side:side, x:-56, y:y, t:0, exhaustT:0, level:lvl });
   sndPlane();
   // rode rookmarkering op het doel
@@ -8322,12 +8575,30 @@ function canDeployAt(type, x, y){
   if(foe && !foe.alive && y > 168) return true;
   return false;
 }
+/* Combo-bonus: speel je binnen 4 seconden een tweede kaart, dan doet
+   die kaart +10% schade. Daarna 12 seconden pauze, zodat het een
+   beloning voor snel spelen blijft en geen spam wordt. */
+var COMBO_WINDOW=4, COMBO_DMG_MUL=1.10, COMBO_COOLDOWN=12;
+function comboWindowOpen(){
+  return !!(G && G.state==='playing' && G.mode!=='tutorial' &&
+    G.time-(G.lastCardAt===undefined?-99:G.lastCardAt)<=COMBO_WINDOW &&
+    G.time>=(G.comboReadyAt||0));
+}
 function playCard(handIdx, x, y, via){
   var type = G.hand[handIdx], c = CARDS[type];
   if(G.fuel < c.cost) return false;
   if(!canDeployAt(type,x,y)){ showHint('Zet je troepen op <b>jouw helft</b> van het veld in.'); return false; }
+  var combo=comboWindowOpen();
+  if(combo){ G.comboReadyAt=G.time+COMBO_COOLDOWN; G.combos=(G.combos||0)+1; }
+  G.lastCardAt=G.time;
   G.fuel -= c.cost;
-  if(c.spell) castStrike('ally',x,y,type); else spawnUnits('ally',type,x,y);
+  if(c.spell) castStrike('ally',x,y,type,combo?COMBO_DMG_MUL:1);
+  else spawnUnits('ally',type,x,y,combo?COMBO_DMG_MUL:1);
+  if(combo){
+    ringFx(x,y,'rgba(255,205,90,0.98)');
+    beep(988,0.09,'triangle',0.07); setTimeout(function(){ beep(1319,0.14,'triangle',0.07); },90);
+    buzz([25,40,45]);
+  }
   sndDeploy(type);
   if(G.mode!=='tutorial'){ PROFILE.stats.cardsPlayed++; dailyProgress('cards',1); }
   if(type==='zwaar'){ speakLine('ivar_heavy'); germanShout('de_sol_panzer',0.55,1700); }
@@ -8342,7 +8613,12 @@ function playCard(handIdx, x, y, via){
   G.hand[handIdx] = G.queue.shift();
   G.queue.push(type);
   selected = -1; selectedGeneral = null;
-  renderHand(); showHint('Kies een kaart om je troepen in te zetten.');
+  renderHand();
+  showHint(combo
+    ? '\u26a1 <b>COMBO!</b> '+c.name+' doet <b>+10% schade</b>.'
+    : comboWindowOpen()
+      ? '\u26a1 <b>Combo-kans:</b> speel binnen 4 seconden nog een kaart voor <b>+10% schade</b>!'
+      : 'Kies een kaart om je troepen in te zetten.');
   tutEvent('card', via);
   return true;
 }
@@ -9048,7 +9324,17 @@ function update(dt){
   }
 
   var doubleFuel = G.overtime || G.timer<=60;
-  var rate = (doubleFuel?2:1)/2.8;
+  if(doubleFuel && !G.doubleFuelAnnounced){
+    G.doubleFuelAnnounced=true;
+    /* alleen aankondigen als de laatste minuut echt net ingaat */
+    if(!G.overtime && G.timer>55 && G.mode!=='tutorial' && G.state==='playing'){
+      showBanner('Laatste minuut · dubbele brandstof!');
+      beep(784,0.14,'triangle',0.07);
+      setTimeout(function(){ beep(1047,0.18,'triangle',0.07); },140);
+      buzz([30,50,30]);
+    }
+  }
+  var rate = (doubleFuel?2:1)/2.8; /* dubbel voor jou én de vijand: spannend én eerlijk */
   G.fuel = Math.min(10, G.fuel + rate*dt);
   G.enemyFuel = Math.min(10, G.enemyFuel + rate*aiParams().fuelMul*dt);
   if(G.steunCd>0) G.steunCd=Math.max(0,G.steunCd-dt); // speciale vaardigheid laadt weer op
@@ -11521,7 +11807,7 @@ function drawUnitBodyBase(c,u,now,burnt){
   mudSpeckle(c,u.seed||4,L-4,Wd-6,26);
 }
 function drawUnit(u,now){
-  var spawnScale=u.spawnT>0?1-(u.spawnT/0.55)*0.5:1;
+  var spawnScale=u.spawnT>0?1-(u.spawnT/(u.spawnMax||0.32))*0.5:1;
   // zachte slagschaduw (zon uit het noordwesten)
   ctx.fillStyle='rgba(14,18,10,0.30)';
   ell(ctx,u.x+u.radius*0.52,u.y+u.radius*0.62,u.radius*1.28,u.radius*0.92,0); ctx.fill();
@@ -13466,7 +13752,7 @@ function renderHand(){
   G.hand.forEach(function(type,idx){
     var c=cardInfo(type);
     var b=document.createElement('button');
-    b.className='card artTier'+artTier(PROFILE.levels[type])+(idx===selected?' selected':'')+(G.fuel<c.cost?' cant':'')+(((c.short||c.name).length>11)?' longName':'');
+    b.className='card artTier'+artTier(PROFILE.levels[type])+(idx===selected?' selected':'')+(G.fuel<c.cost?' cant':'')+(comboWindowOpen()?' comboReady':'')+(((c.short||c.name).length>11)?' longName':'');
     var evoList=activeEvolutions(type,PROFILE.levels[type]);
     var evoNames=evoList.map(function(e){ return e.name; }).join(', ');
     b.setAttribute('aria-label',c.name+' level '+PROFILE.levels[type]+', '+levelLookText(type,PROFILE.levels[type])+(evoNames?', evolutie: '+evoNames:'')+', kost '+c.cost+' brandstof. '+c.role);
@@ -13539,6 +13825,7 @@ function showBanner(text){
 var lastTimerText='';
 var hudEls = {
   fuelNum:document.getElementById('fuelNum'),
+  fuelRow:document.getElementById('fuelRow'),
   fuelLabel:document.getElementById('fuelLabel'),
   timer:document.getElementById('timer'),
   phase:document.getElementById('phase'),
@@ -13637,6 +13924,15 @@ function updateHUD(force){
     var cant=G.fuel<CARDS[G.hand[idx]].cost;
     if(hudCache.cardCant[idx]!==cant){ hudCache.cardCant[idx]=cant; el.classList.toggle('cant',cant); }
   });
+  var comboOn=comboWindowOpen();
+  if(force || hudCache.comboOn!==comboOn){
+    hudCache.comboOn=comboOn;
+    cardEls.forEach(function(el){ el.classList.toggle('comboReady',comboOn); });
+  }
+  if(hudEls.fuelRow && (force || hudCache.fuelDouble!==doubleFuel)){
+    hudCache.fuelDouble=doubleFuel;
+    hudEls.fuelRow.classList.toggle('doubleFuel',doubleFuel);
+  }
 }
 
 /* ================= Spelverloop ================= */
@@ -13678,7 +13974,11 @@ function updateMenuInfo(){
   /* rang van generaal Ivar von Adler */
   var rank=rankFor(PROFILE.xp);
   var crank=document.getElementById('commanderRank');
-  if(crank) crank.innerHTML=rankName(rank.idx)+'<span class="cstars" aria-hidden="true">'+rank.cur.insignia+'</span>';
+  if(crank){
+    var _gl=generalLevel(currentGeneral().id);
+    crank.innerHTML=rankName(rank.idx)+'<span class="cstars" aria-hidden="true">'+rank.cur.insignia+'</span>'+
+      ' · Lv '+_gl+(_gl>=5?' ★ Evolutie':'');
+  }
   var careerSub=document.getElementById('careerSub');
   if(careerSub){
     var medalCount=Object.keys(PROFILE.medals).length;
@@ -13837,24 +14137,43 @@ function applyFactionUI(){
   function set(id,fn){ var el=document.getElementById(id); if(el) fn(el); }
   function decodeImg(el){ if(el && el.decode){ try{ var pr=el.decode(); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} } }
   /* hoofdmenu: gekozen generaal groot, de rest als bondgenoten */
-  set('appLogoImg',function(el){ el.src=embeddedSrc(gen.img); el.alt=gen.alt; decodeImg(el); });
+  set('appLogoImg',function(el){ el.src=embeddedSrc(gen.img); el.alt=gen.alt; decodeImg(el);
+    applyGenLook(el,generalLevel(gen.id)); });
   set('commanderImg',function(el){ el.src=embeddedSrc(gen.img); el.alt=gen.alt; decodeImg(el); });
+  decorateGenPortrait(document.getElementById('commanderPortrait'),generalLevel(gen.id));
   set('commanderName',function(el){ el.textContent=gen.name; });
   set('commanderFlag',function(el){ el.innerHTML=flagSVG(ui.flag); el.title=ui.flagTitle; });
   set('commanderCard',function(el){
+    applyGenLook(el,generalLevel(gen.id));
     el.setAttribute('aria-label',gen.name+', jouw bevelhebber, level '+generalLevel(gen.id)+
-      '. Speciale vaardigheid: '+def.name+'. Tik voor een nieuw bevel.');
+      ' ('+generalLookName(generalLevel(gen.id))+'). Speciale vaardigheid: '+def.name+
+      '. Tik voor een nieuw bevel.');
   });
   set('bondgenootCard',function(el){
     el.hidden=!others.length;
-    if(others.length) el.setAttribute('aria-label',othersFull+', jouw bondgenoten. Tik voor hun aanmoediging.');
+    if(others.length){
+      applyGenLook(el,Math.max.apply(null,others.map(function(g){ return generalLevel(g.id); })));
+      el.setAttribute('aria-label',others.map(function(g){
+        return g.name+', level '+generalLevel(g.id)+' ('+generalLookName(generalLevel(g.id))+')';
+      }).join(' en ')+', jouw bondgenoten. Tik voor hun aanmoediging.');
+    }
   });
   set('bondgenootImg',function(el){ if(others[0]){ el.src=embeddedSrc(others[0].img); el.alt=others[0].alt; } });
+  if(others[0]) decorateGenPortrait(document.getElementById('bondgenootPortrait'),generalLevel(others[0].id));
   set('bondgenootImg2',function(el){
     el.hidden=!others[1];
     if(others[1]){ el.src=embeddedSrc(others[1].img); el.alt=others[1].alt; }
   });
-  set('bondgenootRank',function(el){ el.textContent=others.length>1?'Bondgenoten \u2605\u2605\u2605':'Bondgenoot \u2605\u2605\u2605'; });
+  set('bondgenootPortrait2',function(el){
+    el.hidden=!others[1];
+    if(others[1]) decorateGenPortrait(el,generalLevel(others[1].id));
+  });
+  set('bondgenootRank',function(el){
+    el.textContent=others.map(function(g){
+      var q=g.short.split(' ');
+      return q[q.length-1]+' '+'\u2605'.repeat(generalLevel(g.id));
+    }).join(' \u00b7 ');
+  });
   set('bondgenootName',function(el){ el.textContent=others.map(function(g){ return g.short; }).join('\n'); });
   set('bondgenootQuote',function(el){ if(others[0]) el.textContent='\u201c'+others[0].allyLine+'\u201d'; });
   set('menuKicker',function(el){ el.textContent=ui.kicker; });
@@ -13867,17 +14186,21 @@ function applyFactionUI(){
     el.setAttribute('aria-label','Kies welke generaal je speelt. Nu: '+gen.name+', level '+generalLevel(gen.id)+'.');
   });
   /* HUD in het gevecht: gekozen generaal eerst */
-  set('allyAvatar',function(el){ el.src=embeddedSrc(gen.avatar); el.alt=''; });
+  set('allyAvatar',function(el){ el.src=embeddedSrc(gen.avatar); el.alt='';
+    applyGenLook(el,generalLevel(gen.id)); });
   set('allyWho',function(el){ el.textContent=gen.hud; });
   set('allyFlag',function(el){ el.innerHTML=flagSVG(ui.flag); el.title=ui.flagTitle; });
   set('allyTag',function(el){
-    el.setAttribute('aria-label',gen.name+(others.length?' met '+othersFull:'')+': '+factionName);
+    applyGenLook(el,generalLevel(gen.id));
+    el.setAttribute('aria-label',gen.name+', level '+generalLevel(gen.id)+
+      (others.length?' met '+othersFull:'')+': '+factionName);
   });
   var avatarIds={ ivar:'genAvatarIvar', jay:'genAvatarJay', rob:'genAvatarRob',
     mikhail:'genAvatarMikhail', lexxxus:'genAvatarLexxxus', johnny:'genAvatarJohnny',
     onbekend:'genAvatarNieuw1', geheim:'genAvatarNieuw2' };
   GENERALS.forEach(function(g){
-    set(avatarIds[g.id],function(el){ el.hidden=g.faction!==f; });
+    set(avatarIds[g.id],function(el){ el.hidden=g.faction!==f;
+      applyGenLook(el,generalLevel(g.id)); });
   });
   var labelEl=document.getElementById('generalLabel');
   var labelText=document.getElementById('genLabelText');
@@ -13890,11 +14213,13 @@ function applyFactionUI(){
   }
   set('allyNieuw2Avatar',function(el){
     el.hidden=!others[0];
-    if(others[0]) el.src=embeddedSrc(others[0].avatar);
+    if(others[0]){ el.src=embeddedSrc(others[0].avatar);
+      applyGenLook(el,generalLevel(others[0].id)); }
   });
   set('allyRobAvatar',function(el){
     el.hidden=!others[1];
-    if(others[1]) el.src=embeddedSrc(others[1].avatar);
+    if(others[1]){ el.src=embeddedSrc(others[1].avatar);
+      applyGenLook(el,generalLevel(others[1].id)); }
   });
   set('genLabelText',function(el){
     var sur=function(g){ var q=g.short.split(' '); return q[q.length-1]; };
@@ -13909,23 +14234,38 @@ function applyFactionUI(){
   updateSteunBtnLabel();
   /* eindscherm */
   set('endPortraitImg',function(el){ el.src=embeddedSrc(gen.img); el.alt=gen.alt; });
+  decorateGenPortrait(document.getElementById('endPortraitWrap'),generalLevel(gen.id));
   set('endPortraitName',function(el){ el.textContent=gen.name; });
+  set('endPortraitStars',function(el){ el.textContent=generalStarsText(generalLevel(gen.id)); });
+  set('endEvoBadge',function(el){ el.hidden=generalLevel(gen.id)<5; });
   set('endAllyLine',function(el){ el.hidden=!others.length; });
-  set('endAllyImg',function(el){ if(others[0]) el.src=embeddedSrc(others[0].avatar); });
+  set('endAllyImg',function(el){ if(others[0]){ el.src=embeddedSrc(others[0].avatar);
+    applyGenLook(el,generalLevel(others[0].id)); } });
   set('endAllyImg2',function(el){
     el.hidden=!others[1];
-    if(others[1]) el.src=embeddedSrc(others[1].avatar);
+    if(others[1]){ el.src=embeddedSrc(others[1].avatar);
+      applyGenLook(el,generalLevel(others[1].id)); }
   });
   set('endAllyText',function(el){ el.textContent=othersShort; });
   /* campagnepaneel */
   set('campaignImg',function(el){ el.src=embeddedSrc(gen.img); el.alt=gen.alt; });
+  decorateGenPortrait(document.getElementById('campaignPortrait'),generalLevel(gen.id));
+  set('campaignStars',function(el){ el.textContent=generalStarsText(generalLevel(gen.id)); });
   set('campaignNieuw2Img',function(el){
     el.hidden=!others[0];
     if(others[0]){ el.src=embeddedSrc(others[0].img); el.alt=others[0].alt; }
   });
+  set('campaignPortrait2',function(el){
+    el.hidden=!others[0];
+    if(others[0]) decorateGenPortrait(el,generalLevel(others[0].id));
+  });
   set('campaignRobImg',function(el){
     el.hidden=!others[1];
     if(others[1]){ el.src=embeddedSrc(others[1].img); el.alt=others[1].alt; }
+  });
+  set('campaignPortrait3',function(el){
+    el.hidden=!others[1];
+    if(others[1]) decorateGenPortrait(el,generalLevel(others[1].id));
   });
   set('campaignWho',function(el){
     el.textContent=gen.name+(othersShort?'\n'+othersShort:'');
@@ -14053,7 +14393,7 @@ function renderGeneralChoice(){
   var kicker=document.getElementById('generalKicker');
   if(kicker) kicker.textContent='Kies je generaal \u00b7 '+factionName;
   var intro=document.getElementById('generalIntro');
-  if(intro) intro.innerHTML='Tik op een generaal om hem te <b>selecteren</b>, bevestig daarna onderaan.';
+  if(intro) intro.innerHTML='Tik om te <b>selecteren</b>, bevestig onderaan. Upgrade = mooier uniform met meer medailles; <b>Lv 5 = gouden evolutie ★</b>.';
   var coins=document.querySelector('#generalCoins .coinAmt');
   if(coins) coins.textContent=PROFILE.coins;
   var pend=generalById(pendingGeneralId) || cur;
@@ -14070,19 +14410,22 @@ function renderGeneralChoice(){
     var isCur=g.id===cur.id, isPend=g.id===pendingGeneralId;
     var stars='\u2605\u2605\u2605\u2605\u2605'.slice(0,lvl)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-lvl);
     var upBtn=lvl>=5
-      ? '<button type="button" class="generalUpgradeBtn" disabled>\u2605\u2605\u2605\u2605\u2605 Max level<small>'+g.short+' op volle sterkte</small></button>'
+      ? '<button type="button" class="generalUpgradeBtn" disabled>\u2605 EVOLUTIE \u2605<small>gouden generaal \u00b7 volle sterkte</small></button>'
       : '<button type="button" class="generalUpgradeBtn" data-upgrade-general="'+g.id+'"'+
         (PROFILE.coins<cost?' disabled':'')+
-        ' aria-label="Upgrade '+g.name+' naar level '+(lvl+1)+' voor '+cost+' munten. Dan: '+nextDef.effect+'.">'+
-        'Upgrade Lv '+(lvl+1)+'<small>'+fmtNum(cost)+' munten'+
+        ' aria-label="Upgrade '+g.name+' naar level '+(lvl+1)+' voor '+cost+' munten. Nieuw uiterlijk: '+
+          generalLookName(lvl+1)+'. Dan: '+nextDef.effect+'.">'+
+        (lvl===4?'\u2605 Evolutie Lv 5':'Upgrade Lv '+(lvl+1))+'<small>'+fmtNum(cost)+' munten'+
+        (lvl===4?' \u00b7 gouden look + sterkere vaardigheid':' \u00b7 '+GENERAL_LOOKS[lvl+1].short)+
         (PROFILE.coins<cost?' \u00b7 nog '+fmtNum(cost-PROFILE.coins)+' tekort':'')+'</small></button>';
-    return '<div class="generalChoice '+f+(isCur?' current':'')+(isPend?' selected':'')+'">'+
+    return '<div class="generalChoice '+f+' genLook-lv'+lvl+(isCur?' current':'')+(isPend?' selected':'')+
+        '" data-general-card="'+g.id+'">'+
       '<button type="button" class="generalPick" data-general="'+g.id+'" aria-pressed="'+(isPend?'true':'false')+'" '+
-        'aria-label="Selecteer '+g.name+', level '+lvl+'. Speciale vaardigheid: '+def.name+'. '+def.desc+'. Tik daarna op Bevestig om als hem te spelen.">'+
-        '<img decoding="async" src="'+embeddedSrc(g.img)+'" alt="'+g.alt+'" />'+
+        'aria-label="Selecteer '+g.name+', level '+lvl+' ('+generalLookName(lvl)+'). Speciale vaardigheid: '+def.name+'. '+def.desc+'. Tik daarna op Bevestig om als hem te spelen.">'+
+        genPortraitHTML('<img decoding="async" src="'+embeddedSrc(g.img)+'" alt="'+g.alt+'" />',lvl)+
         '<span class="generalName">'+g.name+'</span>'+
         '<span class="generalStars" aria-hidden="true">'+stars+'</span>'+
-        '<span class="generalLevel">Level '+lvl+' / 5</span>'+
+        '<span class="generalLevel">Level '+lvl+' / 5'+(lvl>=5?' \u00b7 \u2605 Evolutie':'')+'</span>'+
         '<span class="generalAbility"><b>'+def.name+'</b><span>'+def.desc+'</span>'+
         '<span class="generalEffect">'+def.effect+'</span></span>'+
         (isPend?'<span class="generalStatus sel">\u2713 Geselecteerd</span>'
@@ -14539,14 +14882,16 @@ function renderSteunUpgrade(){
   var btn=lvl>=5
     ? '<button type="button" class="steunUpBtn" disabled>\u2605\u2605\u2605\u2605\u2605 Max level \u2014 '+gen.short+' op volle sterkte!</button>'
     : '<button type="button" class="steunUpBtn" id="steunUpBtn" '+(PROFILE.coins<cost?'disabled':'')+'>'+
-      'Upgrade '+gen.short+' naar level '+(lvl+1)+' '+steunStars(lvl+1)+
+      (lvl===4?'\u2605 Evolutie: ':'Upgrade ')+gen.short+' naar level '+(lvl+1)+' '+steunStars(lvl+1)+
       '<small>'+fmtNum(cost)+' munten'+(PROFILE.coins<cost?' \u00b7 nog '+fmtNum(cost-PROFILE.coins)+' tekort':'')+
-      ' \u00b7 '+steunEffectText(next)+'</small></button>';
+      ' \u00b7 nieuw uiterlijk: '+generalLookName(lvl+1)+' \u00b7 '+steunEffectText(next)+'</small></button>';
   box.innerHTML='<h3 class="sectionTitle" style="margin-top:16px;">'+gen.name+' sterker maken</h3>'+
-    '<div class="steunUpBox"><img src="'+embeddedSrc(gen.img)+'" alt="'+gen.alt+'" />'+
-    '<div class="dbody2"><h3>'+gen.name+' \u00b7 level '+lvl+' '+steunStars(lvl)+'</h3>'+
-    '<p>Zijn speciale vaardigheid <b>'+cur.name+'</b> doet nu: <b>'+steunEffectText(cur)+'</b>. '+
-    cur.desc+' Upgrade hem apart met munten \u2014 elke generaal heeft zijn eigen level. '+
+    '<div class="steunUpBox genLook-lv'+lvl+'">'+
+    genPortraitHTML('<img src="'+embeddedSrc(gen.img)+'" alt="'+gen.alt+'" />',lvl)+
+    '<div class="dbody2"><h3>'+gen.name+' \u00b7 level '+lvl+' '+steunStars(lvl)+
+      (lvl>=5?' \u00b7 \u2605 EVOLUTIE':'')+'</h3>'+
+    '<p>Uiterlijk: <b>'+generalLookName(lvl)+'</b>. Zijn speciale vaardigheid <b>'+cur.name+'</b> doet nu: <b>'+steunEffectText(cur)+'</b>. '+
+    cur.desc+' Upgrade hem apart met munten \u2014 elke generaal heeft zijn eigen level en zijn uniform wordt per level mooier, met op level 5 de gouden evolutie. '+
     'Je kunt ook in het generaalskeuzescherm elke generaal upgraden. Alles wordt automatisch opgeslagen.</p>'+
     btn+'</div></div>';
   var up=document.getElementById('steunUpBtn');
@@ -14555,7 +14900,9 @@ function renderSteunUpgrade(){
     if(!upgradeGeneral(gen.id)) return;
     var freshMedals=checkMedals();
     renderCollection();
-    collMessage('\u2605 '+gen.name+' is nu level '+generalLevel(gen.id)+'! '+cur.name+' geeft '+steunEffectText(steunDef())+'.'+
+    collMessage(generalLevel(gen.id)>=5
+      ? '\u2605 EVOLUTIE! '+gen.name+' is nu een gouden generaal met kroon en vijf medailles. '+steunDef().name+' geeft '+steunEffectText(steunDef())+'.'
+      : '\u2605 '+gen.name+' is nu level '+generalLevel(gen.id)+' met een nieuw uiterlijk: '+generalLookName(generalLevel(gen.id))+'! '+cur.name+' geeft '+steunEffectText(steunDef())+'.'+
       (freshMedals.length?' Medaille verdiend: '+freshMedals.map(function(m){return m.name;}).join(', ')+'!':''));
     sndCoins(); buzz([30,60,30,60,90]);
     speakLine(isRU()?'ru_lex_support':'steun_support',{priority:true,raw:isRU(),beep:true});
@@ -15042,8 +15389,8 @@ function renderCareer(){
   var st=PROFILE.stats;
   var medalCount=Object.keys(PROFILE.medals).length;
   var html='';
-  html+='<div class="rankCard">'+
-    '<img class="ivarAvatar" src="'+embeddedSrc(currentGeneral().img)+'" alt="Generaalsportret van '+genName()+' in uniform" width="64" height="80" />'+
+  html+='<div class="rankCard genLook-lv'+generalLevel(currentGeneral().id)+'">'+
+    genPortraitHTML('<img class="ivarAvatar" src="'+embeddedSrc(currentGeneral().img)+'" alt="Generaalsportret van '+genName()+' in uniform" width="64" height="80" />',generalLevel(currentGeneral().id))+
     '<div class="rbody">'+
       '<div class="rname">'+rankName(rank.idx)+' '+genSurname()+'<span class="rins" aria-hidden="true">'+rank.cur.insignia+'</span></div>'+
       '<div class="rsub">'+PROFILE.xp+' ervaringspunten · '+medalCount+' van '+MEDALS.length+' medailles'+
@@ -15531,7 +15878,15 @@ function startDrag(ev,kind,key){
   if(!G || G.state!=='playing' || aimDrag) return;
   if(ev.pointerType==='mouse' && ev.button!==0) return;
   aimDrag={ kind:kind, key:key, id:ev.pointerId, sx:ev.clientX, sy:ev.clientY,
-            moved:false, el:ev.currentTarget };
+            moved:false, el:ev.currentTarget, wasSelected:kind==='card' && selected===key };
+  if(kind==='card' && !aimDrag.wasSelected){
+    /* meteen selecteren bij aanraken: geen wachttijd tot loslaten */
+    ensureAudio();
+    selected=key; selectedGeneral=null;
+    markSelectedCard(); updateHUD(true);
+    showHint(hintForCard(key));
+    beep(880,0.045,'square',0.028); buzz(8);
+  }
   try{ ev.currentTarget.setPointerCapture(ev.pointerId); }catch(e){}
   ev.currentTarget.addEventListener('pointermove',dragMove);
   ev.currentTarget.addEventListener('pointerup',dragEnd);
@@ -15548,16 +15903,15 @@ function cleanupDrag(){
 function dragMove(ev){
   if(!aimDrag || ev.pointerId!==aimDrag.id) return;
   if(!aimDrag.moved){
-    if(Math.hypot(ev.clientX-aimDrag.sx,ev.clientY-aimDrag.sy)<12) return;
+    if(Math.hypot(ev.clientX-aimDrag.sx,ev.clientY-aimDrag.sy)<6) return;
     aimDrag.moved=true;
     ensureAudio();
     if(aimDrag.kind==='card'){
       selected=aimDrag.key; selectedGeneral=null;
       markSelectedCard(); updateHUD(true);
-      showHint(hintForCard(selected));
       var c=CARDS[G.hand[selected]];
       showChip(c.name+' \u00b7 '+c.cost, G.fuel<c.cost, ev.clientX, ev.clientY);
-      beep(880,0.045,'square',0.028); buzz(10);
+      buzz(10);
     } else {
       var ab=ABILITIES[aimDrag.key];
       if(G.general<ab.cost){
@@ -15579,7 +15933,7 @@ function dragMove(ev){
 }
 function dragEnd(ev){
   if(!aimDrag || ev.pointerId!==aimDrag.id) return;
-  var wasMoved=aimDrag.moved;
+  var wasMoved=aimDrag.moved, kind=aimDrag.kind, wasSelected=aimDrag.wasSelected;
   var drop=wasMoved && overCanvas(ev);
   var p=drop ? aimPoint(ev) : null;
   cleanupDrag();
@@ -15588,6 +15942,14 @@ function dragEnd(ev){
     hideChip();
     hoverPos=null;
     if(drop) finishAim(p,'drag');
+  } else if(kind==='card'){
+    /* tik: selectie gebeurde al bij aanraken; nogmaals tikken deselecteert */
+    suppressClickUntil=Date.now()+450;
+    if(wasSelected){
+      selected=-1; markSelectedCard(); updateHUD(true);
+      showHint('Kies een kaart om je troepen in te zetten.');
+      beep(660,0.04,'square',0.024); buzz(8);
+    }
   }
 }
 function dragCancel(ev){
@@ -15614,7 +15976,7 @@ cv.addEventListener('pointerdown',function(ev){
 });
 cv.addEventListener('pointermove',function(ev){
   if(aimDrag && aimDrag.kind==='canvas' && ev.pointerId===aimDrag.id){
-    if(Math.hypot(ev.clientX-aimDrag.sx,ev.clientY-aimDrag.sy)>=14) aimDrag.moved=true;
+    if(Math.hypot(ev.clientX-aimDrag.sx,ev.clientY-aimDrag.sy)>=8) aimDrag.moved=true;
     hoverPos=aimDrag.moved ? aimPoint(ev) : clampField(canvasPos(ev));
   } else if(ev.pointerType==='mouse' && !aimDrag){
     hoverPos=inField(ev)?clampField(canvasPos(ev)):null;
@@ -15822,6 +16184,7 @@ function castGeneralAbility(){
     spawnUnits('ally','infanterie',kx,ky);
     if(lvl>=3&&lvl!==4) spawnUnits('ally','bazooka',kx-42,ky+8);
     if(lvl>=4) spawnUnits('ally','commando',kx+42,ky+8);
+    if(lvl>=5) spawnUnits('ally','jeep',kx,ky+26); /* evolutie: extra jeep */
     playSfx('bugle',0.42,{important:true});
   }
   showBanner(def.name+'!');
@@ -15926,10 +16289,15 @@ document.getElementById('generalChoices').addEventListener('click',function(ev){
       var g=generalById(gid);
       sndCoins(); buzz([30,60,30,60,90]);
       renderGeneralChoice();
+      var card=document.querySelector('[data-general-card="'+gid+'"]');
+      if(card) card.classList.add('genUpgraded');
       var nb=document.querySelector('[data-upgrade-general="'+gid+'"]') ||
              document.querySelector('[data-general="'+gid+'"]');
       if(nb) try{ nb.focus({preventScroll:true}); }catch(e){}
-      showHint('★ <b>'+g.name+'</b> is nu level '+generalLevel(gid)+'! '+g.ability.name+': '+generalAbilityText(g)+'.');
+      var nl=generalLevel(gid);
+      showHint(nl>=5
+        ? '★ <b>EVOLUTIE!</b> '+g.name+' is nu een <b>gouden generaal</b> met kroon en vijf medailles. '+generalAbilityDef(g).name+': '+generalAbilityText(g)+'.'
+        : '★ <b>'+g.name+'</b> is nu level '+nl+' met een nieuw uiterlijk: <b>'+generalLookName(nl)+'</b>. '+g.ability.name+': '+generalAbilityText(g)+'.');
     } else { beep(220,0.1,'square',0.04,170); buzz(30); }
     return;
   }
@@ -16413,7 +16781,7 @@ var TUT_STEPS=[
   { kind:'card', title:'Zet een kaart in',
     html:'<b>Tik op een kaart</b> onderaan het scherm en <b>tik daarna op jouw helft</b> van het veld, onder de rivier. Je troepen verschijnen precies daar. Probeer het nu met een kaart naar keuze!' },
   { kind:'card2', title:'Brandstof & munten',
-    html:'Elke kaart kost <b>brandstof</b> — dat is het oranje getal op de kaart. Je brandstofbalk vult vanzelf bij, en in de <b>laatste minuut dubbel zo snel</b>. Spaar dus soms even voor een grote aanval. <b>Munten</b> verdien je door gevechten te winnen; daarmee <b>upgrade</b> je je kaarten. Zet nu nog een kaart in.',
+    html:'Elke kaart kost <b>brandstof</b> — dat is het oranje getal op de kaart. Je brandstofbalk vult vanzelf bij, en in de <b>laatste minuut dubbel zo snel</b>. Speel je twee kaarten binnen 4 seconden, dan doet de tweede <b>+10% schade (combo!)</b>. <b>Munten</b> verdien je door gevechten te winnen; daarmee <b>upgrade</b> je je kaarten. Zet nu nog een kaart in.',
     doneHtml:'Elke kaart kost <b>brandstof</b> — het oranje getal op de kaart. Je balk vult vanzelf bij, in de <b>laatste minuut dubbel zo snel</b>. <b>Munten</b> verdien je door te winnen; daarmee upgrade je kaarten. Dat inzetten heb je al door!' },
   { kind:'drag', title:'Slepen kan ook',
     html:'Je kunt een kaart ook <b>slepen</b>: houd hem vast, sleep hem het veld op en laat los waar je troepen moeten staan. Zo mik je precies. <b>Sleep nu een kaart</b> het veld op — wacht desnoods even tot je genoeg brandstof hebt.',
